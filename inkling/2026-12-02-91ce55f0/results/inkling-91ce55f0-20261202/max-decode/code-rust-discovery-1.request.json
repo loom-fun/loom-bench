@@ -1,0 +1,18 @@
+{
+  "model": "Inkling-2-Mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "[maxdecode-code-rust-1-discovery] Complete the requested task carefully and in detail."
+    },
+    {
+      "role": "user",
+      "content": "Implement a Rust library for a generic arena with generational handles, checked insert/get/get_mut/remove, reuse of vacant slots, iterators and comprehensive unit tests. Discuss invariants in code comments and provide the complete implementation without external crates."
+    }
+  ],
+  "max_tokens": 2048,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  }
+}

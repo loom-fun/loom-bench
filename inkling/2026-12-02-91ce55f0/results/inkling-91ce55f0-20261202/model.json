@@ -1,0 +1,126 @@
+{
+ "schema_version": 1,
+ "model": {
+  "id": "Inkling-2-Mini",
+  "name": "Inkling-2-Mini (Loom port, GGUF)"
+ },
+ "programs": {
+  "source": {
+   "inputs": [
+    {
+     "path": "program/prepare.loom",
+     "data": [
+      "weights.loom",
+      "draft_weights.loom",
+      "head_weights.loom",
+      "dfl_head_weights.loom",
+      "llm_config.json"
+     ]
+    },
+    "program/control.loom",
+    "program/storage.loom",
+    "program/service.loom",
+    "program/vision_prepare.loom",
+    "program/vision_control.loom"
+   ],
+   "libraries": [
+    "program/llm.loom",
+    "program/vision_stages.loom",
+    "program/vision_encoder.loom"
+   ]
+  }
+ },
+ "services": {
+  "chat": {
+   "kind": "text",
+   "version": 1,
+   "components": {
+    "image": {
+     "version": 1
+    }
+   }
+  }
+ },
+ "variants": {
+  "gguf": {
+   "services": {
+    "chat": {
+     "programs": [
+      "source"
+     ],
+     "config": {
+      "llm.card": true,
+      "llm.logits": false
+     },
+     "parameters": {
+      "model": {
+       "files": [
+        {
+         "path": "parameter/Inkling-2-Mini-UD-Q4_K_XL.gguf",
+         "format": "gguf",
+         "origin": "@checkpoint/Inkling-2-Mini-UD-Q4_K_XL.gguf"
+        }
+       ]
+      },
+      "draft": {
+       "files": [
+        {
+         "path": "parameter/dspark-Inkling-2-Mini-Q8_0.gguf",
+         "format": "gguf",
+         "origin": "@checkpoint/dspark-Inkling-2-Mini-Q8_0.gguf"
+        }
+       ]
+      },
+      "draft2": {
+       "files": [
+        {
+         "path": "parameter/dflash2-inco-Q8_0.gguf",
+         "format": "gguf",
+         "origin": "@draft2/dflash2-inco-Q8_0.gguf"
+        }
+       ]
+      },
+      "vision": {
+       "files": [
+        {
+         "path": "parameter/mmproj-F16.gguf",
+         "format": "gguf",
+         "origin": "@checkpoint/mmproj-F16.gguf"
+        }
+       ]
+      }
+     },
+     "tokenizers": {
+      "text": "tokenizer.json"
+     }
+    }
+   }
+  }
+ },
+ "presets": {
+  "chat": {
+   "service": "chat",
+   "variant": "gguf",
+   "programs": "source",
+   "execution": {
+    "rows": 4,
+    "context_capacity": 262144,
+    "prefill_capacity": 6144,
+    "max_tokens": 65536,
+    "draft_depth": 7
+   }
+  }
+ },
+ "origins": {
+  "checkpoint": {
+   "kind": "hf",
+   "repository": "unsloth/Inkling-2-Mini-GGUF",
+   "revision": "8078d149286eec7193795413b9e0643da6d11fa1"
+  },
+  "draft2": {
+   "kind": "hf",
+   "repository": "loom-fun/Inkling-2-Mini-inco-dflash2-GGUF",
+   "revision": "d98614b0a05fd659af837454bb36abd2cf92eff4"
+  }
+ }
+}

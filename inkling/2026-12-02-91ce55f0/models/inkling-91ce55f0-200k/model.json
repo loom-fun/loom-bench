@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "model": {
+    "id": "Inkling-2-Mini",
+    "name": "Inkling-2-Mini (Loom port, GGUF)"
+  },
+  "origins": {
+    "checkpoint": {
+      "kind": "hf",
+      "repository": "unsloth/Inkling-2-Mini-GGUF",
+      "revision": "8078d149286eec7193795413b9e0643da6d11fa1"
+    },
+    "draft2": {
+      "kind": "hf",
+      "repository": "loom-fun/Inkling-2-Mini-inco-dflash2-GGUF",
+      "revision": "d98614b0a05fd659af837454bb36abd2cf92eff4"
+    },
+    "document": {
+      "kind": "url",
+      "url": "https://huggingface.co/loom-fun/unsloth-Inkling-2-Mini-loom/resolve/91ce55f03d890a39896787e714807c0610d0d8fd/"
+    }
+  },
+  "programs": {
+    "source": {
+      "inputs": [
+        {
+          "path": "program/prepare.loom",
+          "data": [
+            {
+              "path": "weights.loom",
+              "origin": "@document/weights.loom"
+            },
+            {
+              "path": "draft_weights.loom",
+              "origin": "@document/draft_weights.loom"
+            },
+            {
+              "path": "head_weights.loom",
+              "origin": "@document/head_weights.loom"
+            },
+            {
+              "path": "dfl_head_weights.loom",
+              "origin": "@document/dfl_head_weights.loom"
+            },
+            {
+              "path": "llm_config.json",
+              "origin": "@document/llm_config.json"
+            }
+          ],
+          "origin": "@document/program/prepare.loom"
+        },
+        {
+          "path": "program/control.loom",
+          "origin": "@document/program/control.loom"
+        },
+        {
+          "path": "program/storage.loom",
+          "origin": "@document/program/storage.loom"
+        },
+        {
+          "path": "program/service.loom",
+          "origin": "@document/program/service.loom"
+        },
+        {
+          "path": "program/vision_prepare.loom",
+          "origin": "@document/program/vision_prepare.loom"
+        },
+        {
+          "path": "program/vision_control.loom",
+          "origin": "@document/program/vision_control.loom"
+        }
+      ],
+      "libraries": [
+        {
+          "path": "program/llm.loom",
+          "origin": "@document/program/llm.loom"
+        },
+        {
+          "path": "program/vision_stages.loom",
+          "origin": "@document/program/vision_stages.loom"
+        },
+        {
+          "path": "program/vision_encoder.loom",
+          "origin": "@document/program/vision_encoder.loom"
+        }
+      ]
+    }
+  },
+  "services": {
+    "chat": {
+      "kind": "text",
+      "version": 1,
+      "components": {
+        "image": {
+          "version": 1
+        }
+      }
+    }
+  },
+  "variants": {
+    "gguf": {
+      "services": {
+        "chat": {
+          "programs": [
+            "source"
+          ],
+          "config": {
+            "llm.card": true,
+            "llm.logits": false
+          },
+          "parameters": {
+            "model": {
+              "files": [
+                {
+                  "path": "parameter/Inkling-2-Mini-UD-Q4_K_XL.gguf",
+                  "format": "gguf",
+                  "origin": "@checkpoint/Inkling-2-Mini-UD-Q4_K_XL.gguf"
+                }
+              ]
+            },
+            "draft": {
+              "files": [
+                {
+                  "path": "parameter/dspark-Inkling-2-Mini-Q8_0.gguf",
+                  "format": "gguf",
+                  "origin": "@checkpoint/dspark-Inkling-2-Mini-Q8_0.gguf"
+                }
+              ]
+            },
+            "draft2": {
+              "files": [
+                {
+                  "path": "parameter/dflash2-inco-Q8_0.gguf",
+                  "format": "gguf",
+                  "origin": "@draft2/dflash2-inco-Q8_0.gguf"
+                }
+              ]
+            },
+            "vision": {
+              "files": [
+                {
+                  "path": "parameter/mmproj-F16.gguf",
+                  "format": "gguf",
+                  "origin": "@checkpoint/mmproj-F16.gguf"
+                }
+              ]
+            }
+          },
+          "tokenizers": {
+            "text": {
+              "path": "tokenizer.json",
+              "origin": "@document/tokenizer.json"
+            }
+          }
+        }
+      }
+    }
+  },
+  "presets": {
+    "bench200k": {
+      "service": "chat",
+      "variant": "gguf",
+      "programs": "source",
+      "execution": {
+        "rows": 4,
+        "context_capacity": 200000,
+        "prefill_capacity": 6144,
+        "max_tokens": 65536,
+        "draft_depth": 7
+      }
+    },
+    "bench200k-nodraft": {
+      "service": "chat",
+      "variant": "gguf",
+      "programs": "source",
+      "execution": {
+        "rows": 4,
+        "context_capacity": 200000,
+        "prefill_capacity": 6144,
+        "max_tokens": 65536,
+        "draft_depth": 0
+      }
+    },
+    "bench200k-depth3": {
+      "service": "chat",
+      "variant": "gguf",
+      "programs": "source",
+      "execution": {
+        "rows": 4,
+        "context_capacity": 200000,
+        "prefill_capacity": 6144,
+        "max_tokens": 65536,
+        "draft_depth": 3
+      }
+    }
+  }
+}

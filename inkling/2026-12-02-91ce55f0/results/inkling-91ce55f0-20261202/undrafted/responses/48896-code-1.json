@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 21.534567889757454,
+  "total_s": 35.76423386391252,
+  "last_text_s": 35.764130481053144,
+  "completion_tokens": 512,
+  "prompt_tokens": 48896,
+  "cached_tokens": 0,
+  "prefill_tps": 2270.5818965263074,
+  "decode_tps": 35.91089214097608,
+  "text": "",
+  "reasoning": "The user wants me to implement a reusable HTTP retry client using standard-library dataclasses and typing. The reference is a large pile of documentation/code, but the final writing task says: Write Python source code only. Implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nSo I need to write Python source code. The output should be code only. I should provide a single module (or maybe multiple files) with:\n- Request dataclass\n- Response dataclass\n- RetryPolicy dataclass\n- RetryClient class\n- transport protocol\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules\n- validation\n- logging\n- cancellation\n- unit tests\n\nNo network calls. Use stdlib only. Threading/cancellation \u2014 probably a cancel event (threading.Event). Cancellation can be via a callable or event.\n\nLet me design:\n\n```python\n\"\"\"Retry client: transport-agnostic HTTP retry logic.\"\"\"\nfrom __future__ import annotations\nimport dataclasses\nimport email.utils  # for Retry-After date parsing? Actually parse_date\nimport logging\nimport random\nimport re\nimport threading\nimport time\nfrom datetime import datetime, timezone\nfrom typing import Any, Callable, ClassVar, Optional, Protocol, runtime_checkable, Sequence, TypeVar, Union, runtime_checkable\n```\n\nRequest: method, url, headers, body (bytes), timeout? Let's make it a dataclass with method, url, headers dict, body bytes, auth maybe. Keep simple but thorough.\n\nResponse: status_code, headers (mapping), body bytes, maybe elapsed.\n\nTransport protocol: `def send(self, request: Request) -> Response: ...` maybe also `close()`. Use typing.Protocol.\n\nRetryPolicy: max_attempts (or max_retries), base_delay, max_delay, factor (exponential multiplier), jitter (0..1 or absolute?), idempotency enforcement, retryable statuses set, retry-after handling (enabled, max_",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 48896,
+    "completion_tokens": 512,
+    "total_tokens": 49408,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "48896-code-1",
+  "kind": "code",
+  "trial": 1,
+  "target_input": 48896,
+  "actual_input": 48896,
+  "output_budget": 512,
+  "request_sha256": "29471d9680759d215ccf9abad79d2c734a1de62d76eec077d003f2eabc1ed63e",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2136,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 21.30255729984492,
+  "total_s": 29.281612017657608,
+  "last_text_s": 29.28143715998158,
+  "completion_tokens": 512,
+  "prompt_tokens": 48000,
+  "cached_tokens": 0,
+  "prefill_tps": 2253.2505991827297,
+  "decode_tps": 64.04267398483029,
+  "text": "",
+  "reasoning": "The user wants a reusable HTTP retry client in Python source code. Need to implement full module with dataclasses and typing, Request, Response, RetryPolicy, RetryClient, transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests.\n\nThe reference content is a bunch of files from a repo, but the actual task is separate: \"Write Python source code only. Implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests.\"\n\nSo we ignore the reference as data. Need to produce source code only. Likely a single module `http_retry.py` plus maybe tests? \"unit tests\" - include tests in the same file or a separate file. Task says \"Write Python source code only.\" So output code only, no explanations. We can include tests in the same module under `if __name__ == \"__main__\"` or as a test file. Better: provide one file with module + unittest tests. Maybe \"source code only\" means no markdown prose. We'll output just a code block? \"Write Python source code only\" - the response should be only code, possibly with a code fence. Could be safer to output raw code without fences? Usually these tasks expect just the code. I'll output a Python module with tests included as `if __name__ == \"__main__\": unittest.main()` and maybe a companion test file. Let's design carefully.\n\nDesign:\n\n- `Request` dataclass: method (str), url (str), headers (dict), body (bytes or data?), idempotency derived from method. Validation: method nonempty, uppercase; URL scheme http/https/file? Restrict to http/https. Body: bytes. Also maybe `timeout`.\n\n- `Response` dataclass: status_code int, headers (dict), body (bytes), url? elapsed? Keep minimal: status_code, headers, body. Validation.\n\n- `RetryPolicy` dataclass: max_attempts (>=1), base_delay (>=0), max_delay (>= base_",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 48000,
+    "completion_tokens": 512,
+    "total_tokens": 48512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "48000-code-2",
+  "kind": "code",
+  "trial": 2,
+  "target_input": 48000,
+  "actual_input": 48000,
+  "output_budget": 512,
+  "request_sha256": "d344b3e77e80c43e0b8589e5c72e6867743c4bad1b214e484e6630362feab4a7",
+  "configuration": "current",
+  "acceptance": 0.733,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 26196.0,
+    "draft_accepted_inputs": 17539.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 26676.0,
+    "draft_accepted_inputs": 17891.0
+  },
+  "reasoning_chars": 2053,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

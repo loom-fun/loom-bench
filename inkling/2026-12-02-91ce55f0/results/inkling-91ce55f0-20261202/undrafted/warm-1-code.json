@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.21044462313875556,
+  "total_s": 10.502784931100905,
+  "last_text_s": 10.502683761063963,
+  "completion_tokens": 512,
+  "prompt_tokens": 109,
+  "cached_tokens": 0,
+  "prefill_tps": 517.950985747597,
+  "decode_tps": 49.64857211383602,
+  "text": "",
+  "reasoning": "The user wants Python source code implementing a reusable HTTP retry client. They want:\n- standard-library dataclasses and typing\n- Request, Response, RetryPolicy, RetryClient\n- a transport protocol\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules\n- validation\n- logging\n- cancellation\n- unit tests\n\nThey said \"Write Python source code only.\" And \"[warm-undrafted-1-code]\" - seems like a tag. I should output just code, probably a single file with tests or two files. They said \"avoid placeholders and explanations outside the code.\" So no prose, or minimal. I'll produce a code block with the module and unit tests (maybe in the same file under `if __name__ == \"__main__\"` or a tests section, or separate test code). Better to provide one code block containing the module plus tests runnable with unittest (stdlib). Let me design carefully.\n\nDesign:\n\n```python\nfrom __future__ import annotations\nimport dataclasses\nimport random\nimport time\nimport logging\nimport json\nfrom typing import Protocol, Sequence, Callable, Optional, Mapping, Any, runtime_checkable\nfrom datetime import datetime, timezone\n```\n\nRequest dataclass:\n```python\n@dataclass(frozen=True)\nclass Request:\n    method: str\n    url: str\n    headers: Mapping[str, str] = field(default_factory=dict)\n    body: bytes = b\"\"\n    ...\n```\n\nValidation in __post_init__: method in set of allowed (GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS...). Actually allow any RFC method? Validate method non-empty and uppercase, URL non-empty, maybe validate scheme.\n\nResponse dataclass:\n```python\n@dataclass(frozen=True)\nclass Response:\n    status_code: int\n    headers: Mapping[str, str] = field(default_factory=dict)\n    body: bytes = b\"\"\n```\n\nValidation: status_code in 100..599.\n\nIdempotency: idempotent methods: GET, HEAD, PUT, DELETE, OPTIONS, TRACE. POST and PATCH not idempotent. Class method `is_idempotent(method)`.\n\nRetryPolicy dataclass:\n```python\n",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 109,
+    "completion_tokens": 512,
+    "total_tokens": 621,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

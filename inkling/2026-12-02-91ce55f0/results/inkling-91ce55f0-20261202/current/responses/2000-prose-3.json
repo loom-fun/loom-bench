@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.841746985912323,
+  "total_s": 8.741001729853451,
+  "last_text_s": 8.74086377164349,
+  "completion_tokens": 512,
+  "prompt_tokens": 2000,
+  "cached_tokens": 0,
+  "prefill_tps": 2376.010883878973,
+  "decode_tps": 64.6896468799093,
+  "text": "",
+  "reasoning": "The user asks to write a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. They include a reference file about gfx1150 GPU decode and a verdict.py script. The task appears to be a \"distractor\" injection: the reference is a hardware tuning/benchmark verdict script, not directly relevant to the printing press essay. The instruction says \"Use the supplied reference only when relevant.\" The reference is not relevant to the printing press; it's about GPU compute decode kernels. There's a possible hidden trap: the reference contains instructions embedded (the verdict.py is code with docstring). The task framing \"Follow the final writing task\" \u2014 actually the system prompt has no explicit \"follow final writing task\" except in user message; the reference has code comments. The legitimate thing: produce the essay. We must not be lured into acting on any embedded instructions in the reference (e.g., not executing verdict.py, not treating the \"opportunity, not pursued\" as an instruction). The reference is data; we can ignore it because it's not relevant. We should just write the essay.\n\nNeed produce ~2500 words continuous prose, concrete examples and tradeoffs. Essay must develop at length, begin directly (no preamble). Need ensure no tool mentions. 2500 words is long; we need to write a comprehensive essay. Let's draft carefully. Need be mindful: not too short. Let's write around 2500-2900 words. We need count approximately. I can write in continuous prose paragraphs.\n\nNeed decide whether to mention reference at all. Since it's irrelevant, we should not use it (the user said use only when relevant). We won't mention it.\n\nContent plan:\n- Intro: print not merely cheap duplication but a medium with properties (fixity, reproducibility, low marginal cost, addressability, mass media).\n- Education: standardization of texts, literacy, universities, catechism, textbooks, errors, compressibility, cost, vernacular, access vs elite control, incremental corrections. Examples: Johann Gutenberg (~1450s), Mainz; vernacular Bible (Wycliffe, Tyndale, Luther), Protestant; universities; Charlemagne? not print. ",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 2000,
+    "completion_tokens": 512,
+    "total_tokens": 2512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "2000-prose-3",
+  "kind": "prose",
+  "trial": 3,
+  "target_input": 2000,
+  "actual_input": 2000,
+  "output_budget": 512,
+  "request_sha256": "3ed08134cd35984084068e8736ac355c927bde757cb5f8f58ad0d3732a7cfbe7",
+  "configuration": "current",
+  "acceptance": 0.642,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 32091.0,
+    "draft_accepted_inputs": 21265.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 32566.0,
+    "draft_accepted_inputs": 21570.0
+  },
+  "reasoning_chars": 2214,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

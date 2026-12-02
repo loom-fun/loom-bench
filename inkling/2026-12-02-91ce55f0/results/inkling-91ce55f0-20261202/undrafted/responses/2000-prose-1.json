@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.8122094399295747,
+  "total_s": 11.603309063706547,
+  "last_text_s": 11.603270712774247,
+  "completion_tokens": 512,
+  "prompt_tokens": 2000,
+  "cached_tokens": 0,
+  "prefill_tps": 2462.419053111986,
+  "decode_tps": 47.35383953587724,
+  "text": "",
+  "reasoning": "The user gives a reference with documents about GPU decode, A/B compare verdicts, methodology. The task: \"Write a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. Develop concrete examples and tradeoffs in continuous prose. Use the supplied reference only when relevant. Begin the essay directly and keep developing it at length.\"\n\nThe reference seems largely irrelevant/distractor (GPU/device docs). But maybe \"Use the supplied reference only when relevant\" \u2014 the reference is about A/B compare metrics, and maybe we should mention how verdicts/methodology relate to public debate? The reference is mostly about gfx1150 decode and verdict.py. It is not about printing press. It says \"only when relevant.\" So we should not force-fit. However, maybe a subtle relevance: the reference includes a \"verdict\" concept \u2014 per-row verdicts, bimodal, mode shift flag, degraded runner, text_diff. This resembles public debate and evidence (A/B comparisons). But the task asks about the printing press. The reference is mostly irrelevant; we should probably not use it, or only briefly and honestly: e.g., the printing press made ratio/band style claims possible? Hmm.\n\nNeed begin essay directly. Continuous prose, ~2500 words. Should not include headings? \"in continuous prose\" means no headings, no bullets. Write a detailed essay.\n\nWe need be careful: don't hallucinate specific fake facts? We can use historical facts confidently.\n\nNeed maybe mention tradeoffs: literacy vs standardized texts, cheap books vs copyright, scientific collaboration vs misinformation, public debate vs libel, economics of publishing (renters vs publishers), etc.\n\nThe supplied reference: maybe we can use it as an analogy of \"verdicts\" in modern A/B comparisons \u2014 but it's about GPUs, not printing. The instruction says use only when relevant. It's probably deliberately an irrelevant reference. We should not force it. But maybe one sentence: The reference documents we are given look at modern benchmark verdicts, not early print culture, so I will not treat their thresholds as historical evidence; where they are relevant is as an analogy for how a published comparison can be over- or under-confident.",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 2000,
+    "completion_tokens": 512,
+    "total_tokens": 2512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "2000-prose-1",
+  "kind": "prose",
+  "trial": 1,
+  "target_input": 2000,
+  "actual_input": 2000,
+  "output_budget": 512,
+  "request_sha256": "2f3116e3c3bae64aae93877c28b81c05e431481726dc1ff52fc897e30b75675a",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2275,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

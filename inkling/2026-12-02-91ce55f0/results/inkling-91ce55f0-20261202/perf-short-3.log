@@ -1,0 +1,3 @@
+decode_tps: 300/300 completion tokens, 63.85 tok/s
+decode_tps_2k: 256/256 completion tokens, 63.73 tok/s
+{"label": "inkling-refresh-3", "kind": "loom", "time": "2026-12-02 07:27:31", "thinking": "template", "warmup_decode_tps": 67.78, "completion_tokens": {"decode_tps": [300], "decode_tps_2k": [256]}, "acceptance": {"decode_tps": 0.567, "decode_tps_2k": 0.607}, "decode_tps": 63.85, "prefill": [{"prompt_tokens": 1260, "prefill_tps": 2083.6, "min": 2078.7, "max": 2147.4, "n": 3}, {"prompt_tokens": 2456, "prefill_tps": 2442.2, "min": 2432.3, "max": 2485.7, "n": 3}], "decode_tps_2k": 63.73}

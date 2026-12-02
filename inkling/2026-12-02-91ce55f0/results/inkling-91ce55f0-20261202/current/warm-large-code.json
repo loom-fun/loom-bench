@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.2553337528370321,
+  "total_s": 7.061569216195494,
+  "last_text_s": 7.061429174151272,
+  "completion_tokens": 512,
+  "prompt_tokens": 107,
+  "cached_tokens": 0,
+  "prefill_tps": 419.0593637195049,
+  "decode_tps": 75.0782136102962,
+  "text": "",
+  "reasoning": "The user asks: [warm-current-large-code] Write Python source code only. Implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nThey explicitly want source code only, no explanations outside code. Need produce code. We need implement carefully. Need decide content. Since \"source code only\" likely output one code block with Python source. Should include unit tests in same file or as tests? They say include ... and unit tests. Could include unit tests in the same module guarded by if __name__ == \"__main__\" or a separate test section. \"Write Python source code only\" and \"avoid placeholders and explanations outside the code\" means no comments? Comments inside code are okay? They said source code only, so code can have docstrings/comments. Need produce a reusable HTTP retry client using standard-library dataclasses and typing. Need standard library only. Need include transport protocol. Use typing.Protocol. Need dataclasses. Need Retry-After parsing. Need idempotency rules. Need validation. Need logging. Need cancellation. Unit tests.\n\nNeed craft robust code. Let's design.\n\nModule structure:\n- from __future__ import annotations\n- imports: dataclass, field, asdict? maybe not; typing.Protocol, runtime_checkable, TypeAlias, Self? standard library typing has Self in 3.11; avoid for broader. Use TypeVar.\n- import random, time, logging, math, datetime, enum? Maybe simple.\n- import urllib.error? transport protocol abstracts HTTP. We don't need actual HTTP implementation; transport protocol allows injecting fake. But maybe include a minimal urllib Transport? User asks reusable client with transport protocol; unit tests. Could include only client and protocol, not actual HTTP transport. But \"reusable HTTP retry client\" maybe should include a default transport? They specifically say standard-library dataclasses and typing; \"a transport protocol\". We can include a urllib.request-based transport as an optional default? That would add code but useful. However \"avoid placeholders\" and detail. Including a default transport increases complexity. But tests can define",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 107,
+    "completion_tokens": 512,
+    "total_tokens": 619,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

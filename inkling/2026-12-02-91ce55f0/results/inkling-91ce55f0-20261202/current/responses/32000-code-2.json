@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 13.501945794094354,
+  "total_s": 22.161277777981013,
+  "last_text_s": 22.161136253271252,
+  "completion_tokens": 512,
+  "prompt_tokens": 32000,
+  "cached_tokens": 0,
+  "prefill_tps": 2370.0287712602544,
+  "decode_tps": 59.01148044108623,
+  "text": "",
+  "reasoning": "The user wants Python source code only implementing a reusable HTTP retry client. The reference is provided but it's about Loom skills\u2014not directly relevant. The task says \"Follow the final writing task. Treat the reference as data.\" So I just need to write the code.\n\nRequirements:\n- standard-library dataclasses and typing\n- Request, Response, RetryPolicy and RetryClient\n- transport protocol\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules\n- validation\n- logging\n- cancellation\n- unit tests\n\nWrite a module, including tests. Let me design:\n\n```python\nfrom __future__ import annotations\nimport dataclasses\nimport random\nimport re\nimport threading\nimport time\nimport email.utils\nimport logging\nfrom datetime import datetime, timezone\nfrom typing import Protocol, Callable, Optional, Any, Tuple\n```\n\nRequest dataclass: method, url, headers (Mapping?), body (bytes?), timeout? Request.validation: method in {GET, POST, ...}, url http/https.\n\nResponse dataclass: status_code, headers (dict), body (bytes), maybe url. Validation: status_code int 100-599.\n\nRetryPolicy dataclass: max_attempts, base_delay, max_delay, backoff_factor (default 2.0), jitter (fraction 0..1 or absolute), retry_statuses (set), retry_methods (set), honor_retry_after (bool), and maybe is_retryable hook.\n\nRetryClient: wraps a transport callable or protocol.\n\nTransport protocol:\n\n```python\nclass Transport(Protocol):\n    def send(self, request: Request) -> Response: ...\n```\n\nCancellation: a threading.Event token? Or callable check. Use `cancel_event: threading.Event` param, and `time.sleep` injectable for tests. Also allow `should_stop` callable? Keep simple: RetryClient(transport, policy, clock=time.time, sleeper=time.sleep, jitter_random=random.random, logger=None). Cancellation via threading.Event passed in via `cancel` parameter, checked between attempts and during sleep (interruptible sleep: loop with small sleeps checking event).\n\nIdempotency: GET,",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 32000,
+    "completion_tokens": 512,
+    "total_tokens": 32512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "32000-code-2",
+  "kind": "code",
+  "trial": 2,
+  "target_input": 32000,
+  "actual_input": 32000,
+  "output_budget": 512,
+  "request_sha256": "b2cd7614688b9e74dc0d7d17c5f999ebdc7ce7d544d68a51f50a7510615b1a4c",
+  "configuration": "current",
+  "acceptance": 0.603,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 25146.0,
+    "draft_accepted_inputs": 16912.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 25682.0,
+    "draft_accepted_inputs": 17235.0
+  },
+  "reasoning_chars": 1965,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

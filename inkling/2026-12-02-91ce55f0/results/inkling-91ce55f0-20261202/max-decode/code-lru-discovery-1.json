@@ -1,0 +1,41 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.2324420129880309,
+  "total_s": 28.72523344308138,
+  "last_text_s": 28.72512638196349,
+  "completion_tokens": 2048,
+  "prompt_tokens": 96,
+  "cached_tokens": 0,
+  "prefill_tps": 413.00623224659176,
+  "decode_tps": 71.84273274951964,
+  "text": "",
+  "reasoning": "The user wants a production-quality Python LRU cache with:\n1. TTL (time-to-live)\n2. Monotonic injected clock\n3. Thread safety\n4. Capacity eviction\n5. Statistics\n6. Comprehensive unittest tests\n7. Complete module and tests\n8. Detailed type annotations and docstrings\n9. Standard library only\n\nLet me design this carefully.\n\n**Design considerations:**\n\n1. **Monotonic injected clock**: The clock should be injected so tests can control time. Use `Callable[[], float]` type. Default should be `time.monotonic`. Type: `Clock = Callable[[], float]`.\n\n2. **Thread safety**: Use `threading.RLock` (reentrant lock, though plain Lock might suffice; RLock is safer for internal helpers). Also need a consistent snapshot-based statistics approach.\n\n3. **Capacity eviction**: Classic LRU using `OrderedDict` (or a dict-based approach where insertion order is maintained \u2014 in modern Python, dicts are insertion-ordered, and we can use move-to-end for LRU). OrderedDict is the canonical approach. On access, move key to end (most recently used). On eviction, pop from front.\n\n4. **TTL**: Each entry stores (value, expires_at) where expires_at = clock() + ttl. On access, check expiry \u2014 if expired, delete and treat as miss. Also, expired entries could be lazily purged. Optionally a `purge_expired()` method. Should expiration count as a \"miss\" or a distinct statistic? Probably count as a miss but maybe also track `expired` count separately. Let me track stats: hits, misses, evictions, expirations, plus maybe sets/deletes, and current size. Also maybe hits on expired items count as miss and increment expirations.\n\n5. **Statistics**: A dataclass-like snapshot returned by a method. Maybe an immutable snapshot (frozen dataclass or namedtuple). Thread-safe snapshot via lock. Include: hits, misses, evictions, expirations, sets (writes), deletes (explicit deletes), maybe `hit_rate` computed property.\n\n6. **API**:\n   - `get(key, default=None)` or `__getitem__`, `get(key, default)`\n   - `set(key, value)` or `put`\n   - `__setitem__`, `__getitem__`, `__contains__`, `__len__`\n   - `delete(key)` / `pop`, `__delitem__`\n   - `clear()`\n   - `purge_expired()`\n   - `stats()` returning a snapshot\n   - `__repr__`\n\n7. **Type annotations**: Use `Generic[K, V]` with type variables. Details:\n   ```python\n   from typing import Generic, TypeVar, Callable, Optional, Any, Hashable, Dict, Tuple\n   K = TypeVar(\"K\", bound=Hashable)\n   V = TypeVar(\"V\")\n   Clock = Callable[[], float]\n   ```\n   Python 3.9+? Use `from __future__ import annotations` to support modern syntax. Keep compatible with 3.9 maybe. Use `Optional`/`Union` carefully. With `from __future__ import annotations`, we can use `float | None` in annotations on 3.9? No \u2014 `X | Y` in annotations is fine with `from __future__ import annotations` since they're strings, but it's not evaluated at runtime. Yes, that works on 3.7+. But dataclass fields etc. are still fine as strings. Actually with `from __future__ import annotations`, all annotations become strings, so `float | None` works in annotations even on older versions. But runtime type checking with e.g. `isinstance` \u2014 not needed.\n\n8. **TTL details**: \n   - `ttl` parameter: `Optional[float]` \u2014 `None` means no expiration. Must be `>= 0`? A ttl of 0 means items expire immediately; validate `ttl > 0`? Let's allow `ttl >= 0` but reject negative. Actually ttl = 0 means immediate expiry \u2014 could be allowed but let's require positive? I'll allow 0 and treat as expires immediately (each access checks). Simpler: require `ttl > 0` or `None`. I'll validate `ttl is None or ttl > 0`. Hmm, ttl=0 might be legitimate? Let's just require `> 0` for simplicity and document it. Or allow >= 0 where 0 is immediately expired... I'll go with `ttl > 0` validation raising ValueError. Actually let me allow `ttl >= 0`? If 0, the entry is stored but immediately expired \u2014 that's coherent. But misuse. Keep it strict: positive. Document.\n   - Per-entry TTL or global TTL? A production-quality one might support per-set TTL override: `set(key, value, ttl=None)` where None means use default. That's a nice touch. I'll support `ttl` override per set call. Validation: positive or None.\n   - Also possibly `default_ttl`. I'll name it `ttl` in constructor.\n\n9. **Capacity**: must be >= 1. Validate. `max_size: int`. What if value overwritten \u2014 no capacity change. Deleting an existing key and re-setting moves to end.\n\n10. **Statistics semantics**:\n    - `hits`: successful get of unexpired item\n    - `misses`: get of absent or expired item\n    - `evictions`: capacity evictions (key evicted silently) \u2014 includes... note expired items are removed but not counted as evictions, they're \"expired\".\n    - `expirations`: number of entries found expired and removed (lazy purge)\n    - `sets`: number of successful puts (including update overwrite? Maybe count sets as number of put operations that resulted in stored item \u2014 or count both `sets` and `overwrites`? Keep simple: `sets` = number of `set` calls that stored a value, `overwrites` separate? I'll track: `sets` (new inserts), `overwrites` (replacement of existing unexpired key), `deletes` (successful explicit deletes), `expirations`, `evictions`, `hits`, `misses`. Plus `purge_expired` removals count as expirations too.\n    - Also reset_stats() method.\n    - Hit rate: `hits / (hits + misses)`, avoiding division by zero.\n\n    Snapshot: frozen dataclass `CacheStats` with fields and a `hit_rate` property. But a frozen dataclass with computed property in the same file is fine.\n\n11. **Thread safety**: \n    - single `threading.RLock` protecting all mutable state.\n    - `get` path: check lock; item = store.get(key); if item is None \u2192 miss. Check expiry: if expired \u2192 remove, count expiration, count miss. Else move_to_end, count hit, return value.\n    - Note: Option `thread-local`? No, keep simple.\n\n12. **Snapshot mutation safety**: Returning internal value objects \u2014 for generic V, can't copy; document that values are stored by reference and returned as-is. Could offer optional `copy`? Keep simple, document.\n\n13. **__slots__?** For performance, maybe not necessary. Could add `__slots__` to the class. With Generic, `__slots__` can conflict with Generic's `__init__`? No, Generic uses `__init__`? Actually `Generic` doesn't add instance attributes, so `__slots__` works fine with Generic in Python 3. Wait \u2014 `Generic` inherits from `object`, defining `__slots__ = ()`, so subclass can use `__slots__` safely. Yes, `class Foo(Generic[T]): __slots__ = (...)` works.\n\n14. **The inner entry**: Store as tuple/NamedTuple: `_Entry(value, expires_at, added_at?)`. Maybe store `expires_at: float | None`. No need for inserted time. Keep `value` and `expires_at`.\n\n15. **purge_expired()**: iterate over `OrderedDict.items()` and delete expired entries; count expirations. For efficiency, could use two-pointer approach since items in order of insertion may not be sorted by expiry if per-set TTLs vary. Simplest correct: iterate all items. Fine.\n\n",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 96,
+    "completion_tokens": 2048,
+    "total_tokens": 2144,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "code-lru",
+  "kind": "code",
+  "trial": 1,
+  "phase": "discovery",
+  "budget": 2048,
+  "acceptance": 0.633,
+  "counters_before": {
+    "draft_proposed_tokens": 39573.0,
+    "draft_accepted_inputs": 25946.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 41680.0,
+    "draft_accepted_inputs": 27279.0
+  },
+  "request_sha256": "2467ab42ca0877c51382aedfa42a0c6634aa066f72c0505fc668b804fd61dc8b",
+  "reasoning_chars": 6984,
+  "visible_chars": 0,
+  "eligible": true
+}

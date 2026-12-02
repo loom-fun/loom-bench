@@ -1,0 +1,18 @@
+{
+  "model": "Inkling-2-Mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "[maxdecode-code-lru-1-discovery] Complete the requested task carefully and in detail."
+    },
+    {
+      "role": "user",
+      "content": "Implement a production-quality Python LRU cache with TTL, a monotonic injected clock, thread safety, capacity eviction, statistics, and comprehensive unittest tests. Include the complete module and tests, with detailed type annotations and docstrings. Use only the standard library."
+    }
+  ],
+  "max_tokens": 2048,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  }
+}

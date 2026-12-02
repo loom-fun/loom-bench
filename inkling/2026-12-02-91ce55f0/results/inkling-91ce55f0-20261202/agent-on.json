@@ -1,0 +1,201 @@
+{
+ "turns": [
+  {
+   "task": "What's the weather in Paris right now? U",
+   "step": 0,
+   "prompt_tokens": 213,
+   "rendered_tokens": 213,
+   "cached": 0,
+   "completion": 59,
+   "finish": "tool_calls",
+   "calls": [
+    "get_weather"
+   ],
+   "render_ok": true,
+   "history_verbatim": true,
+   "reuse_ok": true,
+   "calls_ok": true
+  },
+  {
+   "task": "What's the weather in Paris right now? U",
+   "step": 1,
+   "prompt_tokens": 297,
+   "rendered_tokens": 297,
+   "cached": 271,
+   "completion": 187,
+   "finish": "stop",
+   "calls": [],
+   "render_ok": true,
+   "history_verbatim": true,
+   "reuse_ok": true,
+   "calls_ok": true
+  },
+  {
+   "task": "Now check Tokyo and London too, then tel",
+   "step": 0,
+   "prompt_tokens": 506,
+   "rendered_tokens": 506,
+   "cached": 483,
+   "completion": 100,
+   "finish": "tool_calls",
+   "calls": [
+    "get_weather",
+    "get_weather"
+   ],
+   "render_ok": true,
+   "history_verbatim": true,
+   "reuse_ok": true,
+   "calls_ok": true
+  },
+  {
+   "task": "Now check Tokyo and London too, then tel",
+   "step": 1,
+   "prompt_tokens": 656,
+   "rendered_tokens": 656,
+   "cached": 605,
+   "completion": 120,
+   "finish": "stop",
+   "calls": [],
+   "render_ok": true,
+   "history_verbatim": true,
+   "reuse_ok": true,
+   "calls_ok": true
+  },
+  {
+   "task": "What is (24 - 12) * 3.5? Use the calcula",
+   "step": 0,
+   "prompt_tokens": 797,
+   "rendered_tokens": 797,
+   "cached": 775,
+   "completion": 66,
+   "finish": "tool_calls",
+   "calls": [
+    "calculator"
+   ],
+   "render_ok": true,
+   "history_verbatim": true,
+   "reuse_ok": true,
+   "calls_ok": true
+  },
+  {
+   "task": "What is (24 - 12) * 3.5? Use the calcula",
+   "step": 1,
+   "prompt_tokens": 877,
+   "rendered_tokens": 877,
+   "cached": 862,
+   "completion": 27,
+   "finish": "stop",
+   "calls": [],
+   "render_ok": true,
+   "history_verbatim": true,
+   "reuse_ok": true,
+   "calls_ok": true
+  }
+ ],
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a helpful assistant. Use the tools when they help."
+  },
+  {
+   "role": "user",
+   "content": "What's the weather in Paris right now? Use the tool."
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "The user asks for weather in Paris right now and says use the tool. Need call get_weather. Then answer.",
+   "tool_calls": [
+    {
+     "id": "call_1_0",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_1_0",
+   "content": "{\"temp_c\": 18, \"sky\": \"sunny\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "Paris right now: sunny, 18\u00b0C (about 64\u00b0F).",
+   "reasoning_content": "The tool returned temp 18C sky sunny. Need answer concise. Could mention just current conditions reported. Maybe include that it was returned for Paris. We can answer directly. Should we convert to Fahrenheit? Maybe helpful. Calculator can do 18C to F: (18*9/5)+32 = 64.4 F. Could use calculator? Not necessary but maybe use tool for arithmetic if including. The instruction says use tools when they help; arithmetic is simple. To be safe, use calculator? The user asked weather, not conversion. Could include Fahrenheit by calculation. We already used weather tool. I think answer: Paris is sunny with temp 18\u00b0C (about 64\u00b0F). Need note 'right now' as returned by tool. Fine."
+  },
+  {
+   "role": "user",
+   "content": "Now check Tokyo and London too, then tell me which of the three cities is warmest."
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "The user wants Tokyo and London weather too, then compare with Paris. Use get_weather tool for Tokyo and London in parallel. Then compare with Paris from previous result.",
+   "tool_calls": [
+    {
+     "id": "call_5_0",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Tokyo\"}"
+     }
+    },
+    {
+     "id": "call_5_1",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"London\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_5_0",
+   "content": "{\"temp_c\": 24, \"sky\": \"cloudy\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_5_1",
+   "content": "{\"temp_c\": 12, \"sky\": \"rain\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "- Tokyo: 24\u00b0C, cloudy  \n- Paris: 18\u00b0C, sunny  \n- London: 12\u00b0C, rain  \n\nWarmest: Tokyo.",
+   "reasoning_content": "Need compare. Paris 18 sunny, Tokyo 24 cloudy, London 12 rain. Warmest Tokyo. Need maybe convert Tokyo to F? 24C = 75.2F, London 12 = 53.6F, Paris 64.4F. Not required but nice. Ensure no false precision beyond tool. Answer concise."
+  },
+  {
+   "role": "user",
+   "content": "What is (24 - 12) * 3.5? Use the calculator."
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "The user asks arithmetic: (24 - 12) * 3.5. Need use calculator tool. Do that.",
+   "tool_calls": [
+    {
+     "id": "call_9_0",
+     "type": "function",
+     "function": {
+      "name": "calculator",
+      "arguments": "{\"expression\":\"(24 - 12) * 3.5\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_9_0",
+   "content": "{\"result\": 42.0}"
+  },
+  {
+   "role": "assistant",
+   "content": "42.0",
+   "reasoning_content": "Need answer. Could mention 12*3.5=42. No extra."
+  }
+ ]
+}

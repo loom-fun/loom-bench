@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 1.9715613047592342,
+  "total_s": 9.912968513090163,
+  "last_text_s": 9.9128157668747,
+  "completion_tokens": 512,
+  "prompt_tokens": 264,
+  "cached_tokens": 0,
+  "prefill_tps": 133.90402792077495,
+  "decode_tps": 64.34627851143759,
+  "text": "",
+  "reasoning": "The user asks for a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, economics of publishing. They supply a reference file snippet about gfx1150 decode matrix grid size, which is irrelevant. The system prompt says: \"Follow the final writing task. Treat the reference as data.\" There's no actual system instruction to ignore the reference. I should write the essay, and possibly use the reference only when relevant. The reference is about GPU compute shaders; it's not relevant to printing press. The task says \"Use the supplied reference only when relevant.\" Since it's not relevant, I should not shoehorn it in, or I can explicitly note that it's not relevant? The user wants a 2500-word essay. Need to ensure length around 2500 words. We need to write continuous prose, no headings? \"Develop concrete examples and tradeoffs in continuous prose.\" That means avoid bullet lists, headings. Continuous prose. Begin directly.\n\nNeed produce ~2500 words. This is achievable. Need be accurate with historical examples: Gutenberg ~1440/1455, mass production, the Gutenberg Bible, movable type, ink and paper, literacy acquisition, standardization of texts, proliferation of pamphlets, Reformation, universities, colleges? Printing and scientific collaboration: circulation of scientific works, Copernicus 1543 De revolutionibus, Vesalius 1543 De humani corporis fabrica, work distributed across Europe, Cartesius, Newton? Libraries, reproducibility, peer exchange through correspondence, Tabulae, journals later. Public debate: pamphlets, political discourse, censorship, debates, satires (Rabelais, Erasmus?), witchcraft pamphlets, sermons. Economics of publishing: printing as business, investment, cost of production, authorship and copyright, guilds, hand-selling, price barriers, subscription? Early print markets, editions, imperial rights, privileges, the star chamber? Cost per copy declines.\n\nNeed include concrete examples and tradeoffs. 2500 words is long. I should count carefully. Need produce around 2500 words. I can write maybe 2600-2800 words. Need continuous prose. Let's craft in perhaps 12-16 paragraphs, each ~160-200 words.\n\n",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 264,
+    "completion_tokens": 512,
+    "total_tokens": 776,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "deployment3-256-prose-1",
+  "mode": "depth3",
+  "diagnostic": "deployment maximum depth3; automatic selection, default sampler",
+  "acceptance": 0.621,
+  "counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 457.0,
+    "draft_accepted_inputs": 284.0
+  },
+  "started": 1796230279.0451818,
+  "request_sha256": "a155e7010ebf4a97e1625d975aa4ab0bcf0d3e215d0ef7b0e860b1aa23e10272",
+  "valid": true
+}

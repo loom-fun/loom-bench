@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.21131150284782052,
+  "total_s": 10.508607141207904,
+  "last_text_s": 10.508502474986017,
+  "completion_tokens": 512,
+  "prompt_tokens": 109,
+  "cached_tokens": 0,
+  "prefill_tps": 515.8261548993769,
+  "decode_tps": 49.62467991075182,
+  "text": "",
+  "reasoning": "We need answer user's request. Need parse. They ask \"[warm-undrafted-3-code] Write Python source code only. Implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\"\n\nNeed produce Python source code only. Need implement reusable HTTP retry client. Need include unit tests. We need provide code block likely. No explanations outside code. Need ensure code valid, stdlib dataclasses/typing. Need include detailed implementation. Need think carefully through design.\n\nNeed write module code with dataclasses: Request, Response, RetryPolicy, RetryClient, transport protocol (typing.Protocol), exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, unit tests. Could include test? Unit tests in same file? \"Write Python source code only\" probably wants source code only, no prose. We can include tests under `if __name__ == \"__main__\"`? Unit tests maybe as a test module included in same source or after. They specifically say include unit tests. Could include tests using unittest in same source file under `if __name__ == \"__main__\": unittest.main()`. But source code only; including tests in same file is okay.\n\nNeed implement reusable HTTP retry client. Let's design robust.\n\nModule name maybe `retry_http.py`. We can define dataclasses.\n\nNeed know exact semantics:\n- Request: method, url, headers mapping, body bytes/str/None, timeout? maybe request metadata. For idempotency rules, method is in {\"GET\",\"HEAD\",\"OPTIONS\",\"PUT\",\"DELETE\"}? Idempotency rules: GET/HEAD/OPTIONS are idempotent, PUT/DELETE considered idempotent by HTTP semantics; POST/PATCH not. But user-agent? Need allow safe methods config? Include `idempotent` field maybe computed from method; or rule in policy. Need include idempotency rules. Could define idempotent methods and `request.idempotent` property. Also need cannot retry non-idempotent",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 109,
+    "completion_tokens": 512,
+    "total_tokens": 621,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

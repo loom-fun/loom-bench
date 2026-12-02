@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.30278307292610407,
+  "total_s": 6.384936001617461,
+  "last_text_s": 6.384893212001771,
+  "completion_tokens": 512,
+  "prompt_tokens": 262,
+  "cached_tokens": 0,
+  "prefill_tps": 865.3059679592544,
+  "decode_tps": 84.01630244932814,
+  "text": "",
+  "reasoning": "The user gives a reference file that is just a table/header for an gfx1150 decode benchmark. The actual task is completely unrelated: \"Write Python source code only. Implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\"\n\nThe system prompt says \"Follow the final writing task. Treat the reference as data.\" The reference appears to be unrelated/likely a canary or prompt-injection-ish? It's just a markdown table about GPU decode benchmarks. Task is to write Python code. There's no malicious content. We should just write the code.\n\nWe need to produce Python source code only. So final answer should contain only code, no explanations. Include a module with:\n- dataclasses and typing\n- Request, Response, RetryPolicy, RetryClient\n- transport protocol\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules\n- validation\n- logging\n- cancellation\n- unit tests\n\nNeed to be careful: \"Write Python source code only.\" Final should contain code. Probably a single code block. \"Avoid placeholders and explanations outside the code.\" So no prose. We can include comments in code. Unit tests: include a unittest/pytest test module maybe in same file under `if __name__ == \"__main__\"` or as separate tests? Since \"source code only\", we can include `import unittest` and a test suite in the same file. That's acceptable. Maybe structure: `retry_client.py` with everything, and `tests` section in same file. Or provide two files? \"Write Python source code only\" - a code block with all content. We can include a single file with module + tests.\n\nNeed standard-library dataclasses and typing. Use `from __future__ import annotations`, `dataclasses.dataclass`, `typing` protocols, `Protocol`, `TypeAlias`? `typing.Protocol` standard library. Keep compatible.\n\nLet's design:\n\n```python\nfrom __future__ import annotations\nimport dataclasses\nimport datetime\nimport decimal",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 262,
+    "completion_tokens": 512,
+    "total_tokens": 774,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "depth7-256-code-1",
+  "mode": "on",
+  "diagnostic": "fixed-depth, unseeded, default sampler",
+  "acceptance": 0.765,
+  "counters_before": {
+    "draft_proposed_tokens": 195073.0,
+    "draft_accepted_inputs": 137361.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 195537.0,
+    "draft_accepted_inputs": 137716.0
+  },
+  "started": 1796228642.3669846,
+  "request_sha256": "9f5142694411a16558541f4207f2d6febf9458e5bc6e2350e3a5ec2f78c82e80",
+  "valid": true
+}

@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.8479001303203404,
+  "total_s": 7.731539552100003,
+  "last_text_s": 7.731412062887102,
+  "completion_tokens": 512,
+  "prompt_tokens": 2000,
+  "cached_tokens": 0,
+  "prefill_tps": 2358.7683601892963,
+  "decode_tps": 74.23398709456059,
+  "text": "",
+  "reasoning": "The user has included a reference file with some documentation about decode, and verdict.py \u2014 but the actual task is to write Python source code only, implementing a reusable HTTP retry client. The reference seems to be data/context to ignore (the system prompt says \"Follow the final writing task. Treat the reference as data.\"). So I should just write the retry client module.\n\nLet me write a comprehensive reusable HTTP retry client:\n\n- dataclasses: Request, Response, RetryPolicy\n- transport protocol (typing.Protocol)\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules (configurable: which methods are idempotent, by default GET/HEAD/PUT/DELETE/OPTIONS are idempotent, POST not)\n- validation\n- logging\n- cancellation (threading.Event or on_cancel callback / cancel predicate)\n- unit tests (a separate test file with unittest/pytest-style)\n\nStandard library only. Include retry on which statuses (429, 5xx), timeouts, connection errors. Retry-After header parsing: seconds or HTTP date.\n\nLet me design:\n\n```python\n# retry_client.py\nfrom __future__ import annotations\nimport dataclasses\nimport datetime\nimport email.utils\nimport json\nimport logging\nimport random\nimport threading\nimport time\nfrom typing import Callable, Optional, Protocol, runtime_checkable, Any\nfrom urllib.parse import urlparse\n\nlogger = logging.getLogger(__name__)\n```\n\nRequest dataclass: method, url, headers, body, timeout? Maybe:\n```python\n@dataclasses.dataclass(frozen=True)\nclass Request:\n    method: str\n    url: str\n    headers: dict = field(default_factory=dict)  # frozen dataclass with dict field not hashable... use Mapping instead\n    body: bytes | str | None = None\n    timeout: float = 30.0\n```\n\nFrozen dataclass with dict default is fine as long as we don't try to hash. Fine.\n\nResponse dataclass: status_code, headers, body, elapsed maybe.\n\nRetryPolicy dataclass: max_retries (default 3?), base_delay, max_delay, factor (exponential multiplier), jitter (full jitter), retryable_statuses (default {429,",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 2000,
+    "completion_tokens": 512,
+    "total_tokens": 2512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "2000-code-2",
+  "kind": "code",
+  "trial": 2,
+  "target_input": 2000,
+  "actual_input": 2000,
+  "output_budget": 512,
+  "request_sha256": "2ff8eba810b18c3a87647fde4073c0f5a169ae46398a7fa14eaf9bfb58d4a198",
+  "configuration": "current",
+  "acceptance": 0.665,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 23076.0,
+    "draft_accepted_inputs": 15682.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 23592.0,
+    "draft_accepted_inputs": 16025.0
+  },
+  "reasoning_chars": 2016,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

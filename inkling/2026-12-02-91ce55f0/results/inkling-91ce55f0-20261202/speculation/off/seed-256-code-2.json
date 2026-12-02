@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.256952378898859,
+  "total_s": 10.64527773996815,
+  "last_text_s": 10.645236782729626,
+  "completion_tokens": 512,
+  "prompt_tokens": 255,
+  "cached_tokens": 0,
+  "prefill_tps": 992.4017870267412,
+  "decode_tps": 49.18983399528427,
+  "text": "",
+  "reasoning": "The user wants me to write Python source code only. Implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nThe reference is a partial FILE content about gfx1150 decode \u2014 but the task explicitly says \"Follow the final writing task. Treat the reference as data.\" So the reference is mostly irrelevant data; the actual task is coding. The reference seems to be a data snippet that I should not reproduce? It says treat the reference as data. The final writing task is the Python code. We should not output the reference content.\n\nWe need to write Python source code only. We should avoid explanations outside the code. Meaning final answer should be code only, no prose. Likely a code block? \"Write Python source code only\" means output should be Python code, no explanation. We can wrap in a code fence? Code fences are usually acceptable but \"source code only\" maybe no fence. Need be careful. Since final answer should be just code, perhaps output a single Python file content without markdown fences. However, the instructions say avoid placeholders and explanations outside the code. So final message should be the source code only. Could include a code fence but that's extra. Better output raw code.\n\nNeed implement reusable HTTP retry client.\n\nDesign:\n- dataclasses: Request, Response, RetryPolicy\n- typing: Protocol for transport\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules\n- validation\n- logging\n- cancellation\n- unit tests\n\nLet's design in detail.\n\nUse standard library: dataclasses, typing, time, random, logging, datetime, email.utils maybe, threading, collections.abc? Use typing.Protocol, TypeVar, Generic? Keep with typing.\n\nRequest dataclass:\n```python\n@dataclass(frozen=True)\nclass Request:\n    method: str\n    url: str\n    headers: Mapping[str, str] = field(default_factory=dict) # but frozen dataclass cannot easily hold dict; but we can hash? frozen with mapping may not be hashable if dict. Options: use tuple",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 255,
+    "completion_tokens": 512,
+    "total_tokens": 767,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "seed-256-code-2",
+  "mode": "off",
+  "diagnostic": "same seed, repository sampler; boundary request may switch drafter mid-generation",
+  "acceptance": null,
+  "counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "started": 1796230391.3805575,
+  "request_sha256": "be34ba84942ad3efb357766e81c6376663a1bd5441232db39b9e1498521f3d5b",
+  "valid": true
+}

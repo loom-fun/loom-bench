@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 21.00498099019751,
+  "total_s": 31.05206375196576,
+  "last_text_s": 31.051932877860963,
+  "completion_tokens": 512,
+  "prompt_tokens": 48000,
+  "cached_tokens": 0,
+  "prefill_tps": 2285.1722656830957,
+  "decode_tps": 50.8605345568056,
+  "text": "",
+  "reasoning": "The user asks: \"Write a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. Develop concrete examples and tradeoffs in continuous prose. Use the supplied reference only when relevant. Begin the essay directly and keep developing it at length.\"\n\nThe reference is a huge corpus of files about Loom skills, model ports, GPU kernels, etc. This is mostly irrelevant to the essay topic. We need use reference only when relevant. There is no direct relation between printing press and the Loom reference. We should not fabricate using the reference. We can ignore or note briefly where relevant: printing press analogy to reproducible builds? But user wants the essay about printing press. \"Use the supplied reference only when relevant.\" Since reference is about software publishing/cards/models, maybe relevant to economics of publishing in the sense of publishing model cards and packages: e.g., the reference has `publish_package.py`, `card/promote_staging.py`, `publish_package.py`, baselines, info.json; a nice parallel: printing creates durable, reproducible, shareable artifacts; software packages/model cards do similarly. We can draw an analogy carefully without pretending the reference says something about printing. We should be careful not to misattribute. We can say: \"The reference material in the prompt is not about fifteenth-century printing, but it usefully illustrates the modern side of the economy of publication: durable cards, pinned revisions, reviewable changes.\" That's honest.\n\nNeed produce a detailed ~2500-word essay, continuous prose, begin directly, no headers? \"continuous prose\" suggests avoid headings. We can still write in paragraphs. Avoid making up facts. Need be accurate.\n\nNeed ensure the essay is around 2500 words. Need think through content.\n\nContent outline:\n- Introduction: printing press (Gutenberg, ~1450) as information technology; not prior invention of writing but change in scale, copying, verification, dissemination.\n- Education: before, learning through oral transmission, manuscripts expensive, monasteries and schools; after, standardization of texts, textbook chains, university curricula, vernacular literacy, print culture. Examples: Latin classics; Erasmus; vernacular Bibles; Reformation; schools and universities; catechisms",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 48000,
+    "completion_tokens": 512,
+    "total_tokens": 48512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "48000-prose-1",
+  "kind": "prose",
+  "trial": 1,
+  "target_input": 48000,
+  "actual_input": 48000,
+  "output_budget": 512,
+  "request_sha256": "df99f5eafa269dcf37180d5cf4793103a061251fd036000729e7b35ce5bb459c",
+  "configuration": "current",
+  "acceptance": 0.564,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 16083.0,
+    "draft_accepted_inputs": 11372.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 16622.0,
+    "draft_accepted_inputs": 11676.0
+  },
+  "reasoning_chars": 2376,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

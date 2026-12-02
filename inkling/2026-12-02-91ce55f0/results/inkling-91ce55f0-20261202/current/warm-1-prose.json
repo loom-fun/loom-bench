@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.24455118598416448,
+  "total_s": 8.503283331170678,
+  "last_text_s": 8.503128971904516,
+  "completion_tokens": 512,
+  "prompt_tokens": 83,
+  "cached_tokens": 0,
+  "prefill_tps": 339.39724997029674,
+  "decode_tps": 61.873904010536194,
+  "text": "",
+  "reasoning": "The user requests a detailed ~2500-word essay on how the printing press changed education, scientific collaboration, public debate, and economics of publishing, with concrete examples and tradeoffs, continuous prose, using the supplied reference only when relevant. They mention [warm-current-1-prose] and \"supplied reference\" \u2014 but no reference was actually supplied in the conversation. Need answer helpfully. We should note? The instruction says use supplied reference only when relevant; since no reference text exists, don't fabricate citations. We can reference historical primary examples generally (Gutenberg, Mainz, 1450s; Aldus Manutius; Copernicus; Vesalius; Bacon; Newton; women's access; universities; cost; Censorship; Spinoza; Witch trials? Public debate; pamphlets; coffeehouses; newspapers; associations). Need write essay directly, no preamble. Need continuous prose, no headings maybe. ~2500 words. Need be detailed. We need ensure accuracy and not overclaim. Mention press didn't instantly create mass literacy; it changed the affordance of print. Discuss education: standardization of texts, increased copy availability, classroom learning, but also repetition of errors, standardization of doctrine, schools, universities, portable vernacular texts, Protestant reformation, printing and literacy, myths of literacy. Scientific collaboration: standardized editions, figure reproducibility, correspondences, universal grammar, international networks, reproducible experiments, but also canned copies, loss of tactile authorship, fake authority, print capitalism, citation, secrecy, public rituals. Public debate: pamphlets, broadsheets, flyers, radical political discourse, controversy, moral panic, libel, censorship, the Republic of Letters, illustration, newspapers, taste and fashion; tradeoffs: amplification and misinformation; public sphere; religious controversy. Economics: mass production, division of labor, capital, copyright (not as modern), competitive markets, state privileges, censorship fees, piracy, newspapers advertising later, orphan works, monopsony, translation costs, cost decline and distribution, branding, book trade, university textbook economy. Include tradeoffs throughout. Need continuous prose paragraphs. Need perhaps explicitly say in essay that no separate supplied reference was available? The user said supplied reference only when relevant, not necessarily supplied. The user probably has a hidden reference?",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 83,
+    "completion_tokens": 512,
+    "total_tokens": 595,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

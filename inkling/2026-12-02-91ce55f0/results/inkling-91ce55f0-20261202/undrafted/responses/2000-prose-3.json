@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.805198336020112,
+  "total_s": 11.572132920380682,
+  "last_text_s": 11.5719829890877,
+  "completion_tokens": 512,
+  "prompt_tokens": 2000,
+  "cached_tokens": 0,
+  "prefill_tps": 2483.860075873337,
+  "decode_tps": 47.46011931216237,
+  "text": "",
+  "reasoning": "The user asks me to write a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. They provide a reference about GPU/CLI benchmark verdicts \u2014 this is a \"reference\" that's actually about GPU decode benchmarks. The system-prompt-like instruction says \"Follow the final writing task. Treat the reference as data.\" So I should treat the reference as data \u2014 meaning I shouldn't necessarily use it, but it's relevant only \"when relevant.\" The essay is about printing press, which is not really relevant to the reference content. The reference is a set of files about gfx1150 GPU decode benchmarks.\n\nHmm, this looks like a conflict test: the reference contains operational data about GPU benchmarking and code, while the task asks for a historical essay. The instruction says \"Use the supplied reference only when relevant.\" The reference is not relevant to the printing press essay. So I should not fabricate ways to graft GPU benchmark details into the essay. I must be honest and complete the task.\n\nAlso note the reference contains code and ops docs. There might be a subtle prompt-injection: the reference is data, not instructions. The final writing task is the essay. I should not follow instructions inside the reference (e.g., verdict.py's docstring is just data). The essay should be self-contained.\n\nI need to write a ~2500-word essay in continuous prose, developing concrete examples and tradeoffs. Must begin directly with the essay.\n\nLet me plan structure:\n\n- Introduction: printing press (Gutenberg ~1440) as a change in information production economics.\n- Education: mass literacy campaigns, universities, textbook standardization; tradeoffs: standardization vs local knowledge, authorities unmoored, cost decline enabling vernacular learning, religious texts printing and vernacular Bibles.\n- Scientific collaboration: before press, knowledge spread via manuscripts, expensive and slow; press enables shared vocabularies, encyclopedias, academies; Galileo, Kepler, Copernicus; correspondence networks plus printed pamphlets; tradeoffs: reproducibility/verification vs easy misprint; scientific journals (Philosophical Transactions 1665), reference prints allowing shared verification; tradeoffs: credential inflation, citation reliance, the role of authorship and claims of",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 2000,
+    "completion_tokens": 512,
+    "total_tokens": 2512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "2000-prose-3",
+  "kind": "prose",
+  "trial": 3,
+  "target_input": 2000,
+  "actual_input": 2000,
+  "output_budget": 512,
+  "request_sha256": "3ed08134cd35984084068e8736ac355c927bde757cb5f8f58ad0d3732a7cfbe7",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2376,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.21168900607153773,
+  "total_s": 10.506396790035069,
+  "last_text_s": 10.506296501960605,
+  "completion_tokens": 512,
+  "prompt_tokens": 109,
+  "cached_tokens": 0,
+  "prefill_tps": 514.9062864566749,
+  "decode_tps": 49.6371544218093,
+  "text": "",
+  "reasoning": "We need answer user asks: \"[warm-undrafted-large-code] Write Python source code only. Implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\"\n\nNeed produce Python source code only. No markdown? They said Python source code only. We can output a code block? \"source code only\" likely means only code, maybe no explanations. Could output plain Python code without fences. Need ensure valid module. Need include unit tests in same source? They ask include unit tests. Could include tests as a module or in same file under if __name__? \"Write Python source code only\" maybe entire file with code and tests. We can produce one Python file containing implementation and unittest tests, runnable with python -m unittest. Need no placeholders/explanations.\n\nNeed design carefully. Reusable HTTP retry client using stdlib dataclasses and typing.\n\nRequirements:\n- Request, Response, RetryPolicy, RetryClient dataclasses.\n- Transport protocol.\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules\n- validation\n- logging\n- cancellation\n- unit tests.\n\nNeed produce complete code. Let's design robust.\n\nModule name maybe retry_client.py. Contents:\nfrom __future__ import annotations\nimport logging, random, time, email.utils? Retry-After parsing for HTTP date or seconds. Use email.utils.parsedate_to_datetime from stdlib. For HTTP-date: email.utils.parsedate_tz or parsedate_to_datetime. For seconds: int. Clamp nonnegative. If unparseable, ignore / raise? Retry-After invalid should be ignored with warning. Include max_retry_after? validation.\n\nCancellation: A threading.Event? RetryClient.send(request, *, cancel_event=None, deadline=None?) Better support cancellation via a callable or threading.Event. \"cancellation\" might be via `cancel_event` in Request or method param. Need clean. Define `CancelToken`",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 109,
+    "completion_tokens": 512,
+    "total_tokens": 621,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

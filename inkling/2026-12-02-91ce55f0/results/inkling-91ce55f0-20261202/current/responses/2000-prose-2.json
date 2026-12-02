@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.8809796427376568,
+  "total_s": 9.506510552950203,
+  "last_text_s": 9.506364088039845,
+  "completion_tokens": 512,
+  "prompt_tokens": 2000,
+  "cached_tokens": 0,
+  "prefill_tps": 2270.2000170911683,
+  "decode_tps": 59.24273013675957,
+  "text": "",
+  "reasoning": "The user wants a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. The reference material is about a GPU profiling/benchmark matrix and verdict rules\u2014completely unrelated to the printing press. There's an interesting note: \"Follow the final writing task. Treat the reference as data.\" The final writing task is the essay. The reference appears to be a red herring / domain-mismatched reference. I should treat the reference as data but it's not relevant to the essay; the task says \"Use the supplied reference only when relevant.\" It's not relevant\u2014it's about decode kernel performance, verdicts, etc. So I shouldn't force it in. I can write the essay purely on its own, which is appropriate.\n\nI must be careful: the reference includes potentially misleading data (e.g., \"opportunistic\" decisions). But since the essay is about the printing press, I just shouldn't import GPU facts into it. I should not fabricate a tie-in.\n\nNow write ~2500 words essay in continuous prose (no headers? \"Develop concrete examples and tradeoffs in continuous prose\" \u2014 continuous prose suggests paragraphs, no bullet lists, probably minimal headings. I'll write flowing paragraphs, maybe no headings at all to be safe. Continuous prose = paragraphs of prose. I'll avoid headings and lists.\n\nContent plan:\n- Intro: Gutenberg ~1440, printing in Europe; marks shift from manuscript culture to print culture. Not solely Gutenberg\u2014earlier movable type in China/Korea, but Europe's version fused press + paper, etc.\n- Education: standardization of texts, access to Latin grammar/rhetoric, universities, sects of learning; dissent and literacy growth; also stratification\u2014print scaled elite literacy first; cost of books; schooling costs down; standardized catechisms and compendia (e.g., Erasmus's printed bible). Print created print culture enabling reading silently.\n- Scientific collaboration: Descartes, Galen's texts standardized; small print runs; printing allowed Copernicus's De revolutionibus circulation (1543), Galileo's Sidereus nuncius (1610); resistance from church\u2014broad public availability made errors and challenges circulate; the",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 2000,
+    "completion_tokens": 512,
+    "total_tokens": 2512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "2000-prose-2",
+  "kind": "prose",
+  "trial": 2,
+  "target_input": 2000,
+  "actual_input": 2000,
+  "output_budget": 512,
+  "request_sha256": "750813e92d8fad5e2183f59f0fb22c4f8f3c9e961b87482dbdfbb60b5385b18d",
+  "configuration": "current",
+  "acceptance": 0.548,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 22550.0,
+    "draft_accepted_inputs": 15394.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 23076.0,
+    "draft_accepted_inputs": 15682.0
+  },
+  "reasoning_chars": 2219,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

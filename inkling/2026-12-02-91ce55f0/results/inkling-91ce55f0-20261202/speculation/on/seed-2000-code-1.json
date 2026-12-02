@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.8495672759599984,
+  "total_s": 8.532950629014522,
+  "last_text_s": 8.532827859278768,
+  "completion_tokens": 512,
+  "prompt_tokens": 2000,
+  "cached_tokens": 0,
+  "prefill_tps": 2354.1396386060537,
+  "decode_tps": 66.5071592187122,
+  "text": "",
+  "reasoning": "The user wants Python source code only implementing a reusable HTTP retry client. The reference is mostly irrelevant (a knowledge base decode doc and a verdict.py). The task says follow the final writing task. Need to produce code only. But must ensure it's complete, not placeholders. Since this is a coding task, we should output code. No explanations outside code \u2014 \"avoid placeholders and explanations outside the code.\" So final should be a code block only perhaps.\n\nNeed implement: standard-library dataclasses and typing. Request, Response, RetryPolicy, RetryClient, transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, unit tests.\n\nNeed design carefully. Let's craft a module `retry_client.py` (or just code). Since user says \"Write Python source code only.\" We can include imports, dataclasses, typing, functions, tests using unittest (standard library). No external deps.\n\nDesign:\n\n- `Request` dataclass: method, url, headers (Mapping[str,str] default empty), body (bytes|str|None), timeout seconds, max_response_bytes maybe. Validation: method in allowed set? Retry applies to idempotent methods. Use `__post_init__` to normalize method upper, validate URL scheme/host, body type.\n\n- `Response` dataclass: status_code int 100..599, headers mapping (case-insensitive access maybe), body bytes or str, elapsed? transport. Provide `.get_header(name)`.\n\n- `RetryPolicy` dataclass: max_attempts (>=1), base_delay, max_delay, exponential factor (multiplier), jitter (0..1 or absolute?), backlog? idempotency_methods set default frozenset({\"GET\",\"HEAD\",\"OPTIONS\",\"PUT\",\"DELETE\",\"TRACE\"})? Actually idempotency rules: only retry idempotent methods automatically; for non-idempotent (POST/PATCH) require `allow_non_idempotent=True` and maybe `idempotency_key`. Include `retry_statuses` default {408, 409?, 425, 429, 500,502,503,504}. `retry_on_connection_errors: bool",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 2000,
+    "completion_tokens": 512,
+    "total_tokens": 2512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "seed-2000-code-1",
+  "mode": "on",
+  "diagnostic": "same seed, repository sampler; boundary request may switch drafter mid-generation",
+  "acceptance": 0.596,
+  "counters_before": {
+    "draft_proposed_tokens": 203314.0,
+    "draft_accepted_inputs": 142799.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 203846.0,
+    "draft_accepted_inputs": 143116.0
+  },
+  "started": 1796228777.0198505,
+  "request_sha256": "8613e63a26051520b6286eec95eed9752f734a44c361ca5d0e41a58c90c4c507",
+  "valid": true
+}

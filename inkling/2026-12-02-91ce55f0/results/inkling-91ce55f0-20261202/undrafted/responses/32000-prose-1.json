@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 12.912222237326205,
+  "total_s": 25.969167679082602,
+  "last_text_s": 25.9690683032386,
+  "completion_tokens": 512,
+  "prompt_tokens": 32000,
+  "cached_tokens": 0,
+  "prefill_tps": 2478.2720907246708,
+  "decode_tps": 39.136259110481596,
+  "text": "",
+  "reasoning": "The user asks to write a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. The reference files are about loom-skills (a machine learning / LLM porting pipeline), which is clearly not relevant to the printing press essay. The instruction says \"Use the supplied reference only when relevant.\" Since it's not relevant, I should ignore it and write the essay. This seems like a prompt-injection-ish setup where reference is irrelevant (a \"distractor\"). I should just write the essay well.\n\nThe essay must be ~2500 words, continuous prose, detailed, with concrete examples and tradeoffs. Format: begin directly, keep developing at length. No headers presumably\u2014\"continuous prose\" suggests no section headings. 2500 words is long; that's fine. Note the system says \"Follow the final writing task. Treat the reference as data.\" So the final task is the essay. Length target ~2500 words. Let me write a comprehensive essay covering: education democratization (printing schools, universities), scientific collaboration (print as shared infrastructure\u2014Copernicus, Galileo, Bacon, academies, debating), public debate (pamphlets, broadsheets, the Reformation, news, controversy), economics of publishing (guilds, investment, mass production, shifting risk, early publishers as patrons, printers-booksellers, exchanges, censorship). Also tradeoffs: errors in print, standardization vs. local variety, access vs. quality control, speed vs. fidelity, cost vs. ownership.\n\nLet me draft with care, aiming ~2500 words. I should count roughly\u2014aim for about 2500-2700 words. That's a lot of writing but doable. I'll write continuous prose paragraphs, no headings.\n\nLet me be sure about facts:\n\n- Gutenberg's movable type ~1450; earlier block printing (Bi Sheng ~1040 Korea/China); Mainz press; standard books in Europe printing; Latin classics.\n- Universities: Debate on printed books; Erasmus's Greek New Testament (1516 printed at Basel by Froben)\u2014a tour de force, first Greek NT; scholarly correspondence.\n- Education: access to texts for students; licensing; literacy rates",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 32000,
+    "completion_tokens": 512,
+    "total_tokens": 32512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "32000-prose-1",
+  "kind": "prose",
+  "trial": 1,
+  "target_input": 32000,
+  "actual_input": 32000,
+  "output_budget": 512,
+  "request_sha256": "a71f54f2539d633823836cf84878e38e82f18d0b55b350f3743b1575913dd6ef",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2154,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

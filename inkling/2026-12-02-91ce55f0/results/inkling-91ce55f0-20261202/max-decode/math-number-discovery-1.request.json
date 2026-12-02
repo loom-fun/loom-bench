@@ -1,0 +1,18 @@
+{
+  "model": "Inkling-2-Mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "[maxdecode-math-number-1-discovery] Complete the requested task carefully and in detail."
+    },
+    {
+      "role": "user",
+      "content": "Develop a detailed self-contained derivation of the Chinese remainder theorem for pairwise coprime moduli, prove uniqueness, give the constructive algorithm and its correctness, then solve x=2 mod 3, x=3 mod 5, x=2 mod 7, checking every congruence. Explain how the generalized case differs."
+    }
+  ],
+  "max_tokens": 2048,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.24483006726950407,
+  "total_s": 27.658538010902703,
+  "last_text_s": 27.6584153319709,
+  "completion_tokens": 2048,
+  "prompt_tokens": 93,
+  "cached_tokens": 0,
+  "prefill_tps": 379.85530550717635,
+  "decode_tps": 74.6706722129289,
+  "text": "",
+  "reasoning": "The user wants a fully typed Python JSON-lines processing library. Let me plan this carefully.\n\nRequirements:\n1. Fully typed (type hints, probably using `typing`, maybe dataclasses, TypedDict, TypeVar)\n2. JSON-lines processing (one JSON object per line)\n3. Incremental UTF-8 decoding (important: data may not split on valid boundaries \u2014 so a decoder that handles partial bytes, e.g., reading in chunks)\n4. Line numbers (track which line each record came from)\n5. Configurable malformed-record handling (e.g., strategies: raise, skip, collect, default/sentinel)\n6. Bounded batches (process in chunks of at most N records or N bytes)\n7. Transformations (map/filter/etc. on records)\n8. Context managers (open a JSONL stream via `with`)\n9. Extensive unittest tests\n\nOnly standard library.\n\nLet me design the library:\n\n**Core components:**\n\n1. `RawRecord` / `Record` \u2014 a record with line number and raw text, or a `ParsedRecord[T]` with line number and parsed JSON value.\n\n2. `IncrementalDecoder` \u2014 wraps `codecs.getincrementaldecoder('utf-8')(errors=...)`. Incremental UTF-8 decoding handles multi-byte characters split across chunk boundaries. Handle errors with configurable behavior ('strict', 'replace', 'ignore', or raise).\n\n3. `LineReader` / `LineAssembler` \u2014 feeds decoded text, splits on newlines (handling `\\r\\n`), tracks line numbers, yields (line_number, line_text).\n\n4. `ParseConfig` / options: `encoding='utf-8'`, `errors='strict'`, `skip_blank_lines=True`, line terminator handling.\n\n5. `MalformedHandling` strategies:\n   - `'raise'` \u2014 raise `JsonLinesError` (with line number and raw content)\n   - `'skip'` \u2014 skip malformed lines, optionally collect errors\n   - `'collect'` \u2014 collect errors and yield nothing for that line\n   - `'default'` \u2014 yield a default value (or sentinel) for that line\n   - Maybe `'fallback'` with a callback.\n\n   Error collection: provide an `on_error` callback or an `errors` list to record errors.\n\n6. `BoundedBatch` \u2014 process records in batches with a max batch size (count) and optionally max bytes. A generator of batches, each batch is a list of records bounded by count.\n\n7. `Transformations` \u2014 `map`, `filter`, maybe `transform`/`apply` functions applied to records.\n\n8. Context manager \u2014 `open_jsonl(path, ...)` returning a context-managed stream; or a class `JsonLinesReader` with `__enter__/__exit__` and `__iter__`.\n\n9. Type parameter: `T = TypeVar('T')`, records typed as `JsonLinesRecord[T]` with `.value: T`, `.line_number: int`, `.raw: str`.\n\nDesign decisions:\n\n- Use `TypedDict`? Perhaps better to use dataclasses for clarity. Dataclasses are fully typed.\n- Use `Generic` for the record type. `@dataclass class Record(Generic[T])`.\n\nLet me write the code:\n\n```python\nfrom __future__ import annotations\n\nimport codecs\nimport json\nimport os\nfrom contextlib import contextmanager\nfrom dataclasses import dataclass, field\nfrom pathlib import Path\nfrom typing import (\n    Any, Callable, Iterable, Iterator, List, Mapping, Optional, Sequence, TextIO, TypeVar, Generic, Union, Literal, overload\n)\n\nT = TypeVar('T')\nU = TypeVar('U')  # transformed type\n\nDEFAULT_ENCODING = 'utf-8'\n```\n\nExceptions:\n\n```python\nclass JsonLinesError(Exception):\n    \"\"\"Base error for jsonl errors.\"\"\"\n    def __init__(self, message, *, line_number=None, raw=None):\n        super().__init__(message)\n        self.line_number = line_number\n        self.raw = raw\n\nclass DecodeError(JsonLinesError): ...\nclass ParseError(JsonLinesError): ...\nclass LineLimitExceededError(JsonLinesError): ...  # maybe\n```\n\nMalformed handling strategy:\n\n```python\nMalformedStrategy = Literal['raise', 'skip', 'collect', 'default', 'fallback']\n```\n\nMaybe use an enum? Literal strings are clean and fully typed. But an enum could be nicer for \"configurable\". I'll use Literal for strategy and have an explicit result object containing the record or error.\n\nActually a cleaner approach: the reader yields either records or... Hmm. Let me think about the API.\n\nTwo-level API:\n\nLevel 1: low-level `iter_lines(path/file, ...)` yields raw lines with numbers \u2014 incremental decoding, line assembly, blank line skipping.\n\nLevel 2: `read_jsonl(...)` yields `ParsedRecord[T]`; malformed handling via strategy:\n- 'raise': raise `JsonLinesParseError` with line number and raw line.\n- 'skip': skip; optionally record error into provided `errors` list.\n- 'collect': skip; record into `errors` list (the errors list parameter enables this; or the reader exposes `.errors`).\n- 'default': yield record with configured default value (for error lines) \u2014 maybe with a flag `.is_default`? Hmm, could be `record.is_malformed`.\n- 'fallback': call a user callback `(line_number, raw, error) -> T` to produce the value.\n\nRecord:\n\n```python\n@dataclass(frozen=True)\nclass Record(Generic[T]):\n    value: T\n    line_number: int\n    raw: str\n    is_malformed: bool = False\n```\n\nFor 'default' strategy, value is the default and is_malformed=True.\n\nLine numbers: 1-based, track absolute line number across chunked reads. Also blank lines: skip them (configurable) so they don't shift line numbers \u2014 no wait, blank lines should still consume a line number (they're a line). Line numbering should be physical line numbers. Skipping blank lines means not yielding them, but line numbers still count.\n\nBounded batches:\n\n```python\ndef batches(records, size) -> Iterator[Sequence[Record[T]]]\n```\n\nOr a class `BatchedReader`. Maybe a function `batched(records: Iterable[Record[T]], max_size: int, *, max_bytes: int | None = None) -> Iterator[list[Record[T]]]` where max_bytes bounds by cumulative raw byte length of the raw lines. That gives \"bounded\" both by count and bytes. Nice.\n\nTransformations:\n\n```python\ndef map_records(records, func)  # type-preserving generic\ndef filter_records(records, predicate)\ndef transform(records, func)  # typed\ndef skip_malformed? \n```\n\nMaybe a small pipeline: `RecordStream[T] = Iterable[Record[T]]`; functions `map_records`, `filter_records`, `chain_transforms`? Keep simple: `map_records(iterable, func: Callable[[Record[T]], U]) -> Iterator[Record[U]]`, `filter_records(iterable, pred) -> Iterator[Record[T]]`.\n\nAlso maybe `map_values(records, func)` that keeps line numbers: applies func to value only. I'll provide both: `map_record` (whole record) and `map_values` (value-only, preserving line info). And `filter_records`. Also `take`, hmm not needed.\n\nContext managers:\n\n```python\n@contextmanager\ndef open_jsonl(path, *, encoding='utf-8', errors='strict', malformed='raise', ...) -> Iterator[JsonLinesReader[T]]:\n```\n\nBetter as a class with `__enter__`/`__exit__`:\n\n```python\n@dataclass\nclass JsonLinesReader(Generic[T]):\n    ...\n    def __iter__(self): ...\n    def __enter__(self): return self\n    def __exit__(self, *exc): self.close()\n```\n\nAnd a constructor `open_jsonl(path, ...)` returning the reader (not a context manager wrapper, but the reader itself is a context manager). Also maybe `jsonl.open(path)` contextmanager helper for convenience.\n\nIncremental decoding specifics:",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 93,
+    "completion_tokens": 2048,
+    "total_tokens": 2141,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "code-json",
+  "kind": "code",
+  "trial": 1,
+  "phase": "discovery",
+  "budget": 2048,
+  "acceptance": 0.636,
+  "counters_before": {
+    "draft_proposed_tokens": 45782.0,
+    "draft_accepted_inputs": 29974.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 47944.0,
+    "draft_accepted_inputs": 31349.0
+  },
+  "request_sha256": "9c168b70dffd70ce8d09c80815ab4dfff3160623f4e115b214b9de49add25f46",
+  "reasoning_chars": 6991,
+  "visible_chars": 0,
+  "eligible": true
+}

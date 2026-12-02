@@ -1,0 +1,18 @@
+{
+  "model": "Inkling-2-Mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "[maxdecode-math-optimization-1-discovery] Complete the requested task carefully and in detail."
+    },
+    {
+      "role": "user",
+      "content": "Derive ordinary least squares and ridge regression from first principles, including normal equations, the rank-deficient case, singular-value decomposition, uniqueness, bias and variance, and the influence of the regularization parameter. Work through a concrete small matrix example with explicit arithmetic."
+    }
+  ],
+  "max_tokens": 2048,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 151.2131295548752,
+  "total_s": 175.86328545678407,
+  "last_text_s": 175.86321062687784,
+  "completion_tokens": 512,
+  "prompt_tokens": 198976,
+  "cached_tokens": 0,
+  "prefill_tps": 1315.8645719834246,
+  "decode_tps": 20.73009201375594,
+  "text": "",
+  "reasoning": "The user wants me to write Python source code only. Implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nThe reference material is a huge dump of repository files. The task asks to write Python source code only. I should produce code, not explanations outside the code. But typically we output the code in a code block. The instruction says \"Write Python source code only.\" So the final answer should be mostly code. I'll produce a module with docstrings and tests.\n\nLet me design:\n\n- `Request`: dataclass with method, url, headers (dict), body (bytes | None), timeout (float), idempotent flag (bool?), tags? Keep simple: method, url, headers, body, timeout, idempotent. Compute body hash? Maybe headers as mapping. Use frozen dataclass.\n\n- `Response`: dataclass with status (int), headers (dict), body (bytes), elapsed? maybe not. Keep status, headers, body, url? Keep minimal.\n\n- `RetryPolicy`: dataclass: max_attempts (int), base_delay (float), max_delay (float), backoff_factor (float = 2.0), jitter (float = 0.5?), retry_statuses (frozenset of ints = {429, 500, 502, 503, 504}), respect_retry_after (bool = True), max_retry_after (float), idempotency_only (bool = True), respect_cancellation (bool = True). Validation in __post_init__.\n\n- `RetryClient`: takes `transport` (a protocol), `policy`, `clock` (callable, default time.time), `sleep` (callable, default time.sleep), `jitter` maybe a random source (callable returning float in [0,1)), `logger`. Methods: `get`, `request(req)`, `__call__`. Also `should_retry(response)`, `retry",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 198976,
+    "completion_tokens": 512,
+    "total_tokens": 199488,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "198976-code-1",
+  "kind": "code",
+  "trial": 1,
+  "target_input": 198976,
+  "actual_input": 198976,
+  "output_budget": 512,
+  "request_sha256": "e7192123d5a414efabb606ec62f57a53f3e839c4f910b3675e3f2f94290a9c70",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 1869,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

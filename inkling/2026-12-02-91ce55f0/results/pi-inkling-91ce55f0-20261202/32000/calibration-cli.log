@@ -1,0 +1,43 @@
+test_ack_duplicate_shared_store (test_cli.CLITests.test_ack_duplicate_shared_store) ... ok
+test_cross_tenant (test_cli.CLITests.test_cross_tenant) ... ok
+test_fixture_stream (test_cli.CLITests.test_fixture_stream) ... ok
+test_invalid_and_blank_lines (test_cli.CLITests.test_invalid_and_blank_lines) ... ok
+test_owner_and_no_record_leak (test_cli.CLITests.test_owner_and_no_record_leak) ... ok
+test_required_fields (test_cli.CLITests.test_required_fields) ... ok
+test_summary_zero_keys (test_cli.CLITests.test_summary_zero_keys) ... ok
+test_unknown_tenant (test_cli.CLITests.test_unknown_tenant) ... ok
+test_ack_then_duplicate (test_core.EngineTests.test_ack_then_duplicate) ... ok
+test_exhaustion (test_core.EngineTests.test_exhaustion) ... ok
+test_header_date (test_core.EngineTests.test_header_date) ... ok
+test_invalid_attempt (test_core.EngineTests.test_invalid_attempt) ... ok
+test_nonretryable (test_core.EngineTests.test_nonretryable) ... ok
+test_post_not_idempotent (test_core.EngineTests.test_post_not_idempotent) ... ok
+test_queues (test_core.EngineTests.test_queues) ... ok
+test_retry (test_core.EngineTests.test_retry) ... ok
+test_all_tenants_load (test_core.PolicyTests.test_all_tenants_load) ... ok
+test_missing (test_core.PolicyTests.test_missing) ... ok
+test_nested_defaults (test_core.PolicyTests.test_nested_defaults) ... ok
+test_return_mutation_not_cached (test_core.PolicyTests.test_return_mutation_not_cached) ... ok
+test_returned_objects_independent (test_core.PolicyTests.test_returned_objects_independent) ... ok
+test_eligibility (test_core.RetryTests.test_eligibility) ... ok
+test_exponential (test_core.RetryTests.test_exponential) ... ok
+test_fractional_rounding (test_core.RetryTests.test_fractional_rounding) ... ok
+test_http_date (test_core.RetryTests.test_http_date) ... ok
+test_invalid (test_core.RetryTests.test_invalid) ... ok
+test_missing (test_core.RetryTests.test_missing) ... ok
+test_negative (test_core.RetryTests.test_negative) ... ok
+test_nonfinite (test_core.RetryTests.test_nonfinite) ... ok
+test_numeric_ms (test_core.RetryTests.test_numeric_ms) ... ok
+test_policy_override (test_core.RetryTests.test_policy_override) ... ok
+test_server_exceeds_cap (test_core.RetryTests.test_server_exceeds_cap) ... ok
+test_server_minimum (test_core.RetryTests.test_server_minimum) ... ok
+test_validation (test_core.RetryTests.test_validation) ... ok
+test_zero (test_core.RetryTests.test_zero) ... ok
+test_expiration (test_core.StoreTests.test_expiration) ... ok
+test_invalid_ttl (test_core.StoreTests.test_invalid_ttl) ... ok
+test_tenant_scope (test_core.StoreTests.test_tenant_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.419s
+
+OK

@@ -1,0 +1,8 @@
+{
+  "selected": [
+    "code-parser",
+    "math-calculus"
+  ],
+  "criterion": "Top eligible discovery case in each category, all 8192 budget, low effort; two fresh confirmation repetitions. Repetition medians exclude discovery to reduce winner-selection bias.",
+  "minimum_output": 512
+}

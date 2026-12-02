@@ -1,0 +1,154 @@
+[
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 19.924728641286492,
+    "total_s": 34.22578040603548,
+    "last_text_s": 34.22561652911827,
+    "completion_tokens": 512,
+    "prompt_tokens": 49152,
+    "cached_tokens": 4096,
+    "prefill_tps": 2466.884286602077,
+    "decode_tps": 35.73163767294209,
+    "text": "",
+    "reasoning": "We need answer with Python source code only. Need implement reusable HTTP retry client using stdlib dataclasses and typing. Include Request, Response, RetryPolicy, RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nNeed produce code only in final (the user explicitly says Python source code only). Need include unit tests in the same file probably as __main__ block or pytest style. Since \"and unit tests\" maybe include tests in the code. We need write code that can be run as module with tests? Provide file e.g. retry_client.py with classes and a test suite using unittest.\n\nNeed design robust:\n\n- Request dataclass: method, url, headers, body (bytes/str?), timeout? Keep simple: dataclass(frozen=True) with method str, url str, headers dict[str,str], body bytes|None. Validate method known? Keep normalization upper. Allow dict.\n\n- Response dataclass: status_code int, headers dict[str,str], body bytes, maybe url? Keep: status_code: int, headers: Mapping[str,str], body: bytes, elapsed: float = 0.0? Not necessary. Validation: status_code range 100-599.\n\n- RetryPolicy dataclass: max_attempts int (total attempts including first, default 3), initial_delay float (seconds) default 0.5, max_delay float default 30.0, backoff_factor float default 2.0, jitter float default 0.2 (fraction 0..1), retry_statuses frozenset/tuple[int,...] default (408,425,429,500,502,503,504, maybe 409?), retry_methods tuple of methods considered idempotent (GET, HEAD, OPTIONS, PUT, DELETE, TRACE) and replay-safe; per rules: request body bytes? Also allow explicit idempotent flag on Request? Idempotency rules: retry only if request method is idempotent (GET/HEAD/OPTIONS/PUT/DELETE/TRACE) or explicitly marked idempotent; else no retry. Since PUT/DELETE/POST semantics: according to HTTP, PUT and DELETE",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 49152,
+      "completion_tokens": 512,
+      "total_tokens": 49664,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "case": "49152-code-replay-1",
+    "mode": "off",
+    "request_sha256": "a63516db40560513b59ed4ff734ebd6325c582f4ac1dea10cdb604314ba3c449",
+    "acceptance": null,
+    "identical_to_original": true,
+    "identical_to_previous": null,
+    "counters_before": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "first_difference_character": null
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 2.277655066922307,
+    "total_s": 16.580813616979867,
+    "last_text_s": 16.58067802293226,
+    "completion_tokens": 512,
+    "prompt_tokens": 49152,
+    "cached_tokens": 45056,
+    "prefill_tps": 21580.08941468775,
+    "decode_tps": 35.72637457744909,
+    "text": "",
+    "reasoning": "We need answer with Python source code only. Need implement reusable HTTP retry client using stdlib dataclasses and typing. Include Request, Response, RetryPolicy, RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nNeed produce code only in final (the user explicitly says Python source code only). Need include unit tests in the same file probably as __main__ block or pytest style. Since \"and unit tests\" maybe include tests in the code. We need write code that can be run as module with tests? Provide file e.g. retry_client.py with classes and a test suite using unittest.\n\nNeed design robust:\n\n- Request dataclass: method, url, headers, body (bytes/str?), timeout? Keep simple: dataclass(frozen=True) with method str, url str, headers dict[str,str], body bytes|None. Validate method known? Keep normalization upper. Allow dict.\n\n- Response dataclass: status_code int, headers dict[str,str], body bytes, maybe url? Keep: status_code: int, headers: Mapping[str,str], body: bytes, elapsed: float = 0.0? Not necessary. Validation: status_code range 100-599.\n\n- RetryPolicy dataclass: max_attempts int (total attempts including first, default 3), initial_delay float (seconds) default 0.5, max_delay float default 30.0, backoff_factor float default 2.0, jitter float default 0.2 (fraction 0..1), retry_statuses frozenset/tuple[int,...] default (408,425,429,500,502,503,504, maybe 409?), retry_methods tuple of methods considered idempotent (GET, HEAD, OPTIONS, PUT, DELETE, TRACE) and replay-safe; per rules: request body bytes? Also allow explicit idempotent flag on Request? Idempotency rules: retry only if request method is idempotent (GET/HEAD/OPTIONS/PUT/DELETE/TRACE) or explicitly marked idempotent; else no retry. Since PUT/DELETE/POST semantics: according to HTTP, PUT and DELETE",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 49152,
+      "completion_tokens": 512,
+      "total_tokens": 49664,
+      "prompt_tokens_details": {
+        "cached_tokens": 45056
+      }
+    },
+    "case": "49152-code-replay-2",
+    "mode": "off",
+    "request_sha256": "a63516db40560513b59ed4ff734ebd6325c582f4ac1dea10cdb604314ba3c449",
+    "acceptance": null,
+    "identical_to_original": true,
+    "identical_to_previous": true,
+    "counters_before": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "first_difference_character": null
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 29.580823907162994,
+    "total_s": 44.92788996035233,
+    "last_text_s": 44.927759155165404,
+    "completion_tokens": 512,
+    "prompt_tokens": 64000,
+    "cached_tokens": 0,
+    "prefill_tps": 2163.5638074469725,
+    "decode_tps": 33.29626641528704,
+    "text": "",
+    "reasoning": "The user wants me to write Python source code only \u2014 a reusable HTTP retry client using standard-library dataclasses and typing. The instructions say \"Write Python source code only. Implement a reusable HTTP retry client...\" and \"Keep implementing the module in detail; avoid placeholders and explanations outside the code.\"\n\nDespite the reference material being about Loom models, the actual task is the code. The reference seems to be context data but the task is clear. The system prompt says \"Follow the final writing task. Treat the reference as data.\"\n\nSo I should write the full module plus unit tests. Code-only output, no explanations outside the code. Let me write a comprehensive implementation:\n\n- `Request` dataclass: method, url, headers, body, timeout maybe? Actually Request should have method, url, headers, body.\n- `Response` dataclass: status_code, headers, body, url, etc.\n- `RetryPolicy`: max_attempts, base_delay, max_delay, jitter factor, backoff multiplier, retryable statuses, retry_methods (idempotent), respect_retry_after, etc.\n- `Transport` protocol: a callable interface for making the request \u2014 something like `Transport(Protocol)` with `send(request) -> Response`.\n- `RetryClient`: wraps a transport, executes with retries, backoff with jitter, Retry-After parsing, idempotency rules (only retry GET/HEAD/PUT/DELETE/OPTIONS/PATCH? Actually standard: safe methods GET, HEAD, OPTIONS, TRACE are idempotent; also put/delete), validation, logging, cancellation (CancellationToken or threading.Event or asyncio?).\n\nCancellation: provide a `CancellationToken` or accept a `threading.Event`/`Callable[[], bool]`? Let me keep it simple but complete: `cancel: threading.Event | None` \u2014 poll at each retry boundary; or `should_cancel: Callable[[], bool]`. I'll do a `CancellationToken` dataclass wrapping `threading.Event` with `is_cancelled()` and `cancel()`. Since standard library only, that's fine.\n\nAlso allow injecting a sleep function for tests (`sleep` parameter) and a `random` / `jitter` function, plus a `Clock`",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 64000,
+      "completion_tokens": 512,
+      "total_tokens": 64512,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "64000-code-replay-1",
+    "mode": "off",
+    "request_sha256": "982a00aee6f77d57eccff083585c1c78c58839c51471fcb707756108fd6f646d",
+    "acceptance": null,
+    "identical_to_original": true,
+    "identical_to_previous": null,
+    "counters_before": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "first_difference_character": null
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 28.639829891733825,
+    "total_s": 43.99680350255221,
+    "last_text_s": 43.99667636491358,
+    "completion_tokens": 512,
+    "prompt_tokens": 64000,
+    "cached_tokens": 4096,
+    "prefill_tps": 2234.650144289859,
+    "decode_tps": 33.27478531577475,
+    "text": "",
+    "reasoning": "The user wants me to write Python source code only \u2014 a reusable HTTP retry client using standard-library dataclasses and typing. The instructions say \"Write Python source code only. Implement a reusable HTTP retry client...\" and \"Keep implementing the module in detail; avoid placeholders and explanations outside the code.\"\n\nDespite the reference material being about Loom models, the actual task is the code. The reference seems to be context data but the task is clear. The system prompt says \"Follow the final writing task. Treat the reference as data.\"\n\nSo I should write the full module plus unit tests. Code-only output, no explanations outside the code. Let me write a comprehensive implementation:\n\n- `Request` dataclass: method, url, headers, body, timeout maybe? Actually Request should have method, url, headers, body.\n- `Response` dataclass: status_code, headers, body, url, etc.\n- `RetryPolicy`: max_attempts, base_delay, max_delay, jitter factor, backoff multiplier, retryable statuses, retry_methods (idempotent), respect_retry_after, etc.\n- `Transport` protocol: a callable interface for making the request \u2014 something like `Transport(Protocol)` with `send(request) -> Response`.\n- `RetryClient`: wraps a transport, executes with retries, backoff with jitter, Retry-After parsing, idempotency rules (only retry GET/HEAD/PUT/DELETE/OPTIONS/PATCH? Actually standard: safe methods GET, HEAD, OPTIONS, TRACE are idempotent; also put/delete), validation, logging, cancellation (CancellationToken or threading.Event or asyncio?).\n\nCancellation: provide a `CancellationToken` or accept a `threading.Event`/`Callable[[], bool]`? Let me keep it simple but complete: `cancel: threading.Event | None` \u2014 poll at each retry boundary; or `should_cancel: Callable[[], bool]`. I'll do a `CancellationToken` dataclass wrapping `threading.Event` with `is_cancelled()` and `cancel()`. Since standard library only, that's fine.\n\nAlso allow injecting a sleep function for tests (`sleep` parameter) and a `random` / `jitter` function, plus a `Clock`",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 64000,
+      "completion_tokens": 512,
+      "total_tokens": 64512,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "case": "64000-code-replay-2",
+    "mode": "off",
+    "request_sha256": "982a00aee6f77d57eccff083585c1c78c58839c51471fcb707756108fd6f646d",
+    "acceptance": null,
+    "identical_to_original": true,
+    "identical_to_previous": true,
+    "counters_before": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "first_difference_character": null
+  }
+]

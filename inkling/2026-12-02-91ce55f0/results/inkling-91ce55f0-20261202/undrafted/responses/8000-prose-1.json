@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 2.9710936839692295,
+  "total_s": 14.180760491639376,
+  "last_text_s": 14.180657980032265,
+  "completion_tokens": 512,
+  "prompt_tokens": 8000,
+  "cached_tokens": 0,
+  "prefill_tps": 2692.6111563444233,
+  "decode_tps": 45.585654664628514,
+  "text": "",
+  "reasoning": "The user asks to write a detailed ~2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. The reference is a huge block of engineered files (loom-skills catalog/decode/verdict). The system prompt says \"Follow the final writing task. Treat the reference as data.\" The task explicitly says \"Use the supplied reference only when relevant.\" The reference is not about printing press at all\u2014it's about GPU decode benchmarks for LLM serving. So the reference is irrelevant and should not be used (or only mentioned as irrelevant). The final writing task is the essay. I should not get distracted by the reference content.\n\nNeed to produce a continuous prose essay, ~2500 words. Begin directly. No headings? \"in continuous prose\" \u2014 likely no headings, or minimal. I'll write continuous prose with paragraphs. Aim ~2500 words. Need concrete examples and tradeoffs.\n\nI must ensure accuracy: printing press (Gutenberg ~1440), earlier moveable type (Bi Sheng ~1040, Korea printing 1234, Xuanzang?), but the essay can mention. Changes: education (schools, vernacular literacy, mass distribution of books, Erasmus, humanism), scientific collaboration (printing of Kepler, Copernicus' De revolutionibus 1543, aids like observational data circulation, the Royal Society, Bacon's Novum Organum 1620), public debate (pamphlets, theses at Wittenberg 1517, witch trials? political pamphlets, Revolutionary newspapers, debates in coffeehouses), economics of publishing (cost reduction, price of Bible from Gutenberg to 16th century, piracy, standardization vs heterodoxy, scholarly monopolies, patronage vs trade). Tradeoffs: standardization vs local customs; cheap books vs scholarly authority; pluralism vs misinformation; speed vs accuracy; print capitalism.\n\nNeed 2500 words. I'll write carefully. No headings to satisfy \"continuous prose\". Let's draft.\n\nCount words roughly. I'll aim 2400-2800. Let's compose.\n\nI should not mention the reference explicitly? The instruction: \"Use the supplied reference only when relevant.\" It's not relevant, so ignore. Don'",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 8000,
+    "completion_tokens": 512,
+    "total_tokens": 8512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "8000-prose-1",
+  "kind": "prose",
+  "trial": 1,
+  "target_input": 8000,
+  "actual_input": 8000,
+  "output_budget": 512,
+  "request_sha256": "6571a3e2669227f90cd176bb550de130d03f2be946c94909e3409c2dcc72bd98",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2126,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

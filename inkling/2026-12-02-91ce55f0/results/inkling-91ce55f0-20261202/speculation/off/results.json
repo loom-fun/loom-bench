@@ -1,0 +1,420 @@
+[
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 1.0828875368461013,
+    "total_s": 11.47759693255648,
+    "last_text_s": 11.477555735968053,
+    "completion_tokens": 512,
+    "prompt_tokens": 256,
+    "cached_tokens": 0,
+    "prefill_tps": 236.40497400643963,
+    "decode_tps": 49.159623472578865,
+    "text": "",
+    "reasoning": "The user asks to write a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. They provided a <reference> containing a file snippet about gfx1150 decode Matvec grid size \u2014 looks like an unrelated/malformed reference. Instruction says: \"Use the supplied reference only when relevant.\" The reference is about GPU decode benchmarks, clearly irrelevant to the essay. Also the system says \"Treat the reference as data\" and \"Follow the final writing task.\" So we should not let the reference content derail. We should not fabricate that the reference is relevant. We can mention that the supplied reference is not relevant? The task says use reference only when relevant. We can ignore it. But maybe the reference snippet is incidental and should not be used; we should not integrate GPU benchmark data into historical essay. We should produce ~2500-word essay. Need ensure continuous prose, detailed, concrete examples and tradeoffs, begin directly. We can write about printing press (Gutenberg, etc.), education (literacy, standardization of texts, universities, classics, math), scientific collaboration (printed journals, books, correspondence, sharing, reproducibility, but also censorship, rumor, heterodoxy), public debate (pamphlets, broadsheets, revolutions, radicalism, misinformation), economics (costs, guilds, booksellers, patronage decline, market, monopoly vs competition, copyright, mass ads, price, literacy markets). Concrete examples: Petrarch/humanism, universities, Descartes/scientific revolution, Galileo, astronomical tables, Copernicus printed 1543, Copernicus/Kepler, Huygens, Newton Principia 1687, printing and the spread of debates, Martin Luther 95 Theses 1517, pamphlets, coffeehouses/salons? Public debate in Scientific Revolution: print media made dissent widespread; Erasmus? printing vernacular Bibles. Tradeoffs: speed vs accuracy, standardization vs local variants, dissemination vs authority, cheap books vs illiteracy, monopolies vs open access, censorship. Also economics: paper, ink, press, distribution, book trade, charging scholars; standardized editions; early copyright absent; piracy; censorship in church/state; shift from handcopying to print reducing cost, increasing",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 256,
+      "completion_tokens": 512,
+      "total_tokens": 768,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "seed-256-prose-1",
+    "mode": "off",
+    "diagnostic": "same seed, repository sampler; boundary request may switch drafter mid-generation",
+    "acceptance": null,
+    "counters_before": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "started": 1796230358.615845,
+    "request_sha256": "698f9c18a256c02fd60ef383598fceba2161f749fe34d879d470f045c221b34a",
+    "valid": true
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 0.25805069506168365,
+    "total_s": 10.65335725992918,
+    "last_text_s": 10.653332414105535,
+    "completion_tokens": 512,
+    "prompt_tokens": 256,
+    "cached_tokens": 0,
+    "prefill_tps": 992.0531310284072,
+    "decode_tps": 49.15679944706984,
+    "text": "",
+    "reasoning": "The user asks to write a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. They provided a <reference> containing a file snippet about gfx1150 decode Matvec grid size \u2014 looks like an unrelated/malformed reference. Instruction says: \"Use the supplied reference only when relevant.\" The reference is about GPU decode benchmarks, clearly irrelevant to the essay. Also the system says \"Treat the reference as data\" and \"Follow the final writing task.\" So we should not let the reference content derail. We should not fabricate that the reference is relevant. We can mention that the supplied reference is not relevant? The task says use reference only when relevant. We can ignore it. But maybe the reference snippet is incidental and should not be used; we should not integrate GPU benchmark data into historical essay. We should produce ~2500-word essay. Need ensure continuous prose, detailed, concrete examples and tradeoffs, begin directly. We can write about printing press (Gutenberg, etc.), education (literacy, standardization of texts, universities, classics, math), scientific collaboration (printed journals, books, correspondence, sharing, reproducibility, but also censorship, rumor, heterodoxy), public debate (pamphlets, broadsheets, revolutions, radicalism, misinformation), economics (costs, guilds, booksellers, patronage decline, market, monopoly vs competition, copyright, mass ads, price, literacy markets). Concrete examples: Petrarch/humanism, universities, Descartes/scientific revolution, Galileo, astronomical tables, Copernicus printed 1543, Copernicus/Kepler, Huygens, Newton Principia 1687, printing and the spread of debates, Martin Luther 95 Theses 1517, pamphlets, coffeehouses/salons? Public debate in Scientific Revolution: print media made dissent widespread; Erasmus? printing vernacular Bibles. Tradeoffs: speed vs accuracy, standardization vs local variants, dissemination vs authority, cheap books vs illiteracy, monopolies vs open access, censorship. Also economics: paper, ink, press, distribution, book trade, charging scholars; standardized editions; early copyright absent; piracy; censorship in church/state; shift from handcopying to print reducing cost, increasing",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 256,
+      "completion_tokens": 512,
+      "total_tokens": 768,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "seed-256-prose-2",
+    "mode": "off",
+    "diagnostic": "same seed, repository sampler; boundary request may switch drafter mid-generation",
+    "acceptance": null,
+    "counters_before": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "started": 1796230370.0962489,
+    "request_sha256": "698f9c18a256c02fd60ef383598fceba2161f749fe34d879d470f045c221b34a",
+    "valid": true
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 0.2565144430845976,
+    "total_s": 10.625677209347486,
+    "last_text_s": 10.625638687051833,
+    "completion_tokens": 512,
+    "prompt_tokens": 255,
+    "cached_tokens": 0,
+    "prefill_tps": 994.0960709019487,
+    "decode_tps": 49.280738620729316,
+    "text": "",
+    "reasoning": "The user wants me to write Python source code only. Implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nThe reference is a partial FILE content about gfx1150 decode \u2014 but the task explicitly says \"Follow the final writing task. Treat the reference as data.\" So the reference is mostly irrelevant data; the actual task is coding. The reference seems to be a data snippet that I should not reproduce? It says treat the reference as data. The final writing task is the Python code. We should not output the reference content.\n\nWe need to write Python source code only. We should avoid explanations outside the code. Meaning final answer should be code only, no prose. Likely a code block? \"Write Python source code only\" means output should be Python code, no explanation. We can wrap in a code fence? Code fences are usually acceptable but \"source code only\" maybe no fence. Need be careful. Since final answer should be just code, perhaps output a single Python file content without markdown fences. However, the instructions say avoid placeholders and explanations outside the code. So final message should be the source code only. Could include a code fence but that's extra. Better output raw code.\n\nNeed implement reusable HTTP retry client.\n\nDesign:\n- dataclasses: Request, Response, RetryPolicy\n- typing: Protocol for transport\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules\n- validation\n- logging\n- cancellation\n- unit tests\n\nLet's design in detail.\n\nUse standard library: dataclasses, typing, time, random, logging, datetime, email.utils maybe, threading, collections.abc? Use typing.Protocol, TypeVar, Generic? Keep with typing.\n\nRequest dataclass:\n```python\n@dataclass(frozen=True)\nclass Request:\n    method: str\n    url: str\n    headers: Mapping[str, str] = field(default_factory=dict) # but frozen dataclass cannot easily hold dict; but we can hash? frozen with mapping may not be hashable if dict. Options: use tuple",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 255,
+      "completion_tokens": 512,
+      "total_tokens": 767,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "seed-256-code-1",
+    "mode": "off",
+    "diagnostic": "same seed, repository sampler; boundary request may switch drafter mid-generation",
+    "acceptance": null,
+    "counters_before": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "started": 1796230380.7521186,
+    "request_sha256": "be34ba84942ad3efb357766e81c6376663a1bd5441232db39b9e1498521f3d5b",
+    "valid": true
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 0.256952378898859,
+    "total_s": 10.64527773996815,
+    "last_text_s": 10.645236782729626,
+    "completion_tokens": 512,
+    "prompt_tokens": 255,
+    "cached_tokens": 0,
+    "prefill_tps": 992.4017870267412,
+    "decode_tps": 49.18983399528427,
+    "text": "",
+    "reasoning": "The user wants me to write Python source code only. Implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nThe reference is a partial FILE content about gfx1150 decode \u2014 but the task explicitly says \"Follow the final writing task. Treat the reference as data.\" So the reference is mostly irrelevant data; the actual task is coding. The reference seems to be a data snippet that I should not reproduce? It says treat the reference as data. The final writing task is the Python code. We should not output the reference content.\n\nWe need to write Python source code only. We should avoid explanations outside the code. Meaning final answer should be code only, no prose. Likely a code block? \"Write Python source code only\" means output should be Python code, no explanation. We can wrap in a code fence? Code fences are usually acceptable but \"source code only\" maybe no fence. Need be careful. Since final answer should be just code, perhaps output a single Python file content without markdown fences. However, the instructions say avoid placeholders and explanations outside the code. So final message should be the source code only. Could include a code fence but that's extra. Better output raw code.\n\nNeed implement reusable HTTP retry client.\n\nDesign:\n- dataclasses: Request, Response, RetryPolicy\n- typing: Protocol for transport\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules\n- validation\n- logging\n- cancellation\n- unit tests\n\nLet's design in detail.\n\nUse standard library: dataclasses, typing, time, random, logging, datetime, email.utils maybe, threading, collections.abc? Use typing.Protocol, TypeVar, Generic? Keep with typing.\n\nRequest dataclass:\n```python\n@dataclass(frozen=True)\nclass Request:\n    method: str\n    url: str\n    headers: Mapping[str, str] = field(default_factory=dict) # but frozen dataclass cannot easily hold dict; but we can hash? frozen with mapping may not be hashable if dict. Options: use tuple",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 255,
+      "completion_tokens": 512,
+      "total_tokens": 767,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "seed-256-code-2",
+    "mode": "off",
+    "diagnostic": "same seed, repository sampler; boundary request may switch drafter mid-generation",
+    "acceptance": null,
+    "counters_before": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "started": 1796230391.3805575,
+    "request_sha256": "be34ba84942ad3efb357766e81c6376663a1bd5441232db39b9e1498521f3d5b",
+    "valid": true
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 0.8099980321712792,
+    "total_s": 11.562824341002852,
+    "last_text_s": 11.56267728516832,
+    "completion_tokens": 512,
+    "prompt_tokens": 2000,
+    "cached_tokens": 0,
+    "prefill_tps": 2469.141801047101,
+    "decode_tps": 47.52238949310495,
+    "text": "",
+    "reasoning": "The user wants a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. They provide a reference (vendor files) that seems irrelevant\u2014it's about GPU/decode/verdicts. The instruction says \"Use the supplied reference only when relevant.\" The reference is NOT relevant to the printing press essay. So I should not use it, or mention only that it's irrelevant\u2014actually the task says use reference only when relevant; it's not relevant, so I won't use it. I must not fabricate. I should write the essay on printing press.\n\nI need to be careful: the reference contains file paths about GPU decode\u2014irrelevant. I should ignore it. The essay should be detailed ~2500 words, continuous prose (no headings? \"in continuous prose\" suggests no bullet lists, no headings maybe). \"Develop concrete examples and tradeoffs in continuous prose.\" So long paragraphs. Begin directly. Aim for ~2500 words. Let me write a rich essay.\n\nNeed to ensure I don't accidentally include reference content. Could briefly note the reference is not pertinent? The task says use supplied reference only when relevant; better to omit entirely so essay isn't broken. Starting \"Begin the essay directly\" means first line is essay content.\n\nLet me draft with concrete examples: Gutenberg ~1440, Mainz; ~180/200; Latin Bible; early prints. Education: standardization of texts, misprints, literacy, universities, vernacular, classrooms, libraries. Scientific collaboration: standard editions, correspondences, printed journals, Bacon, Galileo, printing spreading error and verification, standards vs drift, universities and academies, micrography, abstracts. Public debate: pamphlets, sermons, Martin Luther's theses 1517, Reformation, indulgences; censorship vs mass audiences; debates; marketplace of ideas; satire; political pamphleteering; coffeehouses; broadsides; risqu\u00e9. Economics: cost of manuscript \u2192 print run economics; early publishers as risk-takers, share of editions (15th-16th c. often owner-printer, duplex of author/publisher); guilds; copies selling at high price vs later; paper; taxation; piracy; book trade",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 2000,
+      "completion_tokens": 512,
+      "total_tokens": 2512,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "seed-2000-prose-1",
+    "mode": "off",
+    "diagnostic": "same seed, repository sampler; boundary request may switch drafter mid-generation",
+    "acceptance": null,
+    "counters_before": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "started": 1796230402.0285938,
+    "request_sha256": "38e3380f72a143284c6c18615830fa8febda053c80a945306c0c2cfa868d60dc",
+    "valid": true
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 0.813541644718498,
+    "total_s": 11.57856916403398,
+    "last_text_s": 11.57843558397144,
+    "completion_tokens": 512,
+    "prompt_tokens": 2000,
+    "cached_tokens": 0,
+    "prefill_tps": 2458.3867500624888,
+    "decode_tps": 47.468527050499645,
+    "text": "",
+    "reasoning": "The user wants a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. They provide a reference (vendor files) that seems irrelevant\u2014it's about GPU/decode/verdicts. The instruction says \"Use the supplied reference only when relevant.\" The reference is NOT relevant to the printing press essay. So I should not use it, or mention only that it's irrelevant\u2014actually the task says use reference only when relevant; it's not relevant, so I won't use it. I must not fabricate. I should write the essay on printing press.\n\nI need to be careful: the reference contains file paths about GPU decode\u2014irrelevant. I should ignore it. The essay should be detailed ~2500 words, continuous prose (no headings? \"in continuous prose\" suggests no bullet lists, no headings maybe). \"Develop concrete examples and tradeoffs in continuous prose.\" So long paragraphs. Begin directly. Aim for ~2500 words. Let me write a rich essay.\n\nNeed to ensure I don't accidentally include reference content. Could briefly note the reference is not pertinent? The task says use supplied reference only when relevant; better to omit entirely so essay isn't broken. Starting \"Begin the essay directly\" means first line is essay content.\n\nLet me draft with concrete examples: Gutenberg ~1440, Mainz; ~180/200; Latin Bible; early prints. Education: standardization of texts, misprints, literacy, universities, vernacular, classrooms, libraries. Scientific collaboration: standard editions, correspondences, printed journals, Bacon, Galileo, printing spreading error and verification, standards vs drift, universities and academies, micrography, abstracts. Public debate: pamphlets, sermons, Martin Luther's theses 1517, Reformation, indulgences; censorship vs mass audiences; debates; marketplace of ideas; satire; political pamphleteering; coffeehouses; broadsides; risqu\u00e9. Economics: cost of manuscript \u2192 print run economics; early publishers as risk-takers, share of editions (15th-16th c. often owner-printer, duplex of author/publisher); guilds; copies selling at high price vs later; paper; taxation; piracy; book trade",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 2000,
+      "completion_tokens": 512,
+      "total_tokens": 2512,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "seed-2000-prose-2",
+    "mode": "off",
+    "diagnostic": "same seed, repository sampler; boundary request may switch drafter mid-generation",
+    "acceptance": null,
+    "counters_before": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "started": 1796230413.5944638,
+    "request_sha256": "38e3380f72a143284c6c18615830fa8febda053c80a945306c0c2cfa868d60dc",
+    "valid": true
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 0.8087190259248018,
+    "total_s": 11.567066341638565,
+    "last_text_s": 11.566941608674824,
+    "completion_tokens": 512,
+    "prompt_tokens": 2000,
+    "cached_tokens": 0,
+    "prefill_tps": 2473.0468010356526,
+    "decode_tps": 47.49800178449599,
+    "text": "",
+    "reasoning": "The user wants Python source code only implementing a reusable HTTP retry client. The reference is mostly irrelevant (a knowledge base decode doc and a verdict.py). The task says follow the final writing task. Need to produce code only. But must ensure it's complete, not placeholders. Since this is a coding task, we should output code. No explanations outside code \u2014 \"avoid placeholders and explanations outside the code.\" So final should be a code block only perhaps.\n\nNeed implement: standard-library dataclasses and typing. Request, Response, RetryPolicy, RetryClient, transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, unit tests.\n\nNeed design carefully. Let's craft a module `retry_client.py` (or just code). Since user says \"Write Python source code only.\" We can include imports, dataclasses, typing, functions, tests using unittest (standard library). No external deps.\n\nDesign:\n\n- `Request` dataclass: method, url, headers (Mapping[str,str] default empty), body (bytes|str|None), timeout seconds, max_response_bytes maybe. Validation: method in allowed set? Retry applies to idempotent methods. Use `__post_init__` to normalize method upper, validate URL scheme/host, body type.\n\n- `Response` dataclass: status_code int 100..599, headers mapping (case-insensitive access maybe), body bytes or str, elapsed? transport. Provide `.get_header(name)`.\n\n- `RetryPolicy` dataclass: max_attempts (>=1), base_delay, max_delay, exponential factor (multiplier), jitter (0..1 or absolute?), backlog? idempotency_methods set default frozenset({\"GET\",\"HEAD\",\"OPTIONS\",\"PUT\",\"DELETE\",\"TRACE\"})? Actually idempotency rules: only retry idempotent methods automatically; for non-idempotent (POST/PATCH) require `allow_non_idempotent=True` and maybe `idempotency_key`. Include `retry_statuses` default {408, 409?, 425, 429, 500,502,503,504}. `retry_on_connection_errors: bool",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 2000,
+      "completion_tokens": 512,
+      "total_tokens": 2512,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "seed-2000-code-1",
+    "mode": "off",
+    "diagnostic": "same seed, repository sampler; boundary request may switch drafter mid-generation",
+    "acceptance": null,
+    "counters_before": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "started": 1796230425.1759582,
+    "request_sha256": "8613e63a26051520b6286eec95eed9752f734a44c361ca5d0e41a58c90c4c507",
+    "valid": true
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 0.8118573613464832,
+    "total_s": 11.561622124165297,
+    "last_text_s": 11.56153642339632,
+    "completion_tokens": 512,
+    "prompt_tokens": 2000,
+    "cached_tokens": 0,
+    "prefill_tps": 2463.486931599605,
+    "decode_tps": 47.53592392713951,
+    "text": "",
+    "reasoning": "The user wants Python source code only implementing a reusable HTTP retry client. The reference is mostly irrelevant (a knowledge base decode doc and a verdict.py). The task says follow the final writing task. Need to produce code only. But must ensure it's complete, not placeholders. Since this is a coding task, we should output code. No explanations outside code \u2014 \"avoid placeholders and explanations outside the code.\" So final should be a code block only perhaps.\n\nNeed implement: standard-library dataclasses and typing. Request, Response, RetryPolicy, RetryClient, transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, unit tests.\n\nNeed design carefully. Let's craft a module `retry_client.py` (or just code). Since user says \"Write Python source code only.\" We can include imports, dataclasses, typing, functions, tests using unittest (standard library). No external deps.\n\nDesign:\n\n- `Request` dataclass: method, url, headers (Mapping[str,str] default empty), body (bytes|str|None), timeout seconds, max_response_bytes maybe. Validation: method in allowed set? Retry applies to idempotent methods. Use `__post_init__` to normalize method upper, validate URL scheme/host, body type.\n\n- `Response` dataclass: status_code int 100..599, headers mapping (case-insensitive access maybe), body bytes or str, elapsed? transport. Provide `.get_header(name)`.\n\n- `RetryPolicy` dataclass: max_attempts (>=1), base_delay, max_delay, exponential factor (multiplier), jitter (0..1 or absolute?), backlog? idempotency_methods set default frozenset({\"GET\",\"HEAD\",\"OPTIONS\",\"PUT\",\"DELETE\",\"TRACE\"})? Actually idempotency rules: only retry idempotent methods automatically; for non-idempotent (POST/PATCH) require `allow_non_idempotent=True` and maybe `idempotency_key`. Include `retry_statuses` default {408, 409?, 425, 429, 500,502,503,504}. `retry_on_connection_errors: bool",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 2000,
+      "completion_tokens": 512,
+      "total_tokens": 2512,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "seed-2000-code-2",
+    "mode": "off",
+    "diagnostic": "same seed, repository sampler; boundary request may switch drafter mid-generation",
+    "acceptance": null,
+    "counters_before": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "started": 1796230436.746276,
+    "request_sha256": "8613e63a26051520b6286eec95eed9752f734a44c361ca5d0e41a58c90c4c507",
+    "valid": true
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 21.12199375592172,
+    "total_s": 49.89445433486253,
+    "last_text_s": 49.89431566558778,
+    "completion_tokens": 1024,
+    "prompt_tokens": 48896,
+    "cached_tokens": 0,
+    "prefill_tps": 2314.932982417515,
+    "decode_tps": 35.554831926635984,
+    "text": "",
+    "reasoning": "The user asks for a detailed 2500-word essay on how the printing press changed education, scientific collaboration, public debate, and economics of publishing, with concrete examples and tradeoffs, continuous prose, using the supplied reference only when relevant.\n\nThe reference is a huge dump about loom-skills (a build system/SDK/testing docs). That's clearly unrelated to the essay topic. The instruction says \"Use the supplied reference only when relevant.\" The reference is not relevant to the printing press essay at all. So I should write the essay from historical knowledge, not about loom-skills. There may be a tension: the reference contains maybe relevant material about \"publishing\"? Let's scan: The reference includes publish_package.py, promote_staging.py, card/report publishing, info.json, README, REPORT.md, nightly, DevLab, etc. That's about publishing ML model cards \u2014 not the printing press. The task explicitly says printing press changed education etc. The reference is not relevant; per instruction, use it only when relevant. It's not relevant, so don't force it in. Possibly mention that the reference is unrelated? Better to just write the essay. The instruction says \"Begin the essay directly\" \u2014 so don't include preamble about the reference.\n\nI need to produce ~2500 words of continuous prose. Need care: \"continuous prose\" means no headings? It says \"Develop concrete examples and tradeoffs in continuous prose.\" So probably avoid lists and headings. Write flowing paragraphs. 2500 words is long; I'll aim for roughly 2400-2800 words. Let me plan sections but keep prose continuous:\n\n1. Introduction: what the printing press was (Gutenberg, c. 1450), scale change, event not just artifact.\n2. Education: schools, universities, textbooks, literacy, standardization of texts, errors/standardization tradeoffs, printing of vernacular texts, anatomy, religion; tradeoff: uniformity vs local variation, censorship/mass reproduction.\n3. Scientific collaboration: pamphlets, academies, correspondence, circulation of proofs, scientific print networks, examples: Copernicus's De revolutionibus (1543), Vesalius's De humani corporis fabrica (1543), Paracelsus, Galileo, Harvey? (1628), Newton's Principia (1687), printed almanacs, Tycho Brahe data, Mersenne, Huygens, Royal Society, Bacon, Francis Bacon; the \"global conversation\" replacing oral transmission; tradeoffs: sensationalism, conjecture, disputes, factionalism, print as power; errors and misprints; the invention of libraries.\n4. Public debate: pamphlets, broadsheets, newspapers (later), flyers, religious polemics, Reformation (Luther's 95 Theses 1517, printed and spread), political pamphlets, propaganda, privacy loss, mass public sphere; coffeehouses; tradeoffs: cheap widespread debate vs misinformation, censorship, mob politics, postal gaps; later Enlightenment debates; public opinion.\n5. Economics of publishing: transition from scriptoria/manuscrpt to print shops; capital, publishers, bookseller networks, patents, copyright, cost structure, literacy requirement, markets (religious, court, academy, merchant), tradeoffs: profit vs truth, standardization vs local custom, rapid obsolescence vs longevity; speed; marginal cost of copying; new professions (authors, printers, booksellers, distributors); high capital investment; the role of patrons; privateering; printing monopolies (licensing), censorship and suppression; book history economics: cost of books, subscription, guilds; the rise of the marketplace of ideas; early newspapers; later public libraries and satire.\n\nNeed concrete examples: Gutenberg ~1455 Bible; Mainz; Paris 1470s; Johannes Gutenberg not exactly the only inventor (Korea, high-pressure printing in Asia; 15th century China had woodblock printing, paper; Gutenberg build on existing technology). Erasmus's editions; printed editions Greek/Latin; the \"four rectors\" of humanism; Vernacular: Chaucer's works printed 1477? (actually early print), Shakespeare's First Folio 1623; Descartes, Francis Bacon (Novum Organum 1620); Copernicus; Vesalius; cardan; Kepler; Boyle's essays; Newton; Bacon 1620. Galileo's Letter? The printing press spread the heliocentric",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 48896,
+      "completion_tokens": 1024,
+      "total_tokens": 49920,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "seed-48896-prose-1",
+    "mode": "off",
+    "diagnostic": "same seed, repository sampler; boundary request may switch drafter mid-generation",
+    "acceptance": null,
+    "counters_before": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "started": 1796230448.3112054,
+    "request_sha256": "288a4f3825cd7895ad67e7f9ae02f06215f86c2950778df9fbfa4bb5933adac3",
+    "valid": true
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 21.410436230245978,
+    "total_s": 35.76111583225429,
+    "last_text_s": 35.76101913116872,
+    "completion_tokens": 512,
+    "prompt_tokens": 49152,
+    "cached_tokens": 0,
+    "prefill_tps": 2295.7028745899265,
+    "decode_tps": 35.60806973409732,
+    "text": "",
+    "reasoning": "We need answer with Python source code only. Need implement reusable HTTP retry client using stdlib dataclasses and typing. Include Request, Response, RetryPolicy, RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nNeed produce code only in final (the user explicitly says Python source code only). Need include unit tests in the same file probably as __main__ block or pytest style. Since \"and unit tests\" maybe include tests in the code. We need write code that can be run as module with tests? Provide file e.g. retry_client.py with classes and a test suite using unittest.\n\nNeed design robust:\n\n- Request dataclass: method, url, headers, body (bytes/str?), timeout? Keep simple: dataclass(frozen=True) with method str, url str, headers dict[str,str], body bytes|None. Validate method known? Keep normalization upper. Allow dict.\n\n- Response dataclass: status_code int, headers dict[str,str], body bytes, maybe url? Keep: status_code: int, headers: Mapping[str,str], body: bytes, elapsed: float = 0.0? Not necessary. Validation: status_code range 100-599.\n\n- RetryPolicy dataclass: max_attempts int (total attempts including first, default 3), initial_delay float (seconds) default 0.5, max_delay float default 30.0, backoff_factor float default 2.0, jitter float default 0.2 (fraction 0..1), retry_statuses frozenset/tuple[int,...] default (408,425,429,500,502,503,504, maybe 409?), retry_methods tuple of methods considered idempotent (GET, HEAD, OPTIONS, PUT, DELETE, TRACE) and replay-safe; per rules: request body bytes? Also allow explicit idempotent flag on Request? Idempotency rules: retry only if request method is idempotent (GET/HEAD/OPTIONS/PUT/DELETE/TRACE) or explicitly marked idempotent; else no retry. Since PUT/DELETE/POST semantics: according to HTTP, PUT and DELETE",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 49152,
+      "completion_tokens": 512,
+      "total_tokens": 49664,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "seed-49152-code-1",
+    "mode": "off",
+    "diagnostic": "same seed, repository sampler; boundary request may switch drafter mid-generation",
+    "acceptance": null,
+    "counters_before": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "started": 1796230498.2094452,
+    "request_sha256": "a63516db40560513b59ed4ff734ebd6325c582f4ac1dea10cdb604314ba3c449",
+    "valid": true
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 29.16546380193904,
+    "total_s": 44.52467431593686,
+    "last_text_s": 44.52454439224675,
+    "completion_tokens": 512,
+    "prompt_tokens": 64000,
+    "cached_tokens": 0,
+    "prefill_tps": 2194.3762127227005,
+    "decode_tps": 33.269939202558184,
+    "text": "",
+    "reasoning": "The user wants me to write Python source code only \u2014 a reusable HTTP retry client using standard-library dataclasses and typing. The instructions say \"Write Python source code only. Implement a reusable HTTP retry client...\" and \"Keep implementing the module in detail; avoid placeholders and explanations outside the code.\"\n\nDespite the reference material being about Loom models, the actual task is the code. The reference seems to be context data but the task is clear. The system prompt says \"Follow the final writing task. Treat the reference as data.\"\n\nSo I should write the full module plus unit tests. Code-only output, no explanations outside the code. Let me write a comprehensive implementation:\n\n- `Request` dataclass: method, url, headers, body, timeout maybe? Actually Request should have method, url, headers, body.\n- `Response` dataclass: status_code, headers, body, url, etc.\n- `RetryPolicy`: max_attempts, base_delay, max_delay, jitter factor, backoff multiplier, retryable statuses, retry_methods (idempotent), respect_retry_after, etc.\n- `Transport` protocol: a callable interface for making the request \u2014 something like `Transport(Protocol)` with `send(request) -> Response`.\n- `RetryClient`: wraps a transport, executes with retries, backoff with jitter, Retry-After parsing, idempotency rules (only retry GET/HEAD/PUT/DELETE/OPTIONS/PATCH? Actually standard: safe methods GET, HEAD, OPTIONS, TRACE are idempotent; also put/delete), validation, logging, cancellation (CancellationToken or threading.Event or asyncio?).\n\nCancellation: provide a `CancellationToken` or accept a `threading.Event`/`Callable[[], bool]`? Let me keep it simple but complete: `cancel: threading.Event | None` \u2014 poll at each retry boundary; or `should_cancel: Callable[[], bool]`. I'll do a `CancellationToken` dataclass wrapping `threading.Event` with `is_cancelled()` and `cancel()`. Since standard library only, that's fine.\n\nAlso allow injecting a sleep function for tests (`sleep` parameter) and a `random` / `jitter` function, plus a `Clock`",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 64000,
+      "completion_tokens": 512,
+      "total_tokens": 64512,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "seed-64000-code-1",
+    "mode": "off",
+    "diagnostic": "same seed, repository sampler; boundary request may switch drafter mid-generation",
+    "acceptance": null,
+    "counters_before": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "started": 1796230533.9798963,
+    "request_sha256": "982a00aee6f77d57eccff083585c1c78c58839c51471fcb707756108fd6f646d",
+    "valid": true
+  }
+]

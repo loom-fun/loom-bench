@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.28234663093462586,
+  "total_s": 8.091611804906279,
+  "last_text_s": 8.091571298893541,
+  "completion_tokens": 512,
+  "prompt_tokens": 256,
+  "cached_tokens": 0,
+  "prefill_tps": 906.6869300072289,
+  "decode_tps": 65.43509390655184,
+  "text": "",
+  "reasoning": "The user asks for a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and economics of publishing. They supplied a reference file snippet, but it's about GPU decode kernels (gfx1150 Matvec), clearly irrelevant to the topic. The system says \"Follow the final writing task. Treat the reference as data.\" We need to use reference only when relevant. It's not relevant. Need produce essay directly, likely ~2500 words. Need be careful factual. Need not mention irrelevant reference perhaps. We can ignore or say not relevant? User says use reference only when relevant. Since not relevant, do not include it.\n\nNeed craft 2500-word essay. We need produce long continuous prose. Need ensure around 2500 words. We can write a thorough essay with sections but continuous prose (they asked continuous prose; perhaps avoid bullet points/headings? \"Develop concrete examples and tradeoffs in continuous prose\" means essay prose, no bullets. We can have paragraphs. Need begin directly. No preamble.\n\nNeed ensure final only. Need count approximate words. We can aim 2500-2600. Let's draft carefully.\n\nContent: invention Gutenberg ~1440; spread. Education: literacy, access, standardization, printing textbooks, universities, printing of Latin grammar, vernacular Bibles, state schooling, demoticization; tradeoffs: access vs quality, canon vs circulation, uniform editions vs local translations, speed vs accuracy. Scientific collaboration: print as shared evidentiary infrastructure; Copernicus 1543, Galileo, Vesalius 1543 anatomy, Kepler, Bacon, Royal Society 1660, learned journals (Philosophical Transactions 1665), ratiocination, reproducible tables, apocrypha, error diffusion/correction; tradeoffs: standardization vs fragmentation, authority of agreed texts vs contested interpretations, costly editions vs widespread access, pseudonyms. Public debate: newspapers/pamphlets, pamphlet wars, Reformation, censorship, radical press, public sphere, Print culture enabling argument but also rumor/bias; tradeoffs: visibility vs misinformation, democratization vs elite control, stability vs instability. Economics: from scribal manuscripts to print runs, duplication economics, information marginal cost, capital and risk, copyright/privilege",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 256,
+    "completion_tokens": 512,
+    "total_tokens": 768,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "256-prose-1",
+  "kind": "prose",
+  "trial": 1,
+  "target_input": 256,
+  "actual_input": 256,
+  "output_budget": 512,
+  "request_sha256": "2a11887647088a491e6e040a0481d09807079c5012e8df8956f24288db1c4a02",
+  "configuration": "current",
+  "acceptance": 0.622,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 12093.0,
+    "draft_accepted_inputs": 8811.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 12577.0,
+    "draft_accepted_inputs": 9112.0
+  },
+  "reasoning_chars": 2298,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

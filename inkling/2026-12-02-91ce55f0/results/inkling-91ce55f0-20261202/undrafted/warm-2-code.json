@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.2122588623315096,
+  "total_s": 10.497530695050955,
+  "last_text_s": 10.497397325001657,
+  "completion_tokens": 512,
+  "prompt_tokens": 109,
+  "cached_tokens": 0,
+  "prefill_tps": 513.5239056815536,
+  "decode_tps": 49.68269271935136,
+  "text": "",
+  "reasoning": "The user wants Python source code only. They want a reusable HTTP retry client using standard-library dataclasses and typing. Requirements:\n- Request, Response, RetryPolicy and RetryClient\n- a transport protocol\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules\n- validation\n- logging\n- cancellation\n- unit tests\n- Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nAlso tag [warm-undrafted-2-code], but that's just a tag meaning presumably \"warm, undrafted\" \u2014 no other constraint visible. The user says \"Write Python source code only.\" So output should be code only, presumably a code block with the module plus tests. \"unit tests\" \u2014 could include test code in the same code block. Since \"source code only\", maybe include tests in same file or separate. They said \"Implement a reusable HTTP retry client ... and unit tests.\" So provide a single module with the client and unit tests (maybe `if __name__ == \"__main__\"` or a test file). Best to provide one Python source file containing the implementation plus unittest-based tests, runnable via `python -m unittest`. Since they want code only, no prose outside. We can include everything in one code block, using standard library only.\n\nDesign:\n\n```python\nfrom __future__ import annotations\n\nimport dataclasses\nimport enum\nimport logging\nimport random\nimport re\nimport threading\nimport time\nfrom dataclasses import dataclass, field\nfrom typing import Any, Callable, Mapping, Optional, Protocol, Sequence, TypeVar, runtime_checkable\nfrom urllib.parse import urlparse\n```\n\nRequest: method, url, headers (mapping), body (bytes/str), timeout maybe, idempotency? Idempotency rules: classify methods safe/idempotent (GET, HEAD, PUT, DELETE, OPTIONS, TRACE) vs non-idempotent (POST, PATCH). Retry only idempotent by default unless allow_non_idempotent? Provide RetryPolicy with `max_attempts`, `base_delay`, `max_delay`, `jitter` (full/equal/none), `retryable_status_codes`, `respect_retry_after`, `retry_after_max_delay`, `timeout`",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 109,
+    "completion_tokens": 512,
+    "total_tokens": 621,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "selected": [
+    "code-parser",
+    "code-json",
+    "math-combinatorics",
+    "math-calculus"
+  ],
+  "criterion": "Top two eligible discovery cases in each category (2048 budget); two fresh repetitions per selected case with 8192 budget. Repetition medians exclude discovery to reduce winner-selection bias. Different output budgets can expose different reasoning/final phases.",
+  "minimum_output": 512
+}

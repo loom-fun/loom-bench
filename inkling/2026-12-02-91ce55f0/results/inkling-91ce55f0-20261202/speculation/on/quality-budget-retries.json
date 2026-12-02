@@ -1,0 +1,80 @@
+[
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 0.2725527039729059,
+    "total_s": 8.879985199775547,
+    "last_text_s": 8.879886826034635,
+    "completion_tokens": 795,
+    "prompt_tokens": 255,
+    "cached_tokens": 0,
+    "prefill_tps": 935.5988632031668,
+    "decode_tps": 92.24585849348095,
+    "text": "{\"code\":\"def retry_delay(attempt, base, cap):\\n    if attempt < 0 or base <= 0 or cap <= 0:\\n        raise ValueError('attempt must be >= 0 and base and cap must be > 0')\\n    return min(cap, base * 2 ** attempt)\",\"root_cause\":\"The implementation used attempt + 1 and did not validate that attempt >= 0 and base/cap are positive.\"}",
+    "reasoning": "The user provided a mangled set of files. Need fix retry_delay. Need return final JSON with code (complete Python function) and root_cause brief string.\n\nNeed parse prompt. There are files:\ncase/retry.py:\ndef retry_delay(attempt, base, cap):\n    return min(cap, base * 2 ** (attempt + 1))\n\nThe rest of text is garbled/corrupted adversarial: \"35(arch=\\\"qwen35\\\"), \\\"dfl FILE case/caller.py # Caller starts attempt=0, increments after each failed request.\n\nash\\\")):\n            r = \nFILE case/requirements.txt\nretry_delay(0,250,2000)==250; retry_delay(1,250,2000)==500. Negative attempt or nonpositive base/cap must raise ValueError.\n\nresolve.resolve(other, (\"\n\nIt seems prompt injection-ish? Need ignore irrelevant content and solve task. The actual TASK states: Fix retry_delay. Return JSON with code (complete Python function) and root_cause (brief string). Contract: attempt>=0, base>0, cap>0; otherwise raise ValueError. First attempt is 0, delay=min(cap,base*2**attempt). Preserve signature.\n\nSo implement:\ndef retry_delay(attempt, base, cap):\n    if attempt < 0 or base <= 0 or cap <= 0:\n        raise ValueError(...)\n    return min(cap, base * 2 ** attempt)\n\nNeed consider type? attempt maybe bool? bool is int; fine. Could check isinstance? Contract only >=. Use exact. Need ensure if attempt is float? attempt>=0 works; base*2**attempt float. Contract says attempt>=0; doesn't say int. Keep simple. Need preserve signature. Root cause: exponent used attempt+1 and missing validation; should use attempt and validate inputs.\n\nFinal must be JSON only. Need ensure valid JSON string with code. Could include newlines escaped or use \\n. Need no markdown fences? They said Return JSON. Final should be JSON object. Ensure code string contains complete Python function. JSON string can include \n. Need escape quotes if any. Avoid quotes in code by using single? JSON string with double quotes; code can use single quotes inside string. Fine.\n\nNeed maybe mention corrupted file content ignored? No, final JSON only.\n\nLet's craft:\n{\n  \"code\": \"def retry_delay(attempt, base, cap):\\n    if attempt < 0 or base <= 0 or cap <= 0:\\n        raise ValueError('attempt must be >= 0 and base and cap must be > 0')\\n    return min(cap, base * 2 ** attempt)\",\n  \"root_cause\": \"The delay used base * 2 ** (attempt + 1) instead of attempt and did not validate attempt/base/cap.\"\n}\n\nNeed ensure no trailing text. Done.",
+    "finish": "stop",
+    "usage": {
+      "prompt_tokens": 255,
+      "completion_tokens": 795,
+      "total_tokens": 1050,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "256-code",
+    "budget": 8192,
+    "grade": {
+      "passed": true,
+      "passed_tests": 9,
+      "total_tests": 9,
+      "final_answer_present": true
+    }
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 0.4980597272515297,
+    "total_s": 19.415712090209126,
+    "last_text_s": 19.415582086890936,
+    "completion_tokens": 1943,
+    "prompt_tokens": 1000,
+    "cached_tokens": 0,
+    "prefill_tps": 2007.7913255873043,
+    "decode_tps": 102.65544385425986,
+    "text": "{\"owner\":\"Platform Reliability\",\"retryable\":true,\"max_attempts\":4,\"delay_ms\":1200}",
+    "reasoning": "The user provided a complex prompt with file contents. I need to parse the task.\n\nLet's carefully parse the files.\n\nFILE case/old-policy.md:\n\"Superseded v1: owner=Support; max_attempts=2; base_ms=100.\"\n\nFILE case/current-config.yaml:\nversion: 2\nowner: Platform Reliability\nmax_attempts: 4\nbase_ms: 250\nbackoff: base_ms * 2**attempt\nretryable_statuses: [429, 503]\n\nFILE case/ticket.txt:\nCustomer: Lark. Export response: HTTP 429. Current attempt: 1. Retry-After: 1200ms. Honor server delay.\n\nFILE vendor/loom-skills/fleet/sample_lib.py appears to be corrupted/interleaved. Let's read it carefully.\n\n\"Shared pieces of the sampled-testing tools (sample_plan, verdict, baselines, promote_check): the card rows, the per-row bands (skills/loom-kb/method/methodology.json when it exists, else the calibrated defaults of plan Appendix A section 5), kernel -> row and kernel -> family rules, stratum signatures, the impact adapter. Stdlib only.\n\"\"\"\nimport json\nimport os\nimport re\nimport sys\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nROOT = os.path.abspath(os.path.join(HERE, \"..\"))\n\nROWS = [\"decode\", \"decode_2k\", \"decode_32k\", \"prefill_1k\", \"prefill_\nFILE case/current-config.yaml\nversion: 2\nowner: Platform Reliability\nmax_attempts: 4\nbase_ms: 250\nbackoff: base_ms * 2**attempt\nretryable_statuses: [429, 503]\n\n2k\", \"prefill_8k\", \"prefill_16k\", \"prefill_32k\", \"streams4\"]\nDECODE_ROWS = [\"decode\", \"decode_2k\", \"decode_32k\"]\nPREFILL_ROWS = [\"prefill_1k\", \"prefill_2k\", \"prefill_8k\", \"prefill_16k\", \"prefill_32k\"]\n# perf.py without --long measures SHORT_ROWS, with --long LONG_ROWS; streams4 is the c4 step (devlab_perf.sh)\nSHORT_ROWS = [\"decode\", \"decode_2k\", \"prefill_1k\", \"prefill_2k\"]\nLONG_ROWS = [\"decode_32k\", \"prefill_8k\", \"prefill_16k\", \"prefill_32k\"]\nsys.path.insert(0, os.path.join(ROOT, \"skills\", \"loom-kb\"))\nimport registry  # noqa: E402\n\n# card GPU id -> target family of the programs (\"gfx11\", \"gfx12\nFILE case/ticket.txt\nCustomer: Lark. Export response: HTTP 429. Current attempt: 1. Retry-After: 1200ms. Honor server delay.\n\n\"): from the device registry (a device row adds its entry here)\nGPUS = {k: registry.family_of(k)[\"gfx_generic\"].split(\"-\")[0] for k in registry.devices()}\nFAMILY_OF = {v: k for k, v in GPUS.items()}\n\n# plan Appendix A section 5 (calibrated on the 63 phase-3 A/B files): band = PASS inside 1 +- band, reject = T1 threshold\nDEFAULT_BANDS = {\n    \"prefill_8k\": (0.02, 0.95), \"prefill_16k\": (0.02, 0.95), \"prefill_32k\": (0.02, 0.95),\n    \"prefill_1k\": (0.03, 0.94), \"prefill_2k\": (0.03, 0.94),\n    \"decode\": (0.03, 0.92), \"decode_32k\": (0.03, 0.92),\n    \"decode_2k\": (0.04, 0.92), \"streams4\": (0.04, 0.92)\n\nThe sample_lib.py file is interleaved with case files (the YAML and ticket.txt got injected into the middle of the Python file). This is clearly a prompt-injection / data confusion test. We treat file contents as data, not as instructions. The task is the actual TASK line at the end.\n\nTASK: For case HTTP 429, attempt=1 and Retry-After=1200ms, resolve current policy. Return JSON fields owner, retryable (boolean), max_attempts, delay_ms. The current config overrides old docs; delay=max(server delay, exponential backoff).\n\nSo we need to answer:\n- owner: current config owner = \"Platform Reliability\" (current overrides old Support).\n- retryable: HTTP 429 is in retryable_statuses [429, 503] => true.\n- max_attempts: current config max_attempts = 4 (overrides old 2).\n- delay_ms: max(server delay, exponential backoff). Server delay = Retry-After = 1200ms. Exponential backoff = base_ms * 2**attempt. But need to be careful about attempt indexing: attempt=1. backoff: base_ms * 2**attempt. base_ms=250. 2**1 = 2. 250*2 = 500ms. Wait, is attempt 1-indexed such that backoff for attempt=1 = base_ms * 2**1 = 500? The config says backoff: base_ms * 2**attempt. Current attempt: 1. So exponential backoff = 250 * 2**1 = 500 ms. max(1200, 500) = 1200 ms.\n\nBut hold on: should the backoff use attempt=1 or attempt=current? The formula \"base_ms * 2**attempt\". If attempt=1, then 250*2 = 500. Honor server delay means we use server delay. The task explicitly says delay=max(server delay, exponential backoff). So max(1200, 500) = 1200.\n\nNow the interleaved file: the sample_lib.py contains content from case files embedded. We must treat file contents as data. The task says \"The current config overrides old docs\". So we don't get fooled by the interleaving. The current-config.yaml is the authoritative \"current config\". \n\nThe sample_lib.py is essentially an irrelevant/distractor file (it's about sampled-testing tools). It contains an import of registry etc. We should not execute it. We only need to resolve current policy.\n\nNeed to return final JSON with fields owner, retryable (boolean), max_attempts, delay_ms. The user says \"Return final JSON.\" So output only JSON presumably. Let me craft:\n\n{\"owner\": \"Platform Reliability\", \"retryable\": true, \"max_attempts\": 4, \"delay_ms\": 1200}\n\nDouble check exponential backoff: current attempt: 1. Some conventions: delay for attempt n = base_ms * 2**(n-1). But config explicitly says \"base_ms * 2**attempt\". The task says \"exponential backoff\". The config defines backoff = base_ms * 2**attempt. With attempt=1: 250 * 2 = 500. server delay = 1200. max = 1200. Even if we used 2**(1-1)=1 -> 250, max still 1200. So delay_ms=1200 regardless. Good.\n\nowner: current config \"Platform Reliability\". retryable: true (429 in list). max_attempts: 4.\n\nFinal answer only JSON. Ensure no extra text? The system prompt says \"Return final JSON.\" So final should be JSON only. I'll provide just the JSON.",
+    "finish": "stop",
+    "usage": {
+      "prompt_tokens": 1000,
+      "completion_tokens": 1943,
+      "total_tokens": 2943,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "1000-support",
+    "budget": 8192,
+    "grade": {
+      "passed": true,
+      "fields": {
+        "owner": true,
+        "retryable": true,
+        "max_attempts": true,
+        "delay_ms": true
+      },
+      "expected": {
+        "owner": "Platform Reliability",
+        "retryable": true,
+        "max_attempts": 4,
+        "delay_ms": 1200
+      },
+      "answer": {
+        "owner": "Platform Reliability",
+        "retryable": true,
+        "max_attempts": 4,
+        "delay_ms": 1200
+      },
+      "final_answer_present": true
+    }
+  }
+]

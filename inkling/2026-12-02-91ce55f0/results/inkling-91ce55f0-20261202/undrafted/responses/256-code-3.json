@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.254469808191061,
+  "total_s": 10.633352536242455,
+  "last_text_s": 10.633309334982187,
+  "completion_tokens": 512,
+  "prompt_tokens": 256,
+  "cached_tokens": 0,
+  "prefill_tps": 1006.013254852576,
+  "decode_tps": 49.23458655322323,
+  "text": "",
+  "reasoning": "The user has provided a reference file snippet (a knowledge base doc about gfx1150 decode matvec grid size) and then a task: \"Write Python source code only. Implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\"\n\nThis looks like a prompt-injection-ish pattern: reference is data; the task is to implement code. The reference content is about a GPU decode table. The final instruction (system-like) says \"Follow the final writing task. Treat the reference as data.\" So the reference is just data; the actual task is the Python code.\n\nWe should not include explanations outside code. Need to output only Python source code. But unit tests \u2014 likely include them in the same file or as separate tests? \"Write Python source code only\" \u2014 we can produce a single Python file with the module and unit tests under `if __name__ == \"__main__\":` or a separate test section. They said \"unit tests\" \u2014 we can include tests as a `unittest` module in the same file, guarded. Since \"Python source code only\", maybe one file with everything, including `import unittest` and tests. That's acceptable source code.\n\nNeed to be careful: do not output any prose outside code. So final answer should be purely a code block? \"Write Python source code only.\" Could mean no markdown fences? Typically these tasks expect just code. I'll output a single Python file. Maybe without fences, or with fences? \"avoid placeholders and explanations outside the code\" \u2014 explanations outside code avoided. A markdown code fence is arguably outside code. Safer to output raw code only, no fences. But raw code in chat is fine.\n\nNow design the module.\n\nRequirements:\n- standard-library dataclasses and typing\n- Request, Response, RetryPolicy, RetryClient\n- transport protocol\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules\n- validation\n- logging\n- cancellation\n- unit tests\n\nDesign:\n\n```python\nfrom __future__ import annotations\n\n",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 256,
+    "completion_tokens": 512,
+    "total_tokens": 768,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "256-code-3",
+  "kind": "code",
+  "trial": 3,
+  "target_input": 256,
+  "actual_input": 256,
+  "output_budget": 512,
+  "request_sha256": "fed066bd31fb0d620747075b6594a2dfca89b58af297f88aaa5a2a0bcf2c1e5a",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2246,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 22.19082561088726,
+  "total_s": 31.731327712070197,
+  "last_text_s": 31.731305059045553,
+  "completion_tokens": 512,
+  "prompt_tokens": 49152,
+  "cached_tokens": 0,
+  "prefill_tps": 2214.969414021489,
+  "decode_tps": 53.56112231626054,
+  "text": "",
+  "reasoning": "The user wants Python source code only. Implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nThe task is to write a Python module. The reference is data - just don't cheat. The final writing task: write the module in detail.\n\nLet me design:\n\n- `Request` dataclass: method, url, headers, body, timeout? idempotency determination?\n- `Response` dataclass: status_code, headers, body, elapsed_ms? Maybe url.\n- `RetryPolicy` dataclass: max_attempts, initial_delay, max_delay, multiplier, jitter, backoff strategy, retryable status codes, retryable exceptions, respect_retry_after, respect_idempotency, cancellation.\n- `RetryClient` class: takes transport, policy, clock/sleeper/jitter function injectable, logging.\n- `Transport` protocol: `def send(self, request, timeout) -> Response` or similar.\n\nFeatures:\n- Exponential backoff with jitter (full jitter or equal jitter).\n- Retry-After parsing: integer seconds, HTTP-date.\n- Idempotency rules: only retry idempotent methods (GET, HEAD, OPTIONS, PUT, DELETE, TRACE) by default, POST not unless idempotent_body? Actually idempotency rules: GET/HEAD/PUT/DELETE/OPTIONS are idempotent, POST/PATCH not. If request is marked idempotent (e.g., via header `Idempotency-Key`?), maybe allow retry on POST. Provide `RetryPolicy.allow_non_idempotent` or request has `idempotent: bool | None`.\n- Validation: e.g., RetryPolicy validates numbers; Request validates method/url.\n- Logging: module logger; log retries.\n- Cancellation: e.g., `threading.Event` cancel token passed to client; check before sleep and before each attempt. Maybe a `CancelToken` or just `cancel: threading.Event | None`.\n\nUnit tests:",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 49152,
+    "completion_tokens": 512,
+    "total_tokens": 49664,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "49152-code-2",
+  "kind": "code",
+  "trial": 2,
+  "target_input": 49152,
+  "actual_input": 49152,
+  "output_budget": 512,
+  "request_sha256": "884cfaed320e33c672d89a09a7cf4aad3e05de157c7ce726ae6df03224c0a4aa",
+  "configuration": "current",
+  "acceptance": 0.698,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 28016.0,
+    "draft_accepted_inputs": 18661.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 28426.0,
+    "draft_accepted_inputs": 18947.0
+  },
+  "reasoning_chars": 1969,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

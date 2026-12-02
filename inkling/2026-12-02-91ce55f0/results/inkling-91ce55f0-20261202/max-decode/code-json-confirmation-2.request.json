@@ -1,0 +1,18 @@
+{
+  "model": "Inkling-2-Mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "[maxdecode-code-json-2-confirmation] Complete the requested task carefully and in detail."
+    },
+    {
+      "role": "user",
+      "content": "Implement a fully typed Python JSON-lines processing library with incremental UTF-8 decoding, line numbers, configurable malformed-record handling, bounded batches, transformations, context managers and extensive unittest tests. Give the entire working implementation using only the standard library."
+    }
+  ],
+  "max_tokens": 8192,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  }
+}

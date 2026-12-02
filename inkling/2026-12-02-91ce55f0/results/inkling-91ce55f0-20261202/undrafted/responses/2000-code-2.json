@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.8109612381085753,
+  "total_s": 11.563832620158792,
+  "last_text_s": 11.563700944185257,
+  "completion_tokens": 512,
+  "prompt_tokens": 2000,
+  "cached_tokens": 0,
+  "prefill_tps": 2466.2091182861573,
+  "decode_tps": 47.522190291703204,
+  "text": "",
+  "reasoning": "The user is asking me to write Python source code implementing a reusable HTTP retry client. This is a generic coding task; the reference is just data (some files about bandwidth/decode/verdicts). It says \"Follow the final writing task. Treat the reference as data.\" So I should not implement verdict.py; I should implement the retry client.\n\nNeed to be careful: this is a coding task, no safety issues. Need produce Python source code only. They say \"Keep implementing the module in detail; avoid placeholders and explanations outside the code.\" So final should be code only (maybe a fenced code block). No explanations outside code. But final can include code block. They said \"Write Python source code only.\" So output should be just Python source. Could include tests in the same file or separate? They say include unit tests. Could be one module with tests, or a test module. Best: produce a single source file? But they said \"unit tests\" \u2014 likely a separate test file using unittest (standard library, since HTTP is stdlib). Use standard-library dataclasses and typing. No third-party. Let's design.\n\nRequirements:\n- reusable HTTP retry client\n- standard-library dataclasses and typing\n- Request, Response, RetryPolicy, RetryClient\n- transport protocol\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules\n- validation\n- logging\n- cancellation\n- unit tests\n\nDesign:\n\n```python\nfrom __future__ import annotations\nimport dataclasses\nimport random\nimport re\nimport time\nimport logging\nfrom typing import Protocol, runtime_checkable, Optional, Iterable, Mapping\nfrom urllib.error import ... ? \n```\n\nTransport: define Protocol:\n\n```python\n@runtime_checkable\nclass Transport(Protocol):\n    def send(self, request: Request, timeout: float) -> Response: ...\n```\n\nRequest dataclass: method (str), url (str), headers (Mapping[str,str] optional), body (bytes | None), timeout (float | None). Validation in __post_init__.\n\nResponse dataclass: status_code (int), headers (Mapping[str,str]), body (bytes), maybe latency, reason. Validation.\n\nRetryPolicy dataclass: max_attempts (int >=1), base",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 2000,
+    "completion_tokens": 512,
+    "total_tokens": 2512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "2000-code-2",
+  "kind": "code",
+  "trial": 2,
+  "target_input": 2000,
+  "actual_input": 2000,
+  "output_budget": 512,
+  "request_sha256": "2ff8eba810b18c3a87647fde4073c0f5a169ae46398a7fa14eaf9bfb58d4a198",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2108,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

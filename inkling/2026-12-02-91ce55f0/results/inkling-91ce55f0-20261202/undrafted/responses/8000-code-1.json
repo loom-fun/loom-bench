@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 2.9502196800895035,
+  "total_s": 14.150478822179139,
+  "last_text_s": 14.15037592034787,
+  "completion_tokens": 512,
+  "prompt_tokens": 8000,
+  "cached_tokens": 0,
+  "prefill_tps": 2711.6624751677123,
+  "decode_tps": 45.62394436747493,
+  "text": "",
+  "reasoning": "The user wants Python source code only: a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests.\n\nThere's a large reference (loom-skills files), but the task is to implement a retry client. I should ignore relevance of reference except it says treat reference as data; the task is clearly unrelated (HTTP client). Just produce code.\n\nNeed to keep implementing in detail. Output: Python source code. Include unit tests. Probably a single module plus tests, or a few files. Since \"Write Python source code only\", I should output code, maybe with brief structure. The instruction \"avoid placeholders and explanations outside the code\" \u2014 so output just the code. I'll produce one file maybe `http_retry.py` and `test_http_retry.py`, or a single file containing tests under `unittest`.\n\nDesign:\n\n- dataclasses: `Request` (method, url, headers, body, timeout?), `Response` (status, headers, body, ...). Transport protocol: `Transport` with `send(request, timeout) -> Response`.\n- `RetryPolicy`: max_attempts, base_delay, max_delay, exponential factor, jitter, retryable status codes, retryable exception types, respect_retry_after, max_retry_after, idempotency (only retry methods in idempotent set by default: GET, HEAD, PUT, DELETE, OPTIONS, TRACE), etc.\n- `RetryClient`: uses transport, policy, logger, cancellation (threading.Event or a `CancelToken`), logs attempts.\n- Exponential backoff with jitter (full jitter or equal jitter).\n- Retry-After parsing: seconds or HTTP date; parse.\n- Idempotency rules: retry only if request method idempotent (per policy), or if policy explicitly allows non-idempotent.\n- Validation: check policy fields, request method, URL, etc.\n- Logging: module logger with attempt info.\n- Cancellation: `threading.Event` or callable; raise `RetryCancelled` exception when cancelled during backoff or between attempts.",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 8000,
+    "completion_tokens": 512,
+    "total_tokens": 8512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "8000-code-1",
+  "kind": "code",
+  "trial": 1,
+  "target_input": 8000,
+  "actual_input": 8000,
+  "output_budget": 512,
+  "request_sha256": "b7c925457f5ab8161d1d031dc2892464507fee74389b788a9f6e0736e707fca3",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2061,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

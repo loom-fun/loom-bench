@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 22.117266674060374,
+  "total_s": 45.9293246739544,
+  "last_text_s": 45.929228303954005,
+  "completion_tokens": 1024,
+  "prompt_tokens": 48896,
+  "cached_tokens": 0,
+  "prefill_tps": 2210.76142547697,
+  "decode_tps": 42.96142735770898,
+  "text": "",
+  "reasoning": "The user asks for a detailed 2500-word essay on how the printing press changed education, scientific collaboration, public debate, and economics of publishing, with concrete examples and tradeoffs, continuous prose, using the supplied reference only when relevant.\n\nThe reference is a huge dump about loom-skills (a build system/SDK/testing docs). That's clearly unrelated to the essay topic. The instruction says \"Use the supplied reference only when relevant.\" The reference is not relevant to the printing press essay at all. So I should write the essay from historical knowledge, not about loom-skills. There may be a tension: the reference contains maybe relevant material about \"publishing\"? Let's scan: The reference includes publish_package.py, promote_staging.py, card/report publishing, info.json, README, REPORT.md, nightly, DevLab, etc. That's about publishing ML model cards \u2014 not the printing press. The task explicitly says printing press changed education etc. The reference is not relevant; per instruction, use it only when relevant. It's not relevant, so don't force it in. Possibly mention that the reference is unrelated? Better to just write the essay. The instruction says \"Begin the essay directly\" \u2014 so don't include preamble about the reference.\n\nI need to produce ~2500 words of continuous prose. Need care: \"continuous prose\" means no headings? It says \"Develop concrete examples and tradeoffs in continuous prose.\" So probably avoid lists and headings. Write flowing paragraphs. 2500 words is long; I'll aim for roughly 2400-2800 words. Let me plan sections but keep prose continuous:\n\n1. Introduction: what the printing press was (Gutenberg, c. 1450), scale change, event not just artifact.\n2. Education: schools, universities, textbooks, literacy, standardization of texts, errors/standardization tradeoffs, printing of vernacular texts, anatomy, religion; tradeoff: uniformity vs local variation, censorship/mass reproduction.\n3. Scientific collaboration: pamphlets, academies, correspondence, circulation of proofs, scientific print networks, examples: Copernicus's De revolutionibus (1543), Vesalius's De humani corporis fabrica (1543), Paracelsus, Galileo, Harvey? (1628), Newton's Principia (1687), printed almanacs, Tycho Brahe data, Mersenne, Huygens, Royal Society, Bacon, Francis Bacon; the \"global conversation\" replacing oral transmission; tradeoffs: sensationalism, conjecture, disputes, factionalism, print as power; errors and misprints; the invention of libraries.\n4. Public debate: pamphlets, broadsheets, newspapers (later), flyers, religious polemics, Reformation (Luther's 95 Theses 1517, printed and spread), political pamphlets, propaganda, privacy loss, mass public sphere; coffeehouses; tradeoffs: cheap widespread debate vs misinformation, censorship, mob politics, postal gaps; later Enlightenment debates; public opinion.\n5. Economics of publishing: transition from scriptoria/manuscrpt to print shops; capital, publishers, bookseller networks, patents, copyright, cost structure, literacy requirement, markets (religious, court, academy, merchant), tradeoffs: profit vs truth, standardization vs local custom, rapid obsolescence vs longevity; speed; marginal cost of copying; new professions (authors, printers, booksellers, distributors); high capital investment; the role of patrons; privateering; printing monopolies (licensing), censorship and suppression; book history economics: cost of books, subscription, guilds; the rise of the marketplace of ideas; early newspapers; later public libraries and satire.\n\nNeed concrete examples: Gutenberg ~1455 Bible; Mainz; Paris 1470s; Johannes Gutenberg not exactly the only inventor (Korea, high-pressure printing in Asia; 15th century China had woodblock printing, paper; Gutenberg build on existing technology). Erasmus's editions; printed editions Greek/Latin; the \"four rectors\" of humanism; Vernacular: Chaucer's works printed 1477? (actually early print), Shakespeare's First Folio 1623; Descartes, Francis Bacon (Novum Organum 1620); Copernicus; Vesalius; cardan; Kepler; Boyle's essays; Newton; Bacon 1620. Galileo's Letter? The printing press spread the heliocentric",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 48896,
+    "completion_tokens": 1024,
+    "total_tokens": 49920,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "seed-48896-prose-1",
+  "mode": "on",
+  "diagnostic": "same seed, repository sampler; boundary request may switch drafter mid-generation",
+  "acceptance": 0.513,
+  "counters_before": {
+    "draft_proposed_tokens": 204378.0,
+    "draft_accepted_inputs": 143433.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 205268.0,
+    "draft_accepted_inputs": 143890.0
+  },
+  "started": 1796228794.0952992,
+  "request_sha256": "288a4f3825cd7895ad67e7f9ae02f06215f86c2950778df9fbfa4bb5933adac3",
+  "valid": true
+}

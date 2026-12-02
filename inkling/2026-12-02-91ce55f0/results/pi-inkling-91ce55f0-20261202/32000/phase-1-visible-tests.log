@@ -1,0 +1,35 @@
+test_ack_then_duplicate (test_core.EngineTests.test_ack_then_duplicate) ... ok
+test_exhaustion (test_core.EngineTests.test_exhaustion) ... ok
+test_header_date (test_core.EngineTests.test_header_date) ... ok
+test_invalid_attempt (test_core.EngineTests.test_invalid_attempt) ... ok
+test_nonretryable (test_core.EngineTests.test_nonretryable) ... ok
+test_post_not_idempotent (test_core.EngineTests.test_post_not_idempotent) ... ok
+test_queues (test_core.EngineTests.test_queues) ... ok
+test_retry (test_core.EngineTests.test_retry) ... ok
+test_all_tenants_load (test_core.PolicyTests.test_all_tenants_load) ... ok
+test_missing (test_core.PolicyTests.test_missing) ... ok
+test_nested_defaults (test_core.PolicyTests.test_nested_defaults) ... ok
+test_return_mutation_not_cached (test_core.PolicyTests.test_return_mutation_not_cached) ... ok
+test_returned_objects_independent (test_core.PolicyTests.test_returned_objects_independent) ... ok
+test_eligibility (test_core.RetryTests.test_eligibility) ... ok
+test_exponential (test_core.RetryTests.test_exponential) ... ok
+test_fractional_rounding (test_core.RetryTests.test_fractional_rounding) ... ok
+test_http_date (test_core.RetryTests.test_http_date) ... ok
+test_invalid (test_core.RetryTests.test_invalid) ... ok
+test_missing (test_core.RetryTests.test_missing) ... ok
+test_negative (test_core.RetryTests.test_negative) ... ok
+test_nonfinite (test_core.RetryTests.test_nonfinite) ... ok
+test_numeric_ms (test_core.RetryTests.test_numeric_ms) ... ok
+test_policy_override (test_core.RetryTests.test_policy_override) ... ok
+test_server_exceeds_cap (test_core.RetryTests.test_server_exceeds_cap) ... ok
+test_server_minimum (test_core.RetryTests.test_server_minimum) ... ok
+test_validation (test_core.RetryTests.test_validation) ... ok
+test_zero (test_core.RetryTests.test_zero) ... ok
+test_expiration (test_core.StoreTests.test_expiration) ... ok
+test_invalid_ttl (test_core.StoreTests.test_invalid_ttl) ... ok
+test_tenant_scope (test_core.StoreTests.test_tenant_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.003s
+
+OK

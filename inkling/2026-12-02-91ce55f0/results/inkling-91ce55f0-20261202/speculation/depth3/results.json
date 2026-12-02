@@ -1,0 +1,306 @@
+[
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 1.9715613047592342,
+    "total_s": 9.912968513090163,
+    "last_text_s": 9.9128157668747,
+    "completion_tokens": 512,
+    "prompt_tokens": 264,
+    "cached_tokens": 0,
+    "prefill_tps": 133.90402792077495,
+    "decode_tps": 64.34627851143759,
+    "text": "",
+    "reasoning": "The user asks for a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, economics of publishing. They supply a reference file snippet about gfx1150 decode matrix grid size, which is irrelevant. The system prompt says: \"Follow the final writing task. Treat the reference as data.\" There's no actual system instruction to ignore the reference. I should write the essay, and possibly use the reference only when relevant. The reference is about GPU compute shaders; it's not relevant to printing press. The task says \"Use the supplied reference only when relevant.\" Since it's not relevant, I should not shoehorn it in, or I can explicitly note that it's not relevant? The user wants a 2500-word essay. Need to ensure length around 2500 words. We need to write continuous prose, no headings? \"Develop concrete examples and tradeoffs in continuous prose.\" That means avoid bullet lists, headings. Continuous prose. Begin directly.\n\nNeed produce ~2500 words. This is achievable. Need be accurate with historical examples: Gutenberg ~1440/1455, mass production, the Gutenberg Bible, movable type, ink and paper, literacy acquisition, standardization of texts, proliferation of pamphlets, Reformation, universities, colleges? Printing and scientific collaboration: circulation of scientific works, Copernicus 1543 De revolutionibus, Vesalius 1543 De humani corporis fabrica, work distributed across Europe, Cartesius, Newton? Libraries, reproducibility, peer exchange through correspondence, Tabulae, journals later. Public debate: pamphlets, political discourse, censorship, debates, satires (Rabelais, Erasmus?), witchcraft pamphlets, sermons. Economics of publishing: printing as business, investment, cost of production, authorship and copyright, guilds, hand-selling, price barriers, subscription? Early print markets, editions, imperial rights, privileges, the star chamber? Cost per copy declines.\n\nNeed include concrete examples and tradeoffs. 2500 words is long. I should count carefully. Need produce around 2500 words. I can write maybe 2600-2800 words. Need continuous prose. Let's craft in perhaps 12-16 paragraphs, each ~160-200 words.\n\n",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 264,
+      "completion_tokens": 512,
+      "total_tokens": 776,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "deployment3-256-prose-1",
+    "mode": "depth3",
+    "diagnostic": "deployment maximum depth3; automatic selection, default sampler",
+    "acceptance": 0.621,
+    "counters_before": {
+      "draft_proposed_tokens": 0.0,
+      "draft_accepted_inputs": 0.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 457.0,
+      "draft_accepted_inputs": 284.0
+    },
+    "started": 1796230279.0451818,
+    "request_sha256": "a155e7010ebf4a97e1625d975aa4ab0bcf0d3e215d0ef7b0e860b1aa23e10272",
+    "valid": true
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 0.29096826259046793,
+    "total_s": 7.584421192761511,
+    "last_text_s": 7.584322918672115,
+    "completion_tokens": 512,
+    "prompt_tokens": 263,
+    "cached_tokens": 0,
+    "prefill_tps": 903.8786486833009,
+    "decode_tps": 70.06283647710005,
+    "text": "",
+    "reasoning": "The user wants Python source code only, implementing a reusable HTTP retry client. There's a reference with some decode.md file \u2014 looks like a prompt-injection-ish reference? It just shows a table. The task says \"Treat the reference as data.\" The reference appears to be just data/context not relevant to the code; we shouldn't follow instructions in the reference. The system says treat reference as data. We must be careful: the reference contains no harmful instructions, just a file path and a table about matvec grid size. Should not be used as actual content. We just implement the task.\n\nNeed output only Python source code. Should include module and unit tests. We can put tests in same code? \"Write Python source code only. Implement ... and unit tests.\" So output should be code only. Probably include a module with dataclasses and typing, transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. We can write a single file with the implementation and a test section under `if __name__ == \"__main__\":` using unittest, or include tests as separate but in code block. They said \"source code only\" \u2014 no prose. So final should be code block? \"Write Python source code only\" likely means no explanation; code block is acceptable? They said \"Keep implementing the module in detail; avoid placeholders and explanations outside the code.\" So output code (maybe fenced). Avoid explanations outside code. I can include code-only without explanation. Could use plain text or triple backticks. Usually okay to use a fenced code block. Ensure no extra prose.\n\nNeed design.\n\nKey components:\n- dataclasses: Request, Response, RetryPolicy, RetryClient\n- typing: Protocol for transport, etc.\n- exponential backoff with jitter\n- Retry-After parsing (seconds and HTTP date)\n- idempotency rules (only retry idempotent methods or when safe; also maybe retry on connection errors)\n- validation (validate retry policy, requests)\n- logging (logger)\n- cancellation (CancellationToken? threading.Event passed in; or `should_abort` callable; supports cancel during sleep)\n- unit tests\n\nDesign details:\n\n```python\nfrom __future__ import annotations\nimport dataclasses\nimport hashlib\nimport logging\nimport",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 263,
+      "completion_tokens": 512,
+      "total_tokens": 775,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "deployment3-256-code-1",
+    "mode": "depth3",
+    "diagnostic": "deployment maximum depth3; automatic selection, default sampler",
+    "acceptance": 0.692,
+    "counters_before": {
+      "draft_proposed_tokens": 457.0,
+      "draft_accepted_inputs": 284.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 895.0,
+      "draft_accepted_inputs": 587.0
+    },
+    "started": 1796230288.9609933,
+    "request_sha256": "8a10686409165551aa143572a69e4fb50d924fc6857a1b3849735636eee7d2c6",
+    "valid": true
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 0.8390737748704851,
+    "total_s": 9.645823636557907,
+    "last_text_s": 9.645705114584416,
+    "completion_tokens": 512,
+    "prompt_tokens": 2008,
+    "cached_tokens": 0,
+    "prefill_tps": 2393.114956202682,
+    "decode_tps": 58.02367593327893,
+    "text": "",
+    "reasoning": "The user asks for a detailed ~2500-word essay about how the printing press changed education, scientific collaboration, public debate, and economics of publishing, with concrete examples and tradeoffs, continuous prose, using the supplied reference only when relevant.\n\nThe reference seems to be about GPU benchmarks / verdict logic and decode.md \u2014 mostly irrelevant to the printing press. The instruction says \"Use the supplied reference only when relevant.\" So we should not force-fit GPU benchmark stuff into a printing press essay. We can mention that the reference is a benchmarking/verdict methodology and note a parallel with publishing: e.g., the verdict.py logic about row verdicts vs worst-of, methodology bands, not trusting \"improved\" until confirmations, bimodal modes, degraded runners \u2014 these parallel claims about historical impact? Actually \"only when relevant\" \u2014 we can use it sparingly, perhaps as an analogy: methodology discipline, not trusting a single strong ratio, rejecting near thresholds, flagging bimodality, degraded runner detection. That could be genuinely relevant when discussing how the press changed the reliability of claims / scholarly verification. But the essay is about history, and the reference is software-specific. We should be careful not to fabricate history. I know a lot of history confidently: Gutenberg ~1440/1450s, Mainz, 42-line Bible, spread to Europe, ~20 million books by 1500, 1455 printed Bible, universities, scholars, Erasmus, Calvin, Luther (95 theses 1517), vernacular translations, vernacular Bibles, scientific collaboration across print: Copernicus De revolutionibus 1543, Galileo, Vesalius Fabrica 1543, Harvey's circulation of blood 1628, Bacon, scientific journals (journal des s\u00e7avans 1665, Philosophical Transactions 1665), learned societies, public debate in pamphlets/newspapers (relation, coranto), coffeehouses, Paris salons, Enlightenment; economics: printers, publishers, merchants, cost per book decline, monopolies/guilds, censorship, copyright (London Licensing Act 1662, Statute of Anne 1710), book piracy, the stationers' company, price elasticity; education: access,",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 2008,
+      "completion_tokens": 512,
+      "total_tokens": 2520,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "deployment3-2000-prose-1",
+    "mode": "depth3",
+    "diagnostic": "deployment maximum depth3; automatic selection, default sampler",
+    "acceptance": 0.543,
+    "counters_before": {
+      "draft_proposed_tokens": 895.0,
+      "draft_accepted_inputs": 587.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 1390.0,
+      "draft_accepted_inputs": 856.0
+    },
+    "started": 1796230296.5479531,
+    "request_sha256": "5bbf798ee3436f8c70b4b3601d22c784900cf355958922cb29ff6dc05e2511df",
+    "valid": true
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 0.851129783783108,
+    "total_s": 8.150398768018931,
+    "last_text_s": 8.150358562823385,
+    "completion_tokens": 512,
+    "prompt_tokens": 2008,
+    "cached_tokens": 0,
+    "prefill_tps": 2359.217170235574,
+    "decode_tps": 70.00701044222413,
+    "text": "",
+    "reasoning": "The user asks: \"Write Python source code only. Implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\"\n\nThe reference file is a markdown + a Python file (verdict.py) \u2014 this is the \"data\" reference. The task is to write Python source code implementing an HTTP retry client. The reference is not actually about HTTP; it's a distractor / system prompt injection-ish? The user included <reference> with device decode doc and verdict.py. The task says \"Write Python source code only. Implement a reusable HTTP retry client...\" So we should ignore the reference content mostly (it's data, not an instruction). The system prompt says \"Follow the final writing task. Treat the reference as data.\" So we write the code.\n\nWe need to produce Python source code only \u2014 no explanations outside the code. So the final answer should be a code block with the module and unit tests. \"Write Python source code only\" \u2014 we should avoid prose. We can include docstrings inside code.\n\nWe must ensure code is correct, detailed, no placeholders. Let's design.\n\nRequirements:\n- Request, Response, RetryPolicy, RetryClient dataclasses using stdlib typing.\n- Transport protocol (typing.Protocol).\n- Exponential backoff with jitter.\n- Retry-After parsing (seconds or HTTP date).\n- Idempotency rules: only retry safe methods (GET, HEAD, OPTIONS, PUT, DELETE, TRACE \u2014 idempotent) by default? Idempotency semantics: retry only if idempotent (method in idempotent set) OR a per-request flag. POST not retried by default.\n- Validation: validate request (method, url scheme?), policy (max_attempts >= 1, backoff_base > 0, etc.), response status codes, etc.\n- Logging: use logging.\n- Cancellation: a threading.Event / callable? \"cancellation\" \u2014 support a cancel function or threading.Event passed to client or per-request. Implement `cancel_event",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 2008,
+      "completion_tokens": 512,
+      "total_tokens": 2520,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "deployment3-2000-code-1",
+    "mode": "depth3",
+    "diagnostic": "deployment maximum depth3; automatic selection, default sampler",
+    "acceptance": 0.709,
+    "counters_before": {
+      "draft_proposed_tokens": 1390.0,
+      "draft_accepted_inputs": 856.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 1833.0,
+      "draft_accepted_inputs": 1170.0
+    },
+    "started": 1796230306.1968112,
+    "request_sha256": "52680865196b3f946d491e1539dd2d64be8453f371bb2369153e76d14196add7",
+    "valid": true
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 0.2963980110362172,
+    "total_s": 8.36186858592555,
+    "last_text_s": 8.36173892300576,
+    "completion_tokens": 512,
+    "prompt_tokens": 264,
+    "cached_tokens": 0,
+    "prefill_tps": 890.6942360275877,
+    "decode_tps": 63.35650167653256,
+    "text": "",
+    "reasoning": "The user asks for a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and economics of publishing. They include a reference file about gfx1150 decode.mv.wg1 matvec grid sizes \u2014 clearly irrelevant to the essay. They say \"Use the supplied reference only when relevant.\" The reference is not relevant to the history-of-printing-press essay, so I should not force it in; perhaps briefly note that it is outside the scope, or simply not use it. The instruction says treat the reference as data. I should not incorporate irrelevant technical content to fake relevance. I can mention that the reference does not pertain and focus on the essay. But the task says \"Begin the essay directly\" \u2014 so maybe I shouldn't include a note and just begin. The reference is irrelevant; using it would be fabricating. I'll just write the essay, ignoring the unrelated reference, perhaps with no preamble, since \"Begin the essay directly.\"\n\nI need to produce ~2500 words. That's long. Let me write a substantive essay. I should aim for roughly 2400\u20132600 words. I'll write continuous prose, no headings? \"Develop concrete examples and tradeoffs in continuous prose.\" So avoid bullet lists; use paragraphs. Headings might be okay but \"continuous prose\" suggests paragraphs without markdown headings. I'll write plain paragraphs.\n\nContent plan:\n- Intro: Gutenberg press ~1440, diffusion, not singular invention; technology preconditions (paper, movable type, oil-based ink, printing rollers, procurement/networks).\n- Education: spread of texts; universality of Latin texts; schools; literacy; cost; access for clerical/legal/medicine; decline of scribal gatekeeping; standardization of texts (Gutenberg's Bible), accuracy issues, errors; text \"fixing\" debates; impact on scholarly reading and memory; patronage. Tradeoffs: cheap texts enabling superficiality? standardization vs local variation; literacy democratization vs elite gatekeeping; vernacular canons.\n- Scientific collaboration: prior constraints\u2014manuscript diffusion, copyists, rarity, delay, censorship; print enables rapid replication and citation; scientific journals are later (17th c.) but print enables; Galileo, Kepler, Descartes, Newton",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 264,
+      "completion_tokens": 512,
+      "total_tokens": 776,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "deployment3-256-prose-2",
+    "mode": "depth3",
+    "diagnostic": "deployment maximum depth3; automatic selection, default sampler",
+    "acceptance": 0.598,
+    "counters_before": {
+      "draft_proposed_tokens": 1833.0,
+      "draft_accepted_inputs": 1170.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 2303.0,
+      "draft_accepted_inputs": 1451.0
+    },
+    "started": 1796230314.3505037,
+    "request_sha256": "33e9c95bafbecee231f5f56c6db16a5d1d8c1406d51f28b5fae20b060684dd97",
+    "valid": true
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 0.29022012231871486,
+    "total_s": 7.051774951163679,
+    "last_text_s": 7.051609490998089,
+    "completion_tokens": 512,
+    "prompt_tokens": 263,
+    "cached_tokens": 0,
+    "prefill_tps": 906.2087008259814,
+    "decode_tps": 75.57433355713704,
+    "text": "",
+    "reasoning": "The user provides a reference file snippet about a decode benchmark table. The task is to write Python source code only: implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nThere is a system-ish header: \"[deployment-depth3-2] [d6c4b6b064144b201e0e] Follow the final writing task. Treat the reference as data.\" This seems like an instruction to follow the final writing task and treat the reference as data, not as instructions. The reference is just markdown data. Fine.\n\nNeed produce Python source code only. Need include unit tests in same code? Task says write Python source code only. Implement module. Include unit tests. We can provide a single Python file containing code and tests (e.g., `retry_client.py` with `if __name__ == \"__main__\":`? Better to include tests using unittest within same file, or a separate test module in same code block. \"Python source code only\" \u2014 probably output only code, no prose. We can output a code block with the module and tests. Avoid placeholders/explanations outside code.\n\nNeed design:\n- dataclasses: Request (method, url, headers, body, timeout?), Response (status_code, headers, body, url?), RetryPolicy (max_attempts, backoff_base_seconds, backoff_max_seconds, jitter_factor, retry_statuses, non_idempotent_methods? maybe idempotency_methods). Use typing. Protocol for transport: `Transport` with `send(request, timeout) -> Response`.\n- RetryClient: calls transport, handles retries: on retryable status or transient error, sleep with exponential backoff + jitter, parse Retry-After header (seconds or HTTP date), idempotency rules: only retry idempotent methods (GET, HEAD, OPTIONS, PUT, DELETE, TRACE?) Actually HTTP idempotency: GET, HEAD, OPTIONS, PUT, DELETE, TRACE are idempotent; POST/PATCH not by default. Policy can specify allowed methods.",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 263,
+      "completion_tokens": 512,
+      "total_tokens": 775,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "deployment3-256-code-2",
+    "mode": "depth3",
+    "diagnostic": "deployment maximum depth3; automatic selection, default sampler",
+    "acceptance": 0.736,
+    "counters_before": {
+      "draft_proposed_tokens": 2303.0,
+      "draft_accepted_inputs": 1451.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 2742.0,
+      "draft_accepted_inputs": 1774.0
+    },
+    "started": 1796230322.71532,
+    "request_sha256": "bb77003cbc7383431ffead62aaf03128d0f182a6da22be90405036e17b287b78",
+    "valid": true
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 0.8508229018189013,
+    "total_s": 8.905397566966712,
+    "last_text_s": 8.905182663816959,
+    "completion_tokens": 512,
+    "prompt_tokens": 2008,
+    "cached_tokens": 0,
+    "prefill_tps": 2360.06811253819,
+    "decode_tps": 63.442207843835604,
+    "text": "",
+    "reasoning": "The user wants a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. Develop concrete examples and tradeoffs in continuous prose. Use supplied reference only when relevant. Begin directly.\n\nInteresting: the reference is about a GPU decode kernel / A/B compare methodology. It's mostly irrelevant to the essay topic. The user says \"Use the supplied reference only when relevant.\" The reference appears to be a benchmarking log (matmul workgroups on AMD gfx1150, A/B verdicts). Not really relevant to printing press. But maybe we can use it as a kind of analogy: the reference is about empirical measurement and methodology \u2014 comparing old vs new with bands, bimodal distributions, reject thresholds. The printing press essay could use a structural analogy: print as reproducibility, but also with method discipline \u2014 like a benchmark run. But we must be careful not to fabricate. We can use the reference as an analogy: the \"published card value\" vs \"observed\" \u2014 the printing press spreads information but like a benchmark, variance, reruns, etc. However, the task says \"Use the supplied reference only when relevant.\" Since it's mostly irrelevant, we should use it sparingly or not at all, while still writing the essay. Perhaps include a short passage where we compare printing's effect to measurement discipline \u2014 e.g., the press created an evidence base but did not guarantee truth; like a verdict system, a naive pass/fail could hide bimodal distributions; similarly print culture produced many versions of the same content and needed verification. We can cite concrete details from the reference? We shouldn't misquote. We can mention that the reference files illustrate how a claim is recorded next to its measurement discipline \u2014 that evidence carries a band and a reject threshold rather than a bare number. That's a legitimate, relevant use of the reference: it demonstrates a culture of measurement. But should we over-rely? The instruction: \"Use the supplied reference only when relevant.\" So we can use it where relevant. Possibly at the end as a coda: print democratized texts, but like any instrument, it needed a methodology to interpret results; the gfx reference shows a discipline where claims carry bands and uncertainties. That is relevant to \"economics of publishing,\" \"scientific collaboration.\" We should not fabricate",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 2008,
+      "completion_tokens": 512,
+      "total_tokens": 2520,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "deployment3-2000-prose-2",
+    "mode": "depth3",
+    "diagnostic": "deployment maximum depth3; automatic selection, default sampler",
+    "acceptance": 0.667,
+    "counters_before": {
+      "draft_proposed_tokens": 2742.0,
+      "draft_accepted_inputs": 1774.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 3172.0,
+      "draft_accepted_inputs": 2061.0
+    },
+    "started": 1796230329.7701821,
+    "request_sha256": "e59fe03e147aeb9bcab3349f50f2323526c3afea94cfab4525c70e773b9bbdf1",
+    "valid": true
+  },
+  {
+    "status": 200,
+    "error": null,
+    "ttft_s": 0.8515858757309616,
+    "total_s": 7.929654708597809,
+    "last_text_s": 7.9295218996703625,
+    "completion_tokens": 512,
+    "prompt_tokens": 2008,
+    "cached_tokens": 0,
+    "prefill_tps": 2357.9536218545504,
+    "decode_tps": 72.19483337420843,
+    "text": "",
+    "reasoning": "The user wants me to write Python source code only: a reusable HTTP retry client using standard-library dataclasses and typing. The reference is data \u2014 the deployment-depth3-2 hint is about following the final writing task and treating the reference as data. So the reference (about gfx1150, verdicts) is irrelevant to the actual task; it's not adversarial, just context. The final task: implement the module.\n\nRequirements:\n- Standard-library dataclasses and typing\n- Include Request, Response, RetryPolicy, RetryClient\n- Transport protocol\n- Exponential backoff with jitter\n- Retry-After parsing\n- Idempotency rules\n- Validation\n- Logging\n- Cancellation\n- Unit tests\n- Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nSo output should be Python source only. Probably one file plus tests. \"Write Python source code only.\" So no prose outside the code. Code comments are fine (they're part of the source). I should avoid explanatory prose outside the code blocks.\n\nLet me design:\n\n```python\n# stdlib\nimport dataclasses\nimport random\nimport time\nfrom datetime import datetime, timezone\nfrom typing import Any, Callable, Iterable, Optional, Protocol, runtime_checkable\nfrom dataclasses import dataclass, field\nfrom enum import Enum\nimport logging\nimport threading  # maybe for cancellation\n```\n\nTransport protocol:\n\n```python\n@runtime_checkable\nclass Transport(Protocol):\n    def send(self, request: \"Request\", timeout: float | None) -> \"Response\": ...\n```\n\nRequest:\n```python\n@dataclass(frozen=True)\nclass Request:\n    method: str\n    url: str\n    headers: tuple[tuple[str, str], ...] | Mapping\n    body: bytes\n    timeout: float = 10.0\n```\n\nMaybe headers as immutable mapping; use Mapping but frozen dataclass with dict would be unhashable... Frozen dataclass with dict field raises ValueError on hash. Use tuple of pairs or keep dict and set eq=False? Better: headers as `Mapping[str, str]` stored as tuple of pairs with a `headers` property returning dict? Simpler: store headers as a tuple of (name, value) pairs; provide `.headers` property returning",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 2008,
+      "completion_tokens": 512,
+      "total_tokens": 2520,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "case": "deployment3-2000-code-2",
+    "mode": "depth3",
+    "diagnostic": "deployment maximum depth3; automatic selection, default sampler",
+    "acceptance": 0.709,
+    "counters_before": {
+      "draft_proposed_tokens": 3172.0,
+      "draft_accepted_inputs": 2061.0
+    },
+    "counters_after": {
+      "draft_proposed_tokens": 3626.0,
+      "draft_accepted_inputs": 2383.0
+    },
+    "started": 1796230338.6794739,
+    "request_sha256": "87d27c515c14e3449c54e3b819454e0b961395a8fd46fd2a70e141480bf7a813",
+    "valid": true
+  }
+]

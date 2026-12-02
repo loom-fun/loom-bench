@@ -1,0 +1,537 @@
+{
+  "revision": "91ce55f03d890a39896787e714807c0610d0d8fd",
+  "baseline_revision": "2e5ffb830755d61f60c7860be537700212da1289",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+  },
+  "thinking": "template-default",
+  "corpus_sha256": "ef8024efb947da1d9808752bb177bd0b833e0aa95dc18ebfd095977ef5ea5311",
+  "tasks": [
+    {
+      "case_id": "256-prose-1",
+      "kind": "prose",
+      "trial": 1,
+      "target_input": 256,
+      "actual_input": 256,
+      "output_budget": 512,
+      "request_sha256": "2a11887647088a491e6e040a0481d09807079c5012e8df8956f24288db1c4a02"
+    },
+    {
+      "case_id": "256-code-1",
+      "kind": "code",
+      "trial": 1,
+      "target_input": 256,
+      "actual_input": 255,
+      "output_budget": 512,
+      "request_sha256": "6014bee93b5141adc50b577e1c275b1f169c8de70ef047b8cee9e6f9aabaf1d3"
+    },
+    {
+      "case_id": "256-prose-2",
+      "kind": "prose",
+      "trial": 2,
+      "target_input": 256,
+      "actual_input": 256,
+      "output_budget": 512,
+      "request_sha256": "271ea7d220309ea802340e720d8055b968dd2153039c3132c99744bb8359dcea"
+    },
+    {
+      "case_id": "256-code-2",
+      "kind": "code",
+      "trial": 2,
+      "target_input": 256,
+      "actual_input": 255,
+      "output_budget": 512,
+      "request_sha256": "44d22bb006e05b1d88d3211f3b1a4b3fc3168ab4a89b9172c9916717e3d74dc0"
+    },
+    {
+      "case_id": "256-prose-3",
+      "kind": "prose",
+      "trial": 3,
+      "target_input": 256,
+      "actual_input": 256,
+      "output_budget": 512,
+      "request_sha256": "62912cfae63350214f13c367060640ddbe07dcce755eae04fd62bef290a75807"
+    },
+    {
+      "case_id": "256-code-3",
+      "kind": "code",
+      "trial": 3,
+      "target_input": 256,
+      "actual_input": 256,
+      "output_budget": 512,
+      "request_sha256": "fed066bd31fb0d620747075b6594a2dfca89b58af297f88aaa5a2a0bcf2c1e5a"
+    },
+    {
+      "case_id": "2000-prose-1",
+      "kind": "prose",
+      "trial": 1,
+      "target_input": 2000,
+      "actual_input": 2000,
+      "output_budget": 512,
+      "request_sha256": "2f3116e3c3bae64aae93877c28b81c05e431481726dc1ff52fc897e30b75675a"
+    },
+    {
+      "case_id": "2000-code-1",
+      "kind": "code",
+      "trial": 1,
+      "target_input": 2000,
+      "actual_input": 2000,
+      "output_budget": 512,
+      "request_sha256": "0fbce27d343143f1fc10bb357a1c65ff83922697c7a0d979f20bd810d03eb958"
+    },
+    {
+      "case_id": "2000-prose-2",
+      "kind": "prose",
+      "trial": 2,
+      "target_input": 2000,
+      "actual_input": 2000,
+      "output_budget": 512,
+      "request_sha256": "750813e92d8fad5e2183f59f0fb22c4f8f3c9e961b87482dbdfbb60b5385b18d"
+    },
+    {
+      "case_id": "2000-code-2",
+      "kind": "code",
+      "trial": 2,
+      "target_input": 2000,
+      "actual_input": 2000,
+      "output_budget": 512,
+      "request_sha256": "2ff8eba810b18c3a87647fde4073c0f5a169ae46398a7fa14eaf9bfb58d4a198"
+    },
+    {
+      "case_id": "2000-prose-3",
+      "kind": "prose",
+      "trial": 3,
+      "target_input": 2000,
+      "actual_input": 2000,
+      "output_budget": 512,
+      "request_sha256": "3ed08134cd35984084068e8736ac355c927bde757cb5f8f58ad0d3732a7cfbe7"
+    },
+    {
+      "case_id": "2000-code-3",
+      "kind": "code",
+      "trial": 3,
+      "target_input": 2000,
+      "actual_input": 2000,
+      "output_budget": 512,
+      "request_sha256": "3e3389a45cfadae7ef68386aa6130c0967fd7149fc0760df630fc983c78f4306"
+    },
+    {
+      "case_id": "8000-prose-1",
+      "kind": "prose",
+      "trial": 1,
+      "target_input": 8000,
+      "actual_input": 8000,
+      "output_budget": 512,
+      "request_sha256": "6571a3e2669227f90cd176bb550de130d03f2be946c94909e3409c2dcc72bd98"
+    },
+    {
+      "case_id": "8000-code-1",
+      "kind": "code",
+      "trial": 1,
+      "target_input": 8000,
+      "actual_input": 8000,
+      "output_budget": 512,
+      "request_sha256": "b7c925457f5ab8161d1d031dc2892464507fee74389b788a9f6e0736e707fca3"
+    },
+    {
+      "case_id": "8000-prose-2",
+      "kind": "prose",
+      "trial": 2,
+      "target_input": 8000,
+      "actual_input": 8000,
+      "output_budget": 512,
+      "request_sha256": "15d616661eb0a6c9e3b9f72b932810dea3834de81d2e61283252f172a1ed7809"
+    },
+    {
+      "case_id": "8000-code-2",
+      "kind": "code",
+      "trial": 2,
+      "target_input": 8000,
+      "actual_input": 8000,
+      "output_budget": 512,
+      "request_sha256": "5bc6499b3be928d619d9b3a837face2724f9bc24d53c9d6d0a1ac9cfe5e16e0d"
+    },
+    {
+      "case_id": "8000-prose-3",
+      "kind": "prose",
+      "trial": 3,
+      "target_input": 8000,
+      "actual_input": 8000,
+      "output_budget": 512,
+      "request_sha256": "56b6e30b2420c3a61abb8b8041c4999eb23d56d17864e7e7c0a316688a378d93"
+    },
+    {
+      "case_id": "8000-code-3",
+      "kind": "code",
+      "trial": 3,
+      "target_input": 8000,
+      "actual_input": 8000,
+      "output_budget": 512,
+      "request_sha256": "f5b82e1a191685a9e08b16496a8aa364adc438cbf66f982a7c2e593e2d656e92"
+    },
+    {
+      "case_id": "32000-prose-1",
+      "kind": "prose",
+      "trial": 1,
+      "target_input": 32000,
+      "actual_input": 32000,
+      "output_budget": 512,
+      "request_sha256": "a71f54f2539d633823836cf84878e38e82f18d0b55b350f3743b1575913dd6ef"
+    },
+    {
+      "case_id": "32000-code-1",
+      "kind": "code",
+      "trial": 1,
+      "target_input": 32000,
+      "actual_input": 32000,
+      "output_budget": 512,
+      "request_sha256": "0baab96ccacc03b0e6f72578d3844aa34304e4ac986c4d6173856b62ae4bba0e"
+    },
+    {
+      "case_id": "32000-prose-2",
+      "kind": "prose",
+      "trial": 2,
+      "target_input": 32000,
+      "actual_input": 32000,
+      "output_budget": 512,
+      "request_sha256": "0ddc1ff9a7b296e5bd6f3715a45e92acee13fcf10b312c91b389d9d2609505f8"
+    },
+    {
+      "case_id": "32000-code-2",
+      "kind": "code",
+      "trial": 2,
+      "target_input": 32000,
+      "actual_input": 32000,
+      "output_budget": 512,
+      "request_sha256": "b2cd7614688b9e74dc0d7d17c5f999ebdc7ce7d544d68a51f50a7510615b1a4c"
+    },
+    {
+      "case_id": "32000-prose-3",
+      "kind": "prose",
+      "trial": 3,
+      "target_input": 32000,
+      "actual_input": 32000,
+      "output_budget": 512,
+      "request_sha256": "254d98f2cb3a99f5c37359d620188987ab68c24fc2fbffe6dd5cd5fd07af310c"
+    },
+    {
+      "case_id": "32000-code-3",
+      "kind": "code",
+      "trial": 3,
+      "target_input": 32000,
+      "actual_input": 32000,
+      "output_budget": 512,
+      "request_sha256": "7c4161c3fb45c15ce8f62484f41036a77d11a909fef7602d2402e1317d28ddb0"
+    },
+    {
+      "case_id": "48000-prose-1",
+      "kind": "prose",
+      "trial": 1,
+      "target_input": 48000,
+      "actual_input": 48000,
+      "output_budget": 512,
+      "request_sha256": "df99f5eafa269dcf37180d5cf4793103a061251fd036000729e7b35ce5bb459c"
+    },
+    {
+      "case_id": "48000-code-1",
+      "kind": "code",
+      "trial": 1,
+      "target_input": 48000,
+      "actual_input": 48000,
+      "output_budget": 512,
+      "request_sha256": "aa26c9f80217436205d9f9a500708e9377df5efccfb7b899efc0d98acabc1dce"
+    },
+    {
+      "case_id": "48000-prose-2",
+      "kind": "prose",
+      "trial": 2,
+      "target_input": 48000,
+      "actual_input": 48000,
+      "output_budget": 512,
+      "request_sha256": "532f66ceee4369d3206c4ae0b9ec42a2948756360ac0af1792106164dd99e113"
+    },
+    {
+      "case_id": "48000-code-2",
+      "kind": "code",
+      "trial": 2,
+      "target_input": 48000,
+      "actual_input": 48000,
+      "output_budget": 512,
+      "request_sha256": "d344b3e77e80c43e0b8589e5c72e6867743c4bad1b214e484e6630362feab4a7"
+    },
+    {
+      "case_id": "48000-prose-3",
+      "kind": "prose",
+      "trial": 3,
+      "target_input": 48000,
+      "actual_input": 48000,
+      "output_budget": 512,
+      "request_sha256": "dee6a253220cf9426f3d150f7d14a6091052d7aa2c6ba9da7d93e0c4d9f79ec0"
+    },
+    {
+      "case_id": "48000-code-3",
+      "kind": "code",
+      "trial": 3,
+      "target_input": 48000,
+      "actual_input": 48000,
+      "output_budget": 512,
+      "request_sha256": "318f623e47bf156a9acebc128f6f043ea7089d025287fe72f6e855759581b3a9"
+    },
+    {
+      "case_id": "48896-prose-1",
+      "kind": "prose",
+      "trial": 1,
+      "target_input": 48896,
+      "actual_input": 48896,
+      "output_budget": 512,
+      "request_sha256": "18cdd23b3364c6620d61184f5ed760fdc74a81ddb8750f3c3b4de14c02565737"
+    },
+    {
+      "case_id": "48896-code-1",
+      "kind": "code",
+      "trial": 1,
+      "target_input": 48896,
+      "actual_input": 48896,
+      "output_budget": 512,
+      "request_sha256": "29471d9680759d215ccf9abad79d2c734a1de62d76eec077d003f2eabc1ed63e"
+    },
+    {
+      "case_id": "48896-prose-2",
+      "kind": "prose",
+      "trial": 2,
+      "target_input": 48896,
+      "actual_input": 48896,
+      "output_budget": 512,
+      "request_sha256": "a84e502216d3b5bdfe830d033631da7280119dff9090d7818414e87f2010e06f"
+    },
+    {
+      "case_id": "48896-code-2",
+      "kind": "code",
+      "trial": 2,
+      "target_input": 48896,
+      "actual_input": 48896,
+      "output_budget": 512,
+      "request_sha256": "ab0bbb9e2ba809de01702d4a3b70b2a6b7634af860d1c820b566a59fd8d9a754"
+    },
+    {
+      "case_id": "48896-prose-3",
+      "kind": "prose",
+      "trial": 3,
+      "target_input": 48896,
+      "actual_input": 48896,
+      "output_budget": 512,
+      "request_sha256": "7e4f72b04e5e57f94ac8eecd7956bc3cf26ccd4a2b82d0e6c83d9047b7da14b0"
+    },
+    {
+      "case_id": "48896-code-3",
+      "kind": "code",
+      "trial": 3,
+      "target_input": 48896,
+      "actual_input": 48896,
+      "output_budget": 512,
+      "request_sha256": "9b7654e1569210c7e702400dcd4589ff8f62acd2f27deed0cb6ff2f71a3a10f4"
+    },
+    {
+      "case_id": "49152-prose-1",
+      "kind": "prose",
+      "trial": 1,
+      "target_input": 49152,
+      "actual_input": 49152,
+      "output_budget": 512,
+      "request_sha256": "4b46fa8bedd82bf53213738676b98174ed1be9f7eee57e930403a93552f1490e"
+    },
+    {
+      "case_id": "49152-code-1",
+      "kind": "code",
+      "trial": 1,
+      "target_input": 49152,
+      "actual_input": 49152,
+      "output_budget": 512,
+      "request_sha256": "dbdb33b255ec46ca11146716ff7cb1635e639dcf23f3bd53c1ac6648ee99077d"
+    },
+    {
+      "case_id": "49152-prose-2",
+      "kind": "prose",
+      "trial": 2,
+      "target_input": 49152,
+      "actual_input": 49152,
+      "output_budget": 512,
+      "request_sha256": "36b1bca9ca0a477aabc7a110287f38d3a21f279396647405e7f795a64ed57195"
+    },
+    {
+      "case_id": "49152-code-2",
+      "kind": "code",
+      "trial": 2,
+      "target_input": 49152,
+      "actual_input": 49152,
+      "output_budget": 512,
+      "request_sha256": "884cfaed320e33c672d89a09a7cf4aad3e05de157c7ce726ae6df03224c0a4aa"
+    },
+    {
+      "case_id": "49152-prose-3",
+      "kind": "prose",
+      "trial": 3,
+      "target_input": 49152,
+      "actual_input": 49152,
+      "output_budget": 512,
+      "request_sha256": "50612b32d040e04c97fef0de451e174d93e1b342c7931ac3f52ba8e5ae0fdea8"
+    },
+    {
+      "case_id": "49152-code-3",
+      "kind": "code",
+      "trial": 3,
+      "target_input": 49152,
+      "actual_input": 49152,
+      "output_budget": 512,
+      "request_sha256": "00a9f7e41a6f52770f9ed0e56d6975850f050bd0d7339e9687c99464b369704c"
+    },
+    {
+      "case_id": "50000-prose-1",
+      "kind": "prose",
+      "trial": 1,
+      "target_input": 50000,
+      "actual_input": 50000,
+      "output_budget": 512,
+      "request_sha256": "06e80c1d20933155757a4d0bf94fbff7f738acf653d0d3ce079593f408197989"
+    },
+    {
+      "case_id": "50000-code-1",
+      "kind": "code",
+      "trial": 1,
+      "target_input": 50000,
+      "actual_input": 50000,
+      "output_budget": 512,
+      "request_sha256": "f33523929e93315a017d8b5ba0aabcecd2b440f08aafd71d573a5c211fe3a692"
+    },
+    {
+      "case_id": "50000-prose-2",
+      "kind": "prose",
+      "trial": 2,
+      "target_input": 50000,
+      "actual_input": 50000,
+      "output_budget": 512,
+      "request_sha256": "5fb58445a0c8cceb2f0779bf45f357d99799027a7d07d054e8604b5cabd8a03e"
+    },
+    {
+      "case_id": "50000-code-2",
+      "kind": "code",
+      "trial": 2,
+      "target_input": 50000,
+      "actual_input": 50000,
+      "output_budget": 512,
+      "request_sha256": "3eb5dadc9d1824e24754effd918909d8941cd16edfc079dc1c5ee7ad4ad93d68"
+    },
+    {
+      "case_id": "50000-prose-3",
+      "kind": "prose",
+      "trial": 3,
+      "target_input": 50000,
+      "actual_input": 50000,
+      "output_budget": 512,
+      "request_sha256": "f29697770f1095e24e1d0f27a4038a948694a61b488d6d4435ce47861a0c13c5"
+    },
+    {
+      "case_id": "50000-code-3",
+      "kind": "code",
+      "trial": 3,
+      "target_input": 50000,
+      "actual_input": 50000,
+      "output_budget": 512,
+      "request_sha256": "270ffcbf147163254aec05d7adcfbf7806f3686bfe31020dd6c59b1a63f926d8"
+    },
+    {
+      "case_id": "64000-prose-1",
+      "kind": "prose",
+      "trial": 1,
+      "target_input": 64000,
+      "actual_input": 64000,
+      "output_budget": 512,
+      "request_sha256": "0a75322da2edd355a51c9242f6354790538b6c4a054cd9f22ff9540dc5069ef9"
+    },
+    {
+      "case_id": "64000-code-1",
+      "kind": "code",
+      "trial": 1,
+      "target_input": 64000,
+      "actual_input": 64000,
+      "output_budget": 512,
+      "request_sha256": "80b195d0bdbf0a3ce8b344fe30800f34535223f123f815f2c497e7aaba16b1f7"
+    },
+    {
+      "case_id": "64000-prose-2",
+      "kind": "prose",
+      "trial": 2,
+      "target_input": 64000,
+      "actual_input": 64000,
+      "output_budget": 512,
+      "request_sha256": "1fab438c7fa1767f503936df5713b97e48a3c9ba1b0b96bb4c6e09ff2cf5acf3"
+    },
+    {
+      "case_id": "64000-code-2",
+      "kind": "code",
+      "trial": 2,
+      "target_input": 64000,
+      "actual_input": 64000,
+      "output_budget": 512,
+      "request_sha256": "7f7d0770498dfed4da3dc177d9b6e0ebfd1f290ac141319c9c4da91bc896dd48"
+    },
+    {
+      "case_id": "64000-prose-3",
+      "kind": "prose",
+      "trial": 3,
+      "target_input": 64000,
+      "actual_input": 64000,
+      "output_budget": 512,
+      "request_sha256": "15bb78c1116dbb7ab94aded82f4e088ae381902ac38726e974666e6aa086a4b1"
+    },
+    {
+      "case_id": "64000-code-3",
+      "kind": "code",
+      "trial": 3,
+      "target_input": 64000,
+      "actual_input": 64000,
+      "output_budget": 512,
+      "request_sha256": "b6536b55eaba21dddf5d9f7b0d3c988200aa2051182bda794f8df967dc8c4199"
+    },
+    {
+      "case_id": "128000-prose-1",
+      "kind": "prose",
+      "trial": 1,
+      "target_input": 128000,
+      "actual_input": 128000,
+      "output_budget": 512,
+      "request_sha256": "833aeaf950513fac55ea9d3055a2d5089737299dabe0632c1d32b325d0d2b3fc"
+    },
+    {
+      "case_id": "128000-code-1",
+      "kind": "code",
+      "trial": 1,
+      "target_input": 128000,
+      "actual_input": 128000,
+      "output_budget": 512,
+      "request_sha256": "d290ef81eeec6f4521ca82d5f593484cacd8b1c1d98437682f8f31914099cf26"
+    },
+    {
+      "case_id": "198976-prose-1",
+      "kind": "prose",
+      "trial": 1,
+      "target_input": 198976,
+      "actual_input": 198976,
+      "output_budget": 512,
+      "request_sha256": "ebfb6679fcdc62796d44102ee0da1b6255c9d85f68bf70f31a5b041de90a015e"
+    },
+    {
+      "case_id": "198976-code-1",
+      "kind": "code",
+      "trial": 1,
+      "target_input": 198976,
+      "actual_input": 198976,
+      "output_budget": 512,
+      "request_sha256": "e7192123d5a414efabb606ec62f57a53f3e839c4f910b3675e3f2f94290a9c70"
+    }
+  ],
+  "notes": "Three trials per kind through64k; single trials at128k and198976. Pinned latest dev; see hf-head.json for revision. Prefix throughput counts reasoning plus visible answer. Thinking off was not reliably obeyed; that separate attempt is excluded. Drafted and undrafted short probes share request payloads. No seed override."
+}

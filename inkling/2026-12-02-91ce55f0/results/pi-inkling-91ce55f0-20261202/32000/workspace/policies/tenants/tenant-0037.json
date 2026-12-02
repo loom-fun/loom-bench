@@ -1,0 +1,28 @@
+{
+  "tenant_id": "tenant-0037",
+  "retry": {
+    "base_ms": 181,
+    "max_attempts": 5,
+    "cap_ms": 5500,
+    "keyed_methods": [
+      "POST"
+    ]
+  },
+  "routing": {
+    "retry_queue": "retry-03-0037"
+  },
+  "dedupe_ttl_ms": 1500,
+  "audit": {
+    "owner": "Team-02",
+    "region": "us-west",
+    "service": "webhook-06",
+    "contract": "DLV-101-00037",
+    "revision": 3,
+    "review_ticket": "OPS-10138"
+  },
+  "notes": {
+    "rollout": "Policy revision 3 for tenant-0037; route failures according to this active JSON rather than archived operational conventions.",
+    "retry_contract": "First delivery is attempt zero. The total delivery budget here is 5 attempts, including the current attempt. The configured client base delay is 181 milliseconds.",
+    "isolation": "Tenant-0037 receipts belong only to this tenant; another tenant may reuse its delivery IDs. Failed retries must remain eligible for a future attempt."
+  }
+}

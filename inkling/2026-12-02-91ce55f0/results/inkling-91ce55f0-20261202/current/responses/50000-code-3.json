@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 22.561765274964273,
+  "total_s": 32.485874650999904,
+  "last_text_s": 32.485740239266306,
+  "completion_tokens": 512,
+  "prompt_tokens": 50000,
+  "cached_tokens": 0,
+  "prefill_tps": 2216.138648312357,
+  "decode_tps": 51.49076664087799,
+  "text": "",
+  "reasoning": "The user wants Python source code only: a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests.\n\nSo I need to write code with dataclasses, type hints, a Transport protocol, Request/Response dataclasses, RetryPolicy dataclass with fields like max_attempts, base_delay, max_delay, backoff_factor, jitter, retry_statuses, respect_retry_after, etc. RetryClient with request(method, url, ...) performing retries. The transport protocol (typing.Protocol) so tests can inject fakes. Cancellation via a threading.Event or callable. Logging via logging. Unit tests in the code, likely a test module with unittest (stdlib) since standard library. \"unit tests\" included in the module.\n\nMust write Python source code only, no placeholders. Let me design carefully.\n\nStructure (one file, e.g., http_retry.py plus tests maybe the same file with `if __name__ == \"__main__\": unittest.main()`. But the task says \"unit tests\" \u2014 could include a separate test section in same file. Keep it self-contained in one file with tests at bottom.\n\nLet me design:\n\n```python\n\"\"\"HTTP retry client (stdlib only). ...\"\"\"\nfrom __future__ import annotations\nimport dataclasses\nimport email.utils / time\nimport json? no.\nimport logging\nimport random\nimport socket\nimport threading\nimport time\nfrom dataclasses import dataclass, field\nfrom typing import Protocol, TypeVar? (keep std typing: Protocol from typing)\n```\n\nRequest:\n```python\n@dataclass(frozen=True)\nclass Request:\n    method: str\n    url: str\n    headers: Mapping[str, str] = field(default_factory=dict)  # frozen dataclass can't hold mutable dict easily \u2014 use tuple of pairs? frozen dataclass with dict is fine-ish but hash would fail. Use Mapping but not hashable. Could make Request a frozen dataclass with headers as dict; frozen only prevents attribute assignment, not mutation of dict. That's fine.\n    body: bytes = b\"\"\n    timeout: float = ",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 50000,
+    "completion_tokens": 512,
+    "total_tokens": 50512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "50000-code-3",
+  "kind": "code",
+  "trial": 3,
+  "target_input": 50000,
+  "actual_input": 50000,
+  "output_budget": 512,
+  "request_sha256": "270ffcbf147163254aec05d7adcfbf7806f3686bfe31020dd6c59b1a63f926d8",
+  "configuration": "current",
+  "acceptance": 0.638,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 38267.0,
+    "draft_accepted_inputs": 25113.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 38704.0,
+    "draft_accepted_inputs": 25392.0
+  },
+  "reasoning_chars": 2096,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

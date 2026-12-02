@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.8508229018189013,
+  "total_s": 8.905397566966712,
+  "last_text_s": 8.905182663816959,
+  "completion_tokens": 512,
+  "prompt_tokens": 2008,
+  "cached_tokens": 0,
+  "prefill_tps": 2360.06811253819,
+  "decode_tps": 63.442207843835604,
+  "text": "",
+  "reasoning": "The user wants a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. Develop concrete examples and tradeoffs in continuous prose. Use supplied reference only when relevant. Begin directly.\n\nInteresting: the reference is about a GPU decode kernel / A/B compare methodology. It's mostly irrelevant to the essay topic. The user says \"Use the supplied reference only when relevant.\" The reference appears to be a benchmarking log (matmul workgroups on AMD gfx1150, A/B verdicts). Not really relevant to printing press. But maybe we can use it as a kind of analogy: the reference is about empirical measurement and methodology \u2014 comparing old vs new with bands, bimodal distributions, reject thresholds. The printing press essay could use a structural analogy: print as reproducibility, but also with method discipline \u2014 like a benchmark run. But we must be careful not to fabricate. We can use the reference as an analogy: the \"published card value\" vs \"observed\" \u2014 the printing press spreads information but like a benchmark, variance, reruns, etc. However, the task says \"Use the supplied reference only when relevant.\" Since it's mostly irrelevant, we should use it sparingly or not at all, while still writing the essay. Perhaps include a short passage where we compare printing's effect to measurement discipline \u2014 e.g., the press created an evidence base but did not guarantee truth; like a verdict system, a naive pass/fail could hide bimodal distributions; similarly print culture produced many versions of the same content and needed verification. We can cite concrete details from the reference? We shouldn't misquote. We can mention that the reference files illustrate how a claim is recorded next to its measurement discipline \u2014 that evidence carries a band and a reject threshold rather than a bare number. That's a legitimate, relevant use of the reference: it demonstrates a culture of measurement. But should we over-rely? The instruction: \"Use the supplied reference only when relevant.\" So we can use it where relevant. Possibly at the end as a coda: print democratized texts, but like any instrument, it needed a methodology to interpret results; the gfx reference shows a discipline where claims carry bands and uncertainties. That is relevant to \"economics of publishing,\" \"scientific collaboration.\" We should not fabricate",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 2008,
+    "completion_tokens": 512,
+    "total_tokens": 2520,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "deployment3-2000-prose-2",
+  "mode": "depth3",
+  "diagnostic": "deployment maximum depth3; automatic selection, default sampler",
+  "acceptance": 0.667,
+  "counters_before": {
+    "draft_proposed_tokens": 2742.0,
+    "draft_accepted_inputs": 1774.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 3172.0,
+    "draft_accepted_inputs": 2061.0
+  },
+  "started": 1796230329.7701821,
+  "request_sha256": "e59fe03e147aeb9bcab3349f50f2323526c3afea94cfab4525c70e773b9bbdf1",
+  "valid": true
+}

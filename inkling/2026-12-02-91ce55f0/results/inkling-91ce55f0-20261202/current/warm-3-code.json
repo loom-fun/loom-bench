@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.22808891022577882,
+  "total_s": 7.055295405909419,
+  "last_text_s": 7.05516509199515,
+  "completion_tokens": 512,
+  "prompt_tokens": 107,
+  "cached_tokens": 0,
+  "prefill_tps": 469.11531075352895,
+  "decode_tps": 74.84759693779134,
+  "text": "",
+  "reasoning": "The user wants Python source code only for a reusable HTTP retry client using standard-library dataclasses and typing. Must include Request, Response, RetryPolicy, RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. They say \"Keep implementing the module in detail; avoid placeholders and explanations outside the code.\"\n\nSo I need to produce code only, no explanations outside code. The output should be Python source code. Probably a single module or multiple files? \"Write Python source code only.\" I can produce a code block containing the module and tests. They said \"avoid placeholders and explanations outside the code\" \u2014 so no prose. I should include tests in the same code block, perhaps using unittest (stdlib) so no external deps. Let's design carefully.\n\nComponents:\n\n- dataclasses: Request (method, url, headers, body, timeout? maybe headers dict, body bytes), Response (status_code, headers, body), RetryPolicy (max_attempts, initial_delay, max_delay, backoff_factor, jitter, retryable_status_codes, retry_methods? etc.), RetryClient.\n\n- Transport protocol: typing.Protocol with method `send(request, timeout) -> Response`.\n\n- Exponential backoff with jitter: delay = min(max_delay, initial_delay * (factor ** (attempt-1))) with full jitter or equal jitter; use random.uniform. Allow injecting jitter function / random source for tests.\n\n- Retry-After parsing: parse header values: integer seconds or HTTP-date (email.utils.parsedate_to_datetime). Return delay in seconds or None.\n\n- Idempotency rules: methods GET, PUT, DELETE, HEAD, OPTIONS, TRACE are idempotent; POST/PATCH not. Policy has method_overrides? Client retries only idempotent methods by default; configurable.\n\n- Validation: validate request fields (URL non-empty, method valid), policy fields (max_attempts >= 1, delays > 0, backoff_factor >= 1.0, jitter in [0,1]), response status code in range. Raise ValueError.\n\n- Logging: use logging.getLogger(__name",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 107,
+    "completion_tokens": 512,
+    "total_tokens": 619,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

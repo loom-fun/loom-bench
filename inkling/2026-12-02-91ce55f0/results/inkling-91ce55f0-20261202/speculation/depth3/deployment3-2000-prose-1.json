@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.8390737748704851,
+  "total_s": 9.645823636557907,
+  "last_text_s": 9.645705114584416,
+  "completion_tokens": 512,
+  "prompt_tokens": 2008,
+  "cached_tokens": 0,
+  "prefill_tps": 2393.114956202682,
+  "decode_tps": 58.02367593327893,
+  "text": "",
+  "reasoning": "The user asks for a detailed ~2500-word essay about how the printing press changed education, scientific collaboration, public debate, and economics of publishing, with concrete examples and tradeoffs, continuous prose, using the supplied reference only when relevant.\n\nThe reference seems to be about GPU benchmarks / verdict logic and decode.md \u2014 mostly irrelevant to the printing press. The instruction says \"Use the supplied reference only when relevant.\" So we should not force-fit GPU benchmark stuff into a printing press essay. We can mention that the reference is a benchmarking/verdict methodology and note a parallel with publishing: e.g., the verdict.py logic about row verdicts vs worst-of, methodology bands, not trusting \"improved\" until confirmations, bimodal modes, degraded runners \u2014 these parallel claims about historical impact? Actually \"only when relevant\" \u2014 we can use it sparingly, perhaps as an analogy: methodology discipline, not trusting a single strong ratio, rejecting near thresholds, flagging bimodality, degraded runner detection. That could be genuinely relevant when discussing how the press changed the reliability of claims / scholarly verification. But the essay is about history, and the reference is software-specific. We should be careful not to fabricate history. I know a lot of history confidently: Gutenberg ~1440/1450s, Mainz, 42-line Bible, spread to Europe, ~20 million books by 1500, 1455 printed Bible, universities, scholars, Erasmus, Calvin, Luther (95 theses 1517), vernacular translations, vernacular Bibles, scientific collaboration across print: Copernicus De revolutionibus 1543, Galileo, Vesalius Fabrica 1543, Harvey's circulation of blood 1628, Bacon, scientific journals (journal des s\u00e7avans 1665, Philosophical Transactions 1665), learned societies, public debate in pamphlets/newspapers (relation, coranto), coffeehouses, Paris salons, Enlightenment; economics: printers, publishers, merchants, cost per book decline, monopolies/guilds, censorship, copyright (London Licensing Act 1662, Statute of Anne 1710), book piracy, the stationers' company, price elasticity; education: access,",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 2008,
+    "completion_tokens": 512,
+    "total_tokens": 2520,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "deployment3-2000-prose-1",
+  "mode": "depth3",
+  "diagnostic": "deployment maximum depth3; automatic selection, default sampler",
+  "acceptance": 0.543,
+  "counters_before": {
+    "draft_proposed_tokens": 895.0,
+    "draft_accepted_inputs": 587.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 1390.0,
+    "draft_accepted_inputs": 856.0
+  },
+  "started": 1796230296.5479531,
+  "request_sha256": "5bbf798ee3436f8c70b4b3601d22c784900cf355958922cb29ff6dc05e2511df",
+  "valid": true
+}

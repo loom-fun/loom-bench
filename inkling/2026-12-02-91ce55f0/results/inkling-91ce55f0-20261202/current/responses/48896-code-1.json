@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 21.343999431934208,
+  "total_s": 30.203779433853924,
+  "last_text_s": 30.20367331476882,
+  "completion_tokens": 512,
+  "prompt_tokens": 48896,
+  "cached_tokens": 0,
+  "prefill_tps": 2290.8546336842273,
+  "decode_tps": 57.676375698863595,
+  "text": "",
+  "reasoning": "The user wants me to implement a reusable HTTP retry client using standard-library dataclasses and typing. This is a coding task \u2014 the reference material appears to be unrelated (docs about model ports, etc.). The task says \"Write Python source code only\" and \"Keep implementing the module in detail; avoid placeholders and explanations outside the code.\"\n\nSo I need to write a Python module with:\n- Request, Response, RetryPolicy, RetryClient dataclasses\n- A transport protocol\n- Exponential backoff with jitter\n- Retry-After parsing\n- Idempotency rules\n- Validation\n- Logging\n- Cancellation\n- Unit tests\n\nLet me design this carefully.\n\nKey design decisions:\n\n1. **Transport protocol**: A `Protocol` with a `send(request) -> Response` method. Standard library only \u2014 no requests/urllib needed necessarily, but a transport protocol lets us abstract. Maybe also provide an `urllib`-based transport? The task says \"a transport protocol\" \u2014 so the protocol is required. I could also include a urllib-based default transport for real use. That'd be good.\n\n2. **Request**: dataclass with method, url, headers, body, timeout maybe, idempotency? Let's think:\n   - method: str (\"GET\", \"POST\", etc.)\n   - url: str\n   - headers: Mapping[str, str] (immutable? maybe a dict)\n   - body: bytes | None\n   - idempotency should be derived: GET/HEAD/OPTIONS/PUT/DELETE are idempotent (PUT/DELETE are idempotent by convention); POST/PATCH are not. Maybe Request carries an explicit `idempotent: bool | None` override.\n\n3. **Response**: dataclass with status_code, headers (Mapping[str, str]), body (bytes), maybe url/elapsed. Headers as a case-insensitive mapping? Standard library `email.message.Message` can do case-insensitive headers. Or just a dict with normalization. Simpler: store headers in a `dict` but provide a `get(name)` that's case-insensitive. Could use `email.utils` or a simple custom mapping. Let me use a small `CaseInsensitiveHeaders` wrapper... The task says \"standard-library dataclasses and typing\"",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 48896,
+    "completion_tokens": 512,
+    "total_tokens": 49408,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "48896-code-1",
+  "kind": "code",
+  "trial": 1,
+  "target_input": 48896,
+  "actual_input": 48896,
+  "output_budget": 512,
+  "request_sha256": "29471d9680759d215ccf9abad79d2c734a1de62d76eec077d003f2eabc1ed63e",
+  "configuration": "current",
+  "acceptance": 0.689,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 17649.0,
+    "draft_accepted_inputs": 12247.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 18109.0,
+    "draft_accepted_inputs": 12564.0
+  },
+  "reasoning_chars": 2002,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

@@ -1,0 +1,18 @@
+{
+  "model": "Inkling-2-Mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "[maxdecode-math-calculus-2-confirmation] Complete the requested task carefully and in detail."
+    },
+    {
+      "role": "user",
+      "content": "Give a detailed derivation of the Taylor series of log(1+x), including its radius of convergence, behavior at each endpoint, remainder bounds and termwise integration justification. Use it to approximate log(2), and provide rigorous error estimates and convergence acceleration."
+    }
+  ],
+  "max_tokens": 8192,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.20768391387537122,
+  "total_s": 10.501255679875612,
+  "last_text_s": 10.501236754003912,
+  "completion_tokens": 512,
+  "prompt_tokens": 85,
+  "cached_tokens": 0,
+  "prefill_tps": 409.27580000734935,
+  "decode_tps": 49.64263247163998,
+  "text": "",
+  "reasoning": "The user is asking me to write a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. This is a legitimate educational/historical writing task. The phrase \"[warm-undrafted-1-prose]\" seems like a label or formatting marker\u2014perhaps from a dataset. They also mention \"Use the supplied reference only when relevant\" but no reference is actually supplied in the prompt. I should not hallucinate a reference. I can write the essay based on well-established historical knowledge, and avoid pretending a supplied reference exists. I should develop concrete examples and tradeoffs in continuous prose. Need continuous prose, no headings? User says begin the essay directly and keep developing it. So return just the essay. Need ~2500 words. Need be careful factual. Let's reason content.\n\nNeed cover four areas: education, scientific collaboration, public debate, economics of publishing. Printing press: Gutenberg c. 1440s, movable type. Before that manuscripts expensive, labor-intensive, copied by scribes, uneven, rare. Effects:\n- Education: mass production made books more available, cheaper; spread literacy, standardization of texts, printed classics, vernacular translations, schools; increased demand for literate clergy/teachers; hierarchy remains (literacy elite), education still tied to religion/university; Protestant Reformation used print; tradeoff: standardized liturgy vs local variation; affordability improved but still costly; misprints/decentralisation; orthographic chaos initially; disputes over authority. Example: Gutenberg Bible (c.1455) approximate number (~180-200 copies known; exact unknown), later mass production. Universities; Paracelsus? Education: schools in humanist cities, printed grammars, Erasmus' Praise of Folly (1509), Latin translations. Impact on literacy: estimates hard; don't overclaim. Europe 1500 literacy low (~5-10% adults in some areas? Actually maybe 5-10% in some regions, higher in Netherlands/Italy), by 1600 higher; avoid exact or say \"still low but rose\".\n- Scientific collaboration: print democratized data and hypotheses; earlier Latin correspondence + manuscripts; print made monographs and journals. Galileo's Sidereus N",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 85,
+    "completion_tokens": 512,
+    "total_tokens": 597,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

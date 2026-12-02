@@ -1,0 +1,122 @@
+[
+  {
+    "case": "code-lru",
+    "kind": "code",
+    "eligible": 1,
+    "discovery": 71.84273274951964,
+    "confirmation_median": null,
+    "confirmation_samples": [],
+    "best": 71.84273274951964
+  },
+  {
+    "case": "code-parser",
+    "kind": "code",
+    "eligible": 3,
+    "discovery": 83.7900230256319,
+    "confirmation_median": 73.7151540799916,
+    "confirmation_samples": [
+      71.28924807279212,
+      76.14106008719108
+    ],
+    "best": 83.7900230256319
+  },
+  {
+    "case": "code-graph",
+    "kind": "code",
+    "eligible": 1,
+    "discovery": 65.7791297813655,
+    "confirmation_median": null,
+    "confirmation_samples": [],
+    "best": 65.7791297813655
+  },
+  {
+    "case": "code-json",
+    "kind": "code",
+    "eligible": 3,
+    "discovery": 74.6706722129289,
+    "confirmation_median": 73.40834748342331,
+    "confirmation_samples": [
+      70.90861787743266,
+      75.90807708941398
+    ],
+    "best": 75.90807708941398
+  },
+  {
+    "case": "code-rust",
+    "kind": "code",
+    "eligible": 1,
+    "discovery": 67.0579317246962,
+    "confirmation_median": null,
+    "confirmation_samples": [],
+    "best": 67.0579317246962
+  },
+  {
+    "case": "code-sql",
+    "kind": "code",
+    "eligible": 1,
+    "discovery": 67.35113838005482,
+    "confirmation_median": null,
+    "confirmation_samples": [],
+    "best": 67.35113838005482
+  },
+  {
+    "case": "math-number",
+    "kind": "math",
+    "eligible": 1,
+    "discovery": 92.55401686838402,
+    "confirmation_median": null,
+    "confirmation_samples": [],
+    "best": 92.55401686838402
+  },
+  {
+    "case": "math-linear",
+    "kind": "math",
+    "eligible": 1,
+    "discovery": 88.46021012589568,
+    "confirmation_median": null,
+    "confirmation_samples": [],
+    "best": 88.46021012589568
+  },
+  {
+    "case": "math-probability",
+    "kind": "math",
+    "eligible": 1,
+    "discovery": 85.1340437636278,
+    "confirmation_median": null,
+    "confirmation_samples": [],
+    "best": 85.1340437636278
+  },
+  {
+    "case": "math-calculus",
+    "kind": "math",
+    "eligible": 3,
+    "discovery": 97.89990639256699,
+    "confirmation_median": 90.48806036474036,
+    "confirmation_samples": [
+      81.03373743505144,
+      99.94238329442929
+    ],
+    "best": 99.94238329442929
+  },
+  {
+    "case": "math-combinatorics",
+    "kind": "math",
+    "eligible": 3,
+    "discovery": 102.90691212992293,
+    "confirmation_median": 84.75334310318397,
+    "confirmation_samples": [
+      88.22098863482799,
+      81.28569757153994
+    ],
+    "best": 102.90691212992293
+  },
+  {
+    "case": "math-optimization",
+    "kind": "math",
+    "eligible": 1,
+    "discovery": 89.00365709292774,
+    "confirmation_median": null,
+    "confirmation_samples": [],
+    "best": 89.00365709292774
+  }
+]

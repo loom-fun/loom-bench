@@ -1,0 +1,10 @@
+loom-fetch  Metadata  reading model metadata
+loom-fetch  Access    checking source access
+loom-fetch  Output    /home/sawan/loom/models/inkling-91ce55f0
+loom-fetch  Fetch     0/19 files
+loom-fetch  Verify    [............]   0%  0 bytes / 3.8 KiB  ETA estimating  head_weights.loom  0/19 files
+loom-fetch  Download  [............]   0%  0 bytes / 36.2 KiB  ETA estimating  program/prepare.loom  1/19 files
+loom-fetch  Install   0/19 files
+loom-fetch  Copy      [............]   0%  0 bytes / 36.2 KiB  ETA estimating  program/prepare.loom  0/19 files
+loom-fetch  Complete  19/19 files
+/home/sawan/loom/models/inkling-91ce55f0/model.json

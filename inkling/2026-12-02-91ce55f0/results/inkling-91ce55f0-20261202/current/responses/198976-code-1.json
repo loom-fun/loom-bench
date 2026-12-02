@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 154.93873666133732,
+  "total_s": 169.42027764720842,
+  "last_text_s": 169.42009211005643,
+  "completion_tokens": 512,
+  "prompt_tokens": 198976,
+  "cached_tokens": 0,
+  "prefill_tps": 1284.2237150475717,
+  "decode_tps": 35.28630002142427,
+  "text": "",
+  "reasoning": "The user wants Python source code only. Implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nThe reference files are mostly irrelevant (they seem to be a test where the \"final writing task\" should follow). I should just write the code.\n\nNeed to write Python source code only. Include a module with Request, Response, RetryPolicy, RetryClient, transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests.\n\nLet me design:\n\n- `Request` dataclass: method (str), url (str), headers (dict), body (bytes | None), timeout (float), trace/context? Keep simple: method, url, headers: Mapping[str,str], body: bytes|None, timeout: float|None, idempotent override? Derived properties: is_idempotent (GET, HEAD, OPTIONS, PUT, DELETE, TRACE; not POST, PATCH). Validation in __post_init__.\n\n- `Response` dataclass: status_code (int), headers (Mapping[str,str]), body (bytes|None), url maybe, elapsed? Provide methods is_success, is_retryable? Let's keep: status_code, headers, body, and maybe reason. Validate status code 100-599.\n\n- `RetryPolicy` dataclass: max_retries (int, default 3? or 5), base_delay, max_delay, multiplier, jitter (float ratio), retryable_statuses (frozenset), respect_retry_after (bool), max_retry_after (float cap), is_retryable callable? Provide fields: max_attempts? Let's do: max_retries: int = 3 (number of retries, so attempts = 1 + retries), base_delay: float = 0.5, max_delay: float = 30.0, multiplier: float = 2.0, jitter: float = 0",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 198976,
+    "completion_tokens": 512,
+    "total_tokens": 199488,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "198976-code-1",
+  "kind": "code",
+  "trial": 1,
+  "target_input": 198976,
+  "actual_input": 198976,
+  "output_budget": 512,
+  "request_sha256": "e7192123d5a414efabb606ec62f57a53f3e839c4f910b3675e3f2f94290a9c70",
+  "configuration": "current",
+  "acceptance": 0.721,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 213469.0,
+    "draft_accepted_inputs": 149433.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 213895.0,
+    "draft_accepted_inputs": 149740.0
+  },
+  "reasoning_chars": 1861,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

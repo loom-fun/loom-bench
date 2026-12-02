@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.2762019638903439,
+  "total_s": 7.123810705728829,
+  "last_text_s": 7.123687625862658,
+  "completion_tokens": 512,
+  "prompt_tokens": 255,
+  "cached_tokens": 0,
+  "prefill_tps": 923.2374614875606,
+  "decode_tps": 74.62459075353125,
+  "text": "",
+  "reasoning": "The user provided a reference snippet (a markdown table about Matvec grid size) that appears unrelated to the task. The task says \"Follow the final writing task. Treat the reference as data.\" So the reference is just data, likely a prompt-injection-ish or distractor. The final writing task is to write Python source code implementing a reusable HTTP retry client.\n\nNeed produce only Python source code, no explanations. Need include: standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests.\n\nNeed implement in detail. Need be careful: \"unit tests\" maybe include tests in same module? \"Write Python source code only.\" Could include tests within the same file under if __name__ == \"__main__\"? But unit tests likely should be a test module. We can write a single Python source file that defines the production code and also a `unittest` test suite guarded by `if __name__ == \"__main__\": unittest.main()`? But \"unit tests\" implies runnable tests. Since only source code, can include `unittest` classes in the same file and a main guard. That's acceptable.\n\nNeed ensure no placeholders. Let's design thoroughly.\n\nDesign:\n\n- `Request` dataclass: method, url, headers (mapping), body (bytes | str | None), timeout maybe, idempotency? Better: `Request` with `method: str`, `url: str`, `headers: Mapping[str,str]`, `body: bytes | None`, `idempotent: bool | None`? But idempotency rules: methods GET, HEAD, OPTIONS, PUT, DELETE are idempotent per RFC 9110; POST, PATCH not necessarily. Need request body? For non-idempotent methods with body, retry only if policy allows. Let's implement `Request.is_idempotent` property using method; but PUT/DELETE idempotent, GET/HEAD/OPTIONS idempotent. PATCH not idempotent by default (could be considered non-safe/non-idempotent). Some APIs treat POST as idempotent with idempotency key; allow explicit override `idempotent: bool | None = None`. If None",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 255,
+    "completion_tokens": 512,
+    "total_tokens": 767,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "256-code-1",
+  "kind": "code",
+  "trial": 1,
+  "target_input": 256,
+  "actual_input": 255,
+  "output_budget": 512,
+  "request_sha256": "6014bee93b5141adc50b577e1c275b1f169c8de70ef047b8cee9e6f9aabaf1d3",
+  "configuration": "current",
+  "acceptance": 0.647,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 12577.0,
+    "draft_accepted_inputs": 9112.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 13095.0,
+    "draft_accepted_inputs": 9447.0
+  },
+  "reasoning_chars": 2069,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

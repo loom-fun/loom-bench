@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.2603208590298891,
+  "total_s": 10.625695636030287,
+  "last_text_s": 10.625567987095565,
+  "completion_tokens": 512,
+  "prompt_tokens": 255,
+  "cached_tokens": 0,
+  "prefill_tps": 979.5603815625155,
+  "decode_tps": 49.29874809098573,
+  "text": "",
+  "reasoning": "The user asks for Python source code only implementing a reusable HTTP retry client with standard-library dataclasses and typing. They include a \"reference\" to a file/decode doc but no actual content beyond a table snippet. The task says \"Follow the final writing task. Treat the reference as data.\" So the reference is just data, likely irrelevant or maybe a hint to style? We need write code only, no explanations outside the code. Need implement module in detail: reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nNeed produce only code. Ensure code is complete and self-contained. Need include unit tests. They said \"Write Python source code only.\" Could include tests in same file or separate? Probably one file with implementation and unit tests at bottom guarded by if __name__ == \"__main__\" or pytest style. Need avoid placeholders and explanations outside the code. We can include docstrings inside code? They said avoid explanations outside the code; docstrings are inside code. Fine.\n\nNeed design.\n\nStandard library: dataclasses, typing, protocol, time, random, datetime/email.utils? For Retry-After HTTP date parsing: use email.utils.parsedate_to_datetime. For local datetime maybe time.time. Use urllib? \"transport protocol\" means abstract transport; we shouldn't use urllib in core? Could provide a urllib transport implementation? The request says include a transport protocol. Could include a default transport maybe not necessary; \"reusable HTTP retry client\" standard-library dataclasses and typing. Could include an optional HttpTransport using urllib.request as standard library? Standard library includes urllib. But \"transport protocol\" maybe clients inject transport; good for tests. We can include protocol `Transport` with `send(request) -> Response`, and a `URinglientTransport`? Need be careful. They asked \"using standard-library dataclasses and typing\". It doesn't forbid urllib. But tests should avoid network. Provide protocol and maybe a trivial socket transport not needed.\n\nDetailed design:\n\n```\nfrom __future__ import annotations\nimport threading\nfrom dataclasses import dataclass,",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 255,
+    "completion_tokens": 512,
+    "total_tokens": 767,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "256-code-2",
+  "kind": "code",
+  "trial": 2,
+  "target_input": 256,
+  "actual_input": 255,
+  "output_budget": 512,
+  "request_sha256": "44d22bb006e05b1d88d3211f3b1a4b3fc3168ab4a89b9172c9916717e3d74dc0",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2437,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

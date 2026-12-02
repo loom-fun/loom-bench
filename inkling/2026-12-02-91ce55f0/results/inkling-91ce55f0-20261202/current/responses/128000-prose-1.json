@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 77.30526685668156,
+  "total_s": 91.89071989292279,
+  "last_text_s": 91.89061183994636,
+  "completion_tokens": 512,
+  "prompt_tokens": 128000,
+  "cached_tokens": 0,
+  "prefill_tps": 1655.773341256332,
+  "decode_tps": 35.03490763915881,
+  "text": "",
+  "reasoning": "The user has provided a huge reference dump (a vendor/skills repo) and then asks to \"Write a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. Develop concrete examples and tradeoffs in continuous prose. Use the supplied reference only when relevant.\"\n\nThe reference is essentially irrelevant to the actual task \u2014 it's a repo about a Loom SDK / LLM porting pipeline. The task is a straightforward historical/essay task. I should write a substantive ~2500-word essay on how the printing press changed education, scientific collaboration, public debate, and economics of publishing. The reference files are mostly irrelevant; the instruction says \"use the supplied reference only when relevant\" \u2014 it is not really relevant, so I should write the essay from historical knowledge, perhaps noting anything in the reference that's genuinely relevant. There's nothing genuinely relevant about printing press in the reference... Actually, the reference has a README about qwen3_8 etc. Nothing about printing. So I'll write from knowledge.\n\nThe task says \"Begin the essay directly\" \u2014 so no preamble. I should just write the essay. Let me aim for ~2500 words. I need to be careful: \"detailed 2500-word essay\" \u2014 I'll produce a long, well-developed piece. Continuous prose (not bullet lists). Cover: education, scientific collaboration, public debate, economics of publishing. Include concrete examples and tradeoffs.\n\nLet me draft with rich content:\n\n- Introduction: invention context (Gutenberg, ~1450; also earlier movable type in Asia \u2014 China ~1040s, Korea metal type ~1377), but the cumulative force was in Europe. Cheap mass reproduction, standardization, standardization of knowledge.\n\n- Education:\n  - Before: manuscripts copied by hand, small circulations, expensive; Latin universities; monasteries.\n  - After: printers print textbooks, catechisms, grammars (Latin dictionaries, exemplars), vernacular Bibles (Luther's 1522 vernacular Bible), schools, academies.\n  - Literacy-adjacent: reading became consumer-oriented; schoolbooks proliferate; Erasmus (printed Greek/Latin texts), humanist cult of classical texts; printing enabled affordable reproductions \u2014 Erasmus's",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 128000,
+    "completion_tokens": 512,
+    "total_tokens": 128512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "128000-prose-1",
+  "kind": "prose",
+  "trial": 1,
+  "target_input": 128000,
+  "actual_input": 128000,
+  "output_budget": 512,
+  "request_sha256": "833aeaf950513fac55ea9d3055a2d5089737299dabe0632c1d32b325d0d2b3fc",
+  "configuration": "current",
+  "acceptance": 0.6,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 212241.0,
+    "draft_accepted_inputs": 148701.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 212653.0,
+    "draft_accepted_inputs": 148948.0
+  },
+  "reasoning_chars": 2264,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

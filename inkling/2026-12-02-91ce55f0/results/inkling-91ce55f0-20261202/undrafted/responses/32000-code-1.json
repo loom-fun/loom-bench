@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 13.047298320103437,
+  "total_s": 26.089585050940514,
+  "last_text_s": 26.08945358498022,
+  "completion_tokens": 512,
+  "prompt_tokens": 32000,
+  "cached_tokens": 0,
+  "prefill_tps": 2452.615033006029,
+  "decode_tps": 39.18024580703288,
+  "text": "",
+  "reasoning": "The user wants me to write Python source code only, implementing a reusable HTTP retry client. They mention the reference as data but the task itself is explicit: implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests.\n\nThis appears to be a coding task appended to a long reference document. The final writing task is the HTTP retry client. Let me implement it carefully.\n\nRequirements:\n- standard-library dataclasses and typing\n- Request, Response, RetryPolicy, RetryClient\n- a transport protocol\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules\n- validation\n- logging\n- cancellation\n- unit tests\n\nI should write it as a single module plus tests, or a module with tests inside? \"unit tests\" - I can include a test module or tests alongside. Since they say \"Keep implementing the module in detail; avoid placeholders and explanations outside the code\", output should be code only. I'll write a single Python file with the implementation, and a second test file. Or include tests in `if __name__ == \"__main__\"` style with a doctest? Better: provide `retry_client.py` with the client and `test_retry_client.py` with unittest tests. Since they want Python source code only, I'll output code blocks.\n\nLet me design.\n\n```python\n\"\"\"Reusable HTTP retry client.\"\"\"\nfrom __future__ import annotations\n\nimport asyncio\nimport random\nimport time\nfrom dataclasses import dataclass, field\nfrom datetime import datetime, timezone\nfrom typing import Protocol, runtime_checkable, Optional, Sequence, Any, Mapping\n```\n\nTransport protocol:\n\n```python\n@runtime_checkable\nclass Transport(Protocol):\n    def send(self, request: Request) -> Response: ...\n```\n\nOr maybe async? The user didn't specify sync/async. Use sync with urllib? Actually the client shouldn't depend on transport specifics. Protocol for send. Also handle exceptions from transport.\n\nRequest: method, url, headers, body, idempotency? \"idempotency rules\" \u2014 meaning only retry idempotent requests (GET",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 32000,
+    "completion_tokens": 512,
+    "total_tokens": 32512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "32000-code-1",
+  "kind": "code",
+  "trial": 1,
+  "target_input": 32000,
+  "actual_input": 32000,
+  "output_budget": 512,
+  "request_sha256": "0baab96ccacc03b0e6f72578d3844aa34304e4ac986c4d6173856b62ae4bba0e",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2205,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

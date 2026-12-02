@@ -1,0 +1,18 @@
+{
+  "model": "Inkling-2-Mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "[maxdecode-code-sql-1-discovery] Complete the requested task carefully and in detail."
+    },
+    {
+      "role": "user",
+      "content": "Design a PostgreSQL schema and SQL queries for a multi-tenant order and inventory system. Include constraints, indexes, idempotent order submission, inventory reservation transactions, cancellation, reporting queries and detailed migration SQL. Develop all SQL fully and explain concurrency choices."
+    }
+  ],
+  "max_tokens": 2048,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  }
+}

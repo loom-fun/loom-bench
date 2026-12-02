@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 13.367907944135368,
+  "total_s": 22.918191921897233,
+  "last_text_s": 22.918045378290117,
+  "completion_tokens": 512,
+  "prompt_tokens": 32000,
+  "cached_tokens": 0,
+  "prefill_tps": 2393.7926662667296,
+  "decode_tps": 53.506262346740634,
+  "text": "",
+  "reasoning": "The user asks for a detailed ~2500-word essay on how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. The supplied reference is about loom-skills/AMD/ROCm internals \u2014 it's mostly irrelevant to the printing press question. The system prompt says \"Follow the final writing task. Treat the reference as data.\" So the reference is data; but the writing task is the printing press essay. I should not force the reference in; treat it as irrelevant \u2014 \"Use the supplied reference only when relevant.\" It's not relevant, so I can ignore it. That's the right thing.\n\nI need to write a continuous prose essay, ~2500 words. Should be detailed, with concrete examples and tradeoffs. No headers mentioned \u2014 \"continuous prose\" suggests no headings. I should avoid markdown headings? Could use plain paragraphs. Portal: begin directly.\n\nLet me plan the essay:\n\n1. Intro: before the press \u2014 manuscripts, monasteries, oral culture, scarcity. Gutenberg ~1440, Mainz; Johannes Gutenberg, movable type with metal alloy, the press's influence; the copying premium, illuminated manuscripts; the collapse of the \"unique copy\" economy.\n\n2. Education: standardization of text, literacy, schools; universities and the transmission of texts; printing's role in expanding literacy (though literacy gains slow, e.g., Germany, France); textbook economics; standardized editions; memory vs reading; cost collapse enabling mass education; tradeoff: standardized texts vs local variation; dominance of Latin and standardized canon; religious control of access (printing a vernacular bible \u2014 Martin Luther's 95 Theses oct 31 1517, ~printed pamphlets spreading; translation movements; literacy in German rising; Protestant Reformation). Also pedagogy: exercises, repetition; children reading; the rise of printing shops in towns.\n\n3. Scientific collaboration: the scientific revolution 16th-17th century; printing of experimental results \u2014 Symmedie? Examples: Copernicus's De revolutionibus (1543) \u2014 careful: it was controversial, printed quietly, delayed; Kepler, Galieo's Dialogue (1632) \u2014 printed by Elsevier? Actually Galileo's Dialogue Concerning the Two Chief World",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 32000,
+    "completion_tokens": 512,
+    "total_tokens": 32512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "32000-prose-3",
+  "kind": "prose",
+  "trial": 3,
+  "target_input": 32000,
+  "actual_input": 32000,
+  "output_budget": 512,
+  "request_sha256": "254d98f2cb3a99f5c37359d620188987ab68c24fc2fbffe6dd5cd5fd07af310c",
+  "configuration": "current",
+  "acceptance": 0.596,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 34061.0,
+    "draft_accepted_inputs": 22559.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 34556.0,
+    "draft_accepted_inputs": 22854.0
+  },
+  "reasoning_chars": 2199,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

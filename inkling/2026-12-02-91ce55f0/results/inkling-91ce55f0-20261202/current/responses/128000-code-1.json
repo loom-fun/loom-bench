@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 76.90400722203776,
+  "total_s": 89.3384249699302,
+  "last_text_s": 89.33823065599427,
+  "completion_tokens": 512,
+  "prompt_tokens": 128000,
+  "cached_tokens": 0,
+  "prefill_tps": 1664.4126180634196,
+  "decode_tps": 41.0956114198923,
+  "text": "",
+  "reasoning": "The user wants Python source code for a reusable HTTP retry client using standard library dataclasses and typing. The reference is just data (a large codebase dump). The actual task is clear: implement a module with Request, Response, RetryPolicy, RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests.\n\nLet me think carefully about what to build.\n\nRequirements:\n- Request: dataclass holding method, url, headers, body, timeout, idempotency/idempotent flag?\n- Response: dataclass holding status_code, headers, body, maybe elapsed time.\n- RetryPolicy: dataclass with max_attempts, base_delay, max_delay, jitter, backoff strategy, retryable status codes, retryable exceptions, respect_retry_after, max Retry-After cap, etc.\n- RetryClient: has transport (protocol), policy, logger; executes request with retry loop; exponential backoff with jitter; Retry-After parsing; idempotency rules (only retry idempotent methods or safe requests?); validation; cancellation (a threading.Event cancel token).\n- Transport protocol: anything with a `send(request, timeout)` method or similar. Provide a default urllib transport? The task says \"a transport protocol\" \u2014 implement protocol plus maybe an example HTTP transport using urllib.request. \"HTTP retry client\" \u2014 maybe include a urllib-based transport.\n- Unit tests: standard unittest, covering backoff computation, Retry-After parsing, idempotency rules, validation, cancellation, retry loop behavior.\n\nLet me design:\n\n```python\n\"\"\"HTTP retry client (stdlib).\"\"\"\nfrom __future__ import annotations\nimport dataclasses\nimport datetime\nimport email.utils\nimport random\nimport re\nimport threading\nimport time\nfrom typing import Callable, Mapping, Optional, Protocol, runtime_checkable, Sequence, Tuple, runtime_checkable\nimport logging\n\n# Exceptions\nclass RetryError(Exception): ...\nclass TransportError(Exception): ...\nclass InvalidRequestError(ValueError): ...\n```\n\nRequest dataclass:\n```python\n@dataclasses.dataclass(frozen=True)\nclass Request:\n    method: str\n    url: str\n    headers: Mapping[str, str",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 128000,
+    "completion_tokens": 512,
+    "total_tokens": 128512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "128000-code-1",
+  "kind": "code",
+  "trial": 1,
+  "target_input": 128000,
+  "actual_input": 128000,
+  "output_budget": 512,
+  "request_sha256": "d290ef81eeec6f4521ca82d5f593484cacd8b1c1d98437682f8f31914099cf26",
+  "configuration": "current",
+  "acceptance": 0.707,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 212653.0,
+    "draft_accepted_inputs": 148948.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 213063.0,
+    "draft_accepted_inputs": 149238.0
+  },
+  "reasoning_chars": 2146,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

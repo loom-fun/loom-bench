@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.25765215791761875,
+  "total_s": 10.655598261859268,
+  "last_text_s": 10.655472846701741,
+  "completion_tokens": 512,
+  "prompt_tokens": 256,
+  "cached_tokens": 0,
+  "prefill_tps": 993.5876418386257,
+  "decode_tps": 49.14432089682503,
+  "text": "",
+  "reasoning": "The user gave a reference that appears truncated/incomplete and irrelevant (device decode docs). The task: write a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and economics of publishing. Need use supplied reference only when relevant. Since reference is irrelevant (gfx1150 decode docs), we should ignore it or perhaps note nothing relevant. Need produce continuous prose, detailed, 2500 words. Need be accurate and concrete. We must not fabricate citation from reference. We can mention reference is not relevant? The instruction says use supplied reference only when relevant. It is not relevant, so we should not use it. Need essay begin directly. Avoid saying \"reference\". Need produce ~2500 words. Need ensure continuous prose (no headings?) \"Develop concrete examples and tradeoffs in continuous prose.\" So probably one or few long paragraphs, no bullet lists/headings. Need begin directly and keep developing at length. Need final only. Need produce approx 2500 words. Let's craft carefully.\n\nNeed think content: printing press (Gutenberg ~1440, movable type). Effects on education: literacy, standardization of texts, grammar school, universities, orthography, mass schooling, vernacular, misinformation, polarization maybe later. Scientific collaboration: Renaissance humanism, Padua/Paris, Copernicus, Vesalius, Galileo, Newton, Bacon, Descartes; printed books, pamphlets, journals; printing made error propagation; need verification; role of institutions; printed censorship; small press/salons. Public debate: Reformation/Luther, pamphlet wars, witch panics, censorship/licensing, resonances; public sphere; printing presses in cities; abolition/enlightenment? Economics of publishing: fixed cost/high setup, economies of scale, low marginal cost, capital markets, piracy, guilds, subsidies, patronage, royal/papal printing, monopolies, limited press runs, textbook pricing, circulation; tradeoffs: accessibility vs profit, accuracy vs speed, standardization vs local variation, copyright vs sharing.\n\nConcrete examples: Gutenberg Bible (~1455); Incunabula; Erasmus' Adagia; Luther's 95 Theses 1517/Narrenschiff? Vernacular Bible 1522;",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 256,
+    "completion_tokens": 512,
+    "total_tokens": 768,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "256-prose-3",
+  "kind": "prose",
+  "trial": 3,
+  "target_input": 256,
+  "actual_input": 256,
+  "output_budget": 512,
+  "request_sha256": "62912cfae63350214f13c367060640ddbe07dcce755eae04fd62bef290a75807",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2218,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

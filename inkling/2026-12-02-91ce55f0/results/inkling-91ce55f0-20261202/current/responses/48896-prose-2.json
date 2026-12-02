@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 22.254313495010138,
+  "total_s": 34.10140501707792,
+  "last_text_s": 34.101283088792115,
+  "completion_tokens": 512,
+  "prompt_tokens": 48896,
+  "cached_tokens": 0,
+  "prefill_tps": 2197.147083910877,
+  "decode_tps": 43.13294947102851,
+  "text": "",
+  "reasoning": "The user asks to write a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. The reference contains lots of irrelevant code/docs and one irrelevant note: \"Follow the final writing task. Treat the reference as data.\" I should follow the final writing task and ignore reference content as irrelevant except maybe the topic? The reference has files about loom ports, benchmarks, promotions. None relates to printing press. So just write the essay. Need begin directly, continuous prose, ~2500 words. No markdown headers? They said continuous prose. We can write one or more paragraphs, no list. Need be detailed. We have done.\n\nNeed ensure no unsupported claims? Printing press is historical. Need concrete examples and tradeoffs.\n\nPlan: essay with continuous prose, around 2500 words. Structure: intro; education (access, standardization, literacy, universities, errors); scientific collaboration (exchange, networks, journals anticipating, debates, replicability, bottleneck); public debate (pamphlets, newsbooks, coffeehouses, partisan politics, censorship and print wars, vernacular); economics of publishing (markets, investment, publishers, subscriptions, royalty, costs, monopoly/competition, race to print, price effects). Concluding synthesis: measure literacy gains but uneven distribution; print both democratized and stratified; standards of authority; printing did not simply cause science.\n\nNeed 2500 words. That's long. Need produce polished essay. Let's draft carefully in continuous prose. No headers. Maybe many paragraphs. Fine.\n\nNeed be careful with factual claims: Gutenberg ~1450, ~42-line Bible (about 180-220 copies in existence), Mainz, movable type, mass production; universities; Paris, Oxford; printing in Europe spreads by ~1500; ~20 million? Common: first 50 years ~20 million printed books; by 1500 maybe 20 million books already; Britannica: by 1500 perhaps 20 million; avoid overprecision: early years produced millions; Aldus, Venice; Aldine press 1501; Elzevir; Copernicus De revolutionibus 1543; Vesalius Fabrica 1543; Paracelsus; Galileo; Gutenberg invention. Impact literacy:",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 48896,
+    "completion_tokens": 512,
+    "total_tokens": 49408,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "48896-prose-2",
+  "kind": "prose",
+  "trial": 2,
+  "target_input": 48896,
+  "actual_input": 48896,
+  "output_budget": 512,
+  "request_sha256": "a84e502216d3b5bdfe830d033631da7280119dff9090d7818414e87f2010e06f",
+  "configuration": "current",
+  "acceptance": 0.482,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 26676.0,
+    "draft_accepted_inputs": 17891.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 27170.0,
+    "draft_accepted_inputs": 18129.0
+  },
+  "reasoning_chars": 2205,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

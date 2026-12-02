@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 21.410436230245978,
+  "total_s": 35.76111583225429,
+  "last_text_s": 35.76101913116872,
+  "completion_tokens": 512,
+  "prompt_tokens": 49152,
+  "cached_tokens": 0,
+  "prefill_tps": 2295.7028745899265,
+  "decode_tps": 35.60806973409732,
+  "text": "",
+  "reasoning": "We need answer with Python source code only. Need implement reusable HTTP retry client using stdlib dataclasses and typing. Include Request, Response, RetryPolicy, RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nNeed produce code only in final (the user explicitly says Python source code only). Need include unit tests in the same file probably as __main__ block or pytest style. Since \"and unit tests\" maybe include tests in the code. We need write code that can be run as module with tests? Provide file e.g. retry_client.py with classes and a test suite using unittest.\n\nNeed design robust:\n\n- Request dataclass: method, url, headers, body (bytes/str?), timeout? Keep simple: dataclass(frozen=True) with method str, url str, headers dict[str,str], body bytes|None. Validate method known? Keep normalization upper. Allow dict.\n\n- Response dataclass: status_code int, headers dict[str,str], body bytes, maybe url? Keep: status_code: int, headers: Mapping[str,str], body: bytes, elapsed: float = 0.0? Not necessary. Validation: status_code range 100-599.\n\n- RetryPolicy dataclass: max_attempts int (total attempts including first, default 3), initial_delay float (seconds) default 0.5, max_delay float default 30.0, backoff_factor float default 2.0, jitter float default 0.2 (fraction 0..1), retry_statuses frozenset/tuple[int,...] default (408,425,429,500,502,503,504, maybe 409?), retry_methods tuple of methods considered idempotent (GET, HEAD, OPTIONS, PUT, DELETE, TRACE) and replay-safe; per rules: request body bytes? Also allow explicit idempotent flag on Request? Idempotency rules: retry only if request method is idempotent (GET/HEAD/OPTIONS/PUT/DELETE/TRACE) or explicitly marked idempotent; else no retry. Since PUT/DELETE/POST semantics: according to HTTP, PUT and DELETE",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 49152,
+    "completion_tokens": 512,
+    "total_tokens": 49664,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "seed-49152-code-1",
+  "mode": "off",
+  "diagnostic": "same seed, repository sampler; boundary request may switch drafter mid-generation",
+  "acceptance": null,
+  "counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "started": 1796230498.2094452,
+  "request_sha256": "a63516db40560513b59ed4ff734ebd6325c582f4ac1dea10cdb604314ba3c449",
+  "valid": true
+}

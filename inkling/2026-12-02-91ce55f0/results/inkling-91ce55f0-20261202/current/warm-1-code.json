@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.22529809502884746,
+  "total_s": 6.260590075980872,
+  "last_text_s": 6.260501841083169,
+  "completion_tokens": 512,
+  "prompt_tokens": 107,
+  "cached_tokens": 0,
+  "prefill_tps": 474.92634141580106,
+  "decode_tps": 84.66864595992477,
+  "text": "",
+  "reasoning": "The user is asking for Python source code only. They want a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nNeed produce source code only. No explanations. We can include a module and tests in same code block? They said Python source code only. So final answer should probably be one code block with source code. Need ensure no extra prose. We can write a complete module `retry_client.py` and unit tests maybe in same file or separate test file. Since \"unit tests\" included, likely provide both module and tests. But \"source code only\" maybe include code with unit tests, e.g. a test file. We can give a single file with `if __name__ == \"__main__\":`? Better to provide two sections? But final answer only code. We can include one code block with module and tests separated by comment, but not placeholders. Need ensure valid Python. Could create a package? Simpler: provide a complete `retry_http_client.py` with dataclasses, protocol, client, and `unittest` tests under `if __name__ == \"__main__\": unittest.main()`? But if tests run import same module, okay. Or provide a separate test file text in same code block? They said Python source code only; multiple code blocks still code. Better single file with tests included so it's runnable.\n\nNeed design carefully.\n\nRequirements:\n- standard-library dataclasses and typing\n- Request, Response, RetryPolicy, RetryClient\n- transport protocol\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules\n- validation\n- logging\n- cancellation\n- unit tests\n\nLet's design.\n\nTypes:\n```\nfrom __future__ import annotations\n\nimport contextlib\nimport dataclasses\nimport enum\nimport logging\nimport random\nimport re\nimport threading\nimport time\nfrom dataclasses import dataclass, field\nfrom datetime import datetime, timezone\nfrom typing import Any, Callable, Iterable, Mapping, Optional, Protocol, Sequence, TypeVar, runtime_checkable\n```",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 107,
+    "completion_tokens": 512,
+    "total_tokens": 619,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.8432298819534481,
+  "total_s": 7.871996100991964,
+  "last_text_s": 7.8718599756248295,
+  "completion_tokens": 512,
+  "prompt_tokens": 2007,
+  "cached_tokens": 0,
+  "prefill_tps": 2380.133867351252,
+  "decode_tps": 72.70123718382841,
+  "text": "",
+  "reasoning": "Let me analyze the reference code to understand the style/conventions used, then write the module.\n\nThe reference uses Python type hints, dataclasses conceptually, docstring style. The task: implement a reusable HTTP retry client using standard-library dataclasses and typing. Include:\n- Request, Response, RetryPolicy, RetryClient\n- a transport protocol\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules\n- validation\n- logging\n- cancellation\n- unit tests\n\nNo placeholders. I should write a module (probably `retry_client.py`) and a unit test file (`test_retry_client.py`). The task says \"Write Python source code only... Keep implementing the module in detail\". So output should be code only, no explanations.\n\nTransport protocol \u2014 a protocol with a method like `send(request) -> Response`. Cancellation \u2014 a `threading.Event` or a cancellation token. Use dataclasses: Request (method, url, headers, body?), Response (status_code, headers, body?), RetryPolicy (max_attempts, initial_delay, max_delay, multiplier, jitter, retryable_status_codes, respect_retry_after, retry_http_methods...), RetryClient (transport, policy, clock/sleeper/logger for testability).\n\nExponential backoff with jitter: delay = min(max_delay, initial * multiplier**(attempt-1)), jitter = uniform(0, delay) or full jitter. Retry-After parsing: HTTP-date or delta-seconds.\n\nIdempotency rules: only retry idempotent methods (GET, PUT, DELETE, HEAD, OPTIONS, TRACE) automatically; for POST/PATCH, only retry if request explicitly marked idempotent/safe. Also Retry-After: e.g., Retry-After header overrides backoff.\n\nValidation: validate scheme/method, attempts, delays, etc. Raise ValueError/TypeError with clear messages.\n\nLogging: use logging module, log each retry attempt, final failure.\n\nCancellation: a `CancellationToken` or `cancel_event: threading.Event` passed in; check before sleeping and abort with an exception.\n\nUnit tests using unittest (standard library) since no frameworks mentioned. Use unittest.",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 2007,
+    "completion_tokens": 512,
+    "total_tokens": 2519,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "depth1-2000-code-2",
+  "mode": "on",
+  "diagnostic": "fixed-depth, unseeded, default sampler",
+  "acceptance": 0.646,
+  "counters_before": {
+    "draft_proposed_tokens": 197983.0,
+    "draft_accepted_inputs": 139281.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 198506.0,
+    "draft_accepted_inputs": 139619.0
+  },
+  "started": 1796228689.9425037,
+  "request_sha256": "b2d24faf3749d9bfdcfbec39a5bdb825f308f7c63a3c6b20cd7e5306ddda9319",
+  "valid": true
+}

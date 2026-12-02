@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.2063421248458326,
+  "total_s": 10.500889224000275,
+  "last_text_s": 10.500743750948459,
+  "completion_tokens": 512,
+  "prompt_tokens": 85,
+  "cached_tokens": 0,
+  "prefill_tps": 411.93721380695916,
+  "decode_tps": 49.63792919476484,
+  "text": "",
+  "reasoning": "The user asks for a detailed 2500-word essay on how the printing press changed education, scientific collaboration, public debate, and economics of publishing. They say \"Use the supplied reference only when relevant\" \u2014 but no reference is actually supplied in the prompt. We should not invent a reference. Need produce essay directly, continuous prose, detailed, ~2500 words. Need be careful: user included [warm-undrafted-large-prose] maybe a tag. We can just write essay. Need ensure no fabricated citations? We can use well-known historical facts. We can mention Gutenberg, etc. We should not claim a supplied reference if none. Since they say supplied reference only when relevant and none supplied, ignore. Need produce exactly continuous prose? Essay likely with paragraphs but continuous prose (no bullets). Need begin directly, no preamble. Need 2500 words approximately. We need craft around 2500 words. That's long. We can produce maybe 2300-2800 words. Need ensure high quality, concrete examples and tradeoffs. Avoid too much hedging. Let's draft carefully.\n\nNeed include: printing press changed education (reading, schooling, standardization, literacy, universities, books for clergy/lay, access vs mis-education, censorship), scientific collaboration (wider circulation of primary literature, correspondence networks, proto-communities, Cox? Examples: heliocentric debate, Copernicus, Vesalius, Galileo, Paracelsus, printing of rare manuscripts, Renaissance humanists, Linnaean? But press changed before major modern science: 16th c. Scientific academies and journals later; during press era: Copernicus 1543, Vesalius 1543, Galileo 1632, Newton later 1687. Printed dissertations, almanacs, travel accounts, pamphlets. Tradeoffs: speed vs accuracy (misprints, collation), accessibility vs misinformation, mass reproduction vs plagiarism, standardization vs local dialects.\n\nPublic debate: pamphlets, broadsheets, Reformation, price of indulgences? Luther's 95 theses 1517, propaganda, press as commons, newspapers later, coffee houses maybe, political parties, consumer sovereignty.\n\nEconomics of publishing: capital, print runs, woodcuts/books, libraries, sales, subscriptions, patron",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 85,
+    "completion_tokens": 512,
+    "total_tokens": 597,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

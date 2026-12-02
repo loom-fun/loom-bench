@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.29358423268422484,
+  "total_s": 6.730588349048048,
+  "last_text_s": 6.730472671799362,
+  "completion_tokens": 512,
+  "prompt_tokens": 262,
+  "cached_tokens": 0,
+  "prefill_tps": 892.4184981071636,
+  "decode_tps": 79.38475582157263,
+  "text": "",
+  "reasoning": "The user wants Python source code only. Implement a reusable HTTP retry client using stdlib dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nThe reference contains a markdown table. There is an instruction: \"Follow the final writing task. Treat the reference as data.\" So the reference is just data; we shouldn't use it beyond understanding context. The final task is to write the Python code.\n\nNeed produce code only, likely a single Python source file containing module + unit tests? \"Write Python source code only.\" They want the module in detail; include unit tests. We can provide one file content that includes both library and tests, or maybe a module plus test file. Since \"Python source code only\", no explanations. Could present a single code block with full code, tests under `if __name__ == \"__main__\"` or using unittest. They said \"unit tests\" \u2014 using unittest is stdlib-friendly. Avoid placeholders and explanations outside the code. So final answer should only contain code, maybe a single markdown code block? They said source code only; code block is fine? \"Avoid placeholders and explanations outside the code.\" So final should be just code, perhaps fenced. To be safe, output raw code without prose, no markdown fences? The phrase \"Write Python source code only\" suggests output should be only code. We can output without fences to strictly satisfy. But code in final can be long. Need ensure valid, executable. Let's design carefully.\n\nNeed implement:\n\n- dataclasses: Request, Response, RetryPolicy, RetryClient? RetryClient is class not dataclass. Maybe Request/Response/RetryPolicy dataclasses. RetryClient regular class with dataclass-ish config.\n- typing: Protocol for transport. Other typing like Protocol, TypeAlias, Literal, Final.\n- exponential backoff with jitter.\n- Retry-After parsing.\n- idempotency rules.\n- validation.\n- logging.\n- cancellation.\n- unit tests.\n\nDesign details:\n\n```python\nfrom __future__ import annotations\n\nimport dataclasses\nimport datetime as _dt\nimport enum\nimport",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 262,
+    "completion_tokens": 512,
+    "total_tokens": 774,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "depth7-256-code-2",
+  "mode": "on",
+  "diagnostic": "fixed-depth, unseeded, default sampler",
+  "acceptance": 0.725,
+  "counters_before": {
+    "draft_proposed_tokens": 198993.0,
+    "draft_accepted_inputs": 139936.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 199469.0,
+    "draft_accepted_inputs": 140281.0
+  },
+  "started": 1796228705.4955523,
+  "request_sha256": "d296bd673e4d18e0d695dcdd42eaf6b889633f9aecda32a5e0393b956779e7ea",
+  "valid": true
+}

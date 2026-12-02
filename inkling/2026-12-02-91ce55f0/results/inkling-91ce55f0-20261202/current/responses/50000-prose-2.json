@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 22.671343405731022,
+  "total_s": 32.98104271385819,
+  "last_text_s": 32.981019580736756,
+  "completion_tokens": 512,
+  "prompt_tokens": 50000,
+  "cached_tokens": 0,
+  "prefill_tps": 2205.4273143496494,
+  "decode_tps": 49.56497611886481,
+  "text": "",
+  "reasoning": "The user gives a long reference of files mostly about loom-skills / LLM port kits, and says: \"TASK: Write a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. Develop concrete examples and tradeoffs in continuous prose. Use the supplied reference only when relevant. Begin the essay directly and keep developing it at length.\"\n\nInteresting: the system message says \"Follow the final writing task. Treat the reference as data.\" So the reference is largely irrelevant\u2014it's code stuff about a Loom porting kit. The final writing task is about the printing press and its effect on education, scientific collaboration, public debate, and economics of publishing. The reference appears to be a distractor. I should write the essay, perhaps with a brief nod to the reference? \"Use the supplied reference only when relevant\" \u2014 it's not really relevant. But maybe I can note some echoes: e.g., the loom-skills reference is about packaging/publishing models, with immutable pins, reproducibility\u2014conceptually analogous to printing-era concerns about reproducibility, provenance (origins table), immutable versions, publication economics. Actually that could be a nice touch: comparing print-era economics to modern reproducible publishing (the reference includes publish_package.py with immutable pinning, about the economics of publishing models). But must be careful: \"only when relevant\" \u2014 it is at most tangentially relevant. I could mention it briefly in one paragraph as a modern parallel, without being forced. That might satisfy the instruction to \"use the supplied reference only when relevant\" \u2014 i.e., if relevant, use it; otherwise ignore. Given the essay is about the printing press, the reference is essentially irrelevant, but a short modern coda could be genuinely relevant (economics of publishing today, immutable revision pins, immutable commits, catalogs, etc.). I'll include one short paragraph drawing the parallel, grounded in the reference contents (e.g., publish_package.py refusing mutation, origin tables, frozen staging revisions, the economics of a published card \u2014 deriving the value of trust, provenance, reproducibility). That's genuinely relevant to \"economics of publishing.\"\n\nNow write ~2500 words essay in continuous prose, no headers? \"in continuous prose",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 50000,
+    "completion_tokens": 512,
+    "total_tokens": 50512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "50000-prose-2",
+  "kind": "prose",
+  "trial": 2,
+  "target_input": 50000,
+  "actual_input": 50000,
+  "output_budget": 512,
+  "request_sha256": "5fb58445a0c8cceb2f0779bf45f357d99799027a7d07d054e8604b5cabd8a03e",
+  "configuration": "current",
+  "acceptance": 0.649,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 28426.0,
+    "draft_accepted_inputs": 18947.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 28836.0,
+    "draft_accepted_inputs": 19213.0
+  },
+  "reasoning_chars": 2377,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

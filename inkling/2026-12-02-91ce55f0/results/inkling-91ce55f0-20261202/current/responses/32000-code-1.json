@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 13.206411407329142,
+  "total_s": 21.122841523960233,
+  "last_text_s": 21.12271749228239,
+  "completion_tokens": 512,
+  "prompt_tokens": 32000,
+  "cached_tokens": 0,
+  "prefill_tps": 2423.0655106080526,
+  "decode_tps": 64.54929715434167,
+  "text": "",
+  "reasoning": "We need answer to user request: \"TASK: Write Python source code only. Implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\"\n\nNeed produce source code only. Need be careful: System says reference is data. Need follow final writing task. We can write a Python module with tests included? They ask \"Write Python source code only. Implement ... and unit tests.\" So final should contain code only (probably a single Python file or multiple files). Avoid explanations outside code. Need include Request, Response, RetryPolicy, RetryClient, transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, unit tests.\n\nNeed think through implementation thoroughly. No need use tools further? We can reason here. Need produce high-quality code.\n\nLet's design the module.\n\nRequirements:\n- Standard-library dataclasses and typing.\n- Request: dataclass with method, url, headers maybe, body maybe bytes/str, idempotency? Need idempotency rules: determine if a request is idempotent. Standard HTTP idempotent methods: GET, HEAD, OPTIONS, PUT, DELETE, TRACE (RFC 9110). POST/PATCH not. But some client may allow explicit idempotent flag. Include `idempotent: bool | None` in request; if None infer from method. Need validation.\n- Response: dataclass: status code, headers (dict[str,str]), body bytes maybe, url? text? Need include maybe `headers: Mapping[str, str]`. Need helper `ok`, `status_code`, `is_retryable_status`, `retry_after` parsing maybe via RetryPolicy. Response should contain parsed retry-after? Better: RetryClient decides; Retry-After parsing in module: `parse_retry_after(value: str | None, now: float | None = None) -> float | None` supporting seconds and HTTP-date (using email.utils.parsedate_to_datetime). Validation of Retry-After: negative -> clamp to 0?",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 32000,
+    "completion_tokens": 512,
+    "total_tokens": 32512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "32000-code-1",
+  "kind": "code",
+  "trial": 1,
+  "target_input": 32000,
+  "actual_input": 32000,
+  "output_budget": 512,
+  "request_sha256": "0baab96ccacc03b0e6f72578d3844aa34304e4ac986c4d6173856b62ae4bba0e",
+  "configuration": "current",
+  "acceptance": 0.709,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 15608.0,
+    "draft_accepted_inputs": 11035.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 16083.0,
+    "draft_accepted_inputs": 11372.0
+  },
+  "reasoning_chars": 2158,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

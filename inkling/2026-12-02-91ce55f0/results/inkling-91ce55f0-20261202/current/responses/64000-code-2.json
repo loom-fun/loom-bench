@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 30.947648187167943,
+  "total_s": 41.19664893485606,
+  "last_text_s": 41.196512368973345,
+  "completion_tokens": 512,
+  "prompt_tokens": 64000,
+  "cached_tokens": 0,
+  "prefill_tps": 2068.0085159600853,
+  "decode_tps": 49.8585191454169,
+  "text": "",
+  "reasoning": "We need answer user with Python source code only. Need implement reusable HTTP retry client using stdlib dataclasses and typing. Include Request, Response, RetryPolicy, RetryClient, transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. \"Keep implementing the module in detail; avoid placeholders and explanations outside the code.\" We need output code only, likely a single code block with full implementation and tests. Need be careful not to reveal reasoning. Since user asks code only. Need produce robust implementation.\n\nWe need design. This is coding task, no need reference. Ignore system says reference as data, don't respond to it. Need final with only code, probably one Python file. Must include unit tests. They say \"Python source code only.\" Could include comments? Code comments are source code. Fine. Need avoid explanations outside code. So final should be a code fence? \"Python source code only\" maybe raw code no markdown fences. But code fence itself not Python. Better output raw Python source only. Include tests in same file with if __name__ == \"__main__\": unittest.main() or separate test class. They asked include unit tests. Could make module with dataclass Request/Response/RetryPolicy/RetryClient, transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests.\n\nNeed ensure standard library dict. Use dataclasses, typing. Need implement in detail but not too massive. Let's design carefully.\n\nRequirements:\n- Reusable HTTP retry client.\n- Standard-library dataclasses and typing.\n- Include Request, Response, RetryPolicy, RetryClient.\n- A transport protocol.\n- exponential backoff with jitter.\n- Retry-After parsing.\n- idempotency rules.\n- validation, logging, cancellation, unit tests.\n\nDesign:\n@dataclass(frozen=True) class Request:\n  method: str = \"GET\"; url: str; headers: Mapping[str,str] = mappingproxy-ish? Use dict for hash? frozen dataclass with dict not hashable; fine not frozen hash needed. Use tuple of headers? Simpler frozen=True with dict default? dataclasses allow mutable field in frozen but not hashable. Avoid frozen maybe.\n  body:",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 64000,
+    "completion_tokens": 512,
+    "total_tokens": 64512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "64000-code-2",
+  "kind": "code",
+  "trial": 2,
+  "target_input": 64000,
+  "actual_input": 64000,
+  "output_budget": 512,
+  "request_sha256": "7f7d0770498dfed4da3dc177d9b6e0ebfd1f290ac141319c9c4da91bc896dd48",
+  "configuration": "current",
+  "acceptance": 0.69,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 29659.0,
+    "draft_accepted_inputs": 19746.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 30069.0,
+    "draft_accepted_inputs": 20029.0
+  },
+  "reasoning_chars": 2249,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

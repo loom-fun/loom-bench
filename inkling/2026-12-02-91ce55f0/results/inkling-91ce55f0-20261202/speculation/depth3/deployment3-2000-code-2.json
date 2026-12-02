@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.8515858757309616,
+  "total_s": 7.929654708597809,
+  "last_text_s": 7.9295218996703625,
+  "completion_tokens": 512,
+  "prompt_tokens": 2008,
+  "cached_tokens": 0,
+  "prefill_tps": 2357.9536218545504,
+  "decode_tps": 72.19483337420843,
+  "text": "",
+  "reasoning": "The user wants me to write Python source code only: a reusable HTTP retry client using standard-library dataclasses and typing. The reference is data \u2014 the deployment-depth3-2 hint is about following the final writing task and treating the reference as data. So the reference (about gfx1150, verdicts) is irrelevant to the actual task; it's not adversarial, just context. The final task: implement the module.\n\nRequirements:\n- Standard-library dataclasses and typing\n- Include Request, Response, RetryPolicy, RetryClient\n- Transport protocol\n- Exponential backoff with jitter\n- Retry-After parsing\n- Idempotency rules\n- Validation\n- Logging\n- Cancellation\n- Unit tests\n- Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nSo output should be Python source only. Probably one file plus tests. \"Write Python source code only.\" So no prose outside the code. Code comments are fine (they're part of the source). I should avoid explanatory prose outside the code blocks.\n\nLet me design:\n\n```python\n# stdlib\nimport dataclasses\nimport random\nimport time\nfrom datetime import datetime, timezone\nfrom typing import Any, Callable, Iterable, Optional, Protocol, runtime_checkable\nfrom dataclasses import dataclass, field\nfrom enum import Enum\nimport logging\nimport threading  # maybe for cancellation\n```\n\nTransport protocol:\n\n```python\n@runtime_checkable\nclass Transport(Protocol):\n    def send(self, request: \"Request\", timeout: float | None) -> \"Response\": ...\n```\n\nRequest:\n```python\n@dataclass(frozen=True)\nclass Request:\n    method: str\n    url: str\n    headers: tuple[tuple[str, str], ...] | Mapping\n    body: bytes\n    timeout: float = 10.0\n```\n\nMaybe headers as immutable mapping; use Mapping but frozen dataclass with dict would be unhashable... Frozen dataclass with dict field raises ValueError on hash. Use tuple of pairs or keep dict and set eq=False? Better: headers as `Mapping[str, str]` stored as tuple of pairs with a `headers` property returning dict? Simpler: store headers as a tuple of (name, value) pairs; provide `.headers` property returning",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 2008,
+    "completion_tokens": 512,
+    "total_tokens": 2520,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "deployment3-2000-code-2",
+  "mode": "depth3",
+  "diagnostic": "deployment maximum depth3; automatic selection, default sampler",
+  "acceptance": 0.709,
+  "counters_before": {
+    "draft_proposed_tokens": 3172.0,
+    "draft_accepted_inputs": 2061.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 3626.0,
+    "draft_accepted_inputs": 2383.0
+  },
+  "started": 1796230338.6794739,
+  "request_sha256": "87d27c515c14e3449c54e3b819454e0b961395a8fd46fd2a70e141480bf7a813",
+  "valid": true
+}

@@ -1,0 +1,19 @@
+{
+  "model": "Inkling-2-Mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "[maxdecode-code-parser-1-confirmation] Complete the requested task carefully and in detail."
+    },
+    {
+      "role": "user",
+      "content": "Implement a complete recursive-descent arithmetic parser in Python, with lexer source positions, unary operators, precedence, right-associative exponentiation, parentheses, named variables, clear error diagnostics, and extensive unittest tests. Provide the full implementation, not a sketch."
+    }
+  ],
+  "max_tokens": 8192,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  },
+  "reasoning_effort": "low"
+}

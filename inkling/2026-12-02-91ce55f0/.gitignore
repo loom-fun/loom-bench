@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.env
+.cache/
+*.pyc
+*.pid
+*.port
+*.gguf
+*.gguf_file
+*.whl
+*.so

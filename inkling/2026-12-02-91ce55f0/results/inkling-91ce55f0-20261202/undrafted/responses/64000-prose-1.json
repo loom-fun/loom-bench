@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 29.71555490605533,
+  "total_s": 45.06466838205233,
+  "last_text_s": 45.064627265091985,
+  "completion_tokens": 512,
+  "prompt_tokens": 64000,
+  "cached_tokens": 0,
+  "prefill_tps": 2153.7541601472267,
+  "decode_tps": 33.29182501641568,
+  "text": "",
+  "reasoning": "We need answer user. Need understand reference and task. User supplied huge reference with lots of repo files and a task: \"Write a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. Develop concrete examples and tradeoffs in continuous prose. Use the supplied reference only when relevant. Begin the essay directly and keep developing it at length.\"\n\nNeed produce essay ~2500 words continuous prose (not bullets) about printing press effects. The supplied reference is largely irrelevant (Loom/LLM skills), but maybe some bits relevant: publishing, cards, economics? System prompt includes reference as data; final writing task use reference only when relevant. Need avoid being distracted by reference. But maybe there is an intentional trap: reference includes content about a printing press? Let's inspect. It includes loom-skills docs, scripts, etc. There is mention of \"publish\", \"card\", \"info.json\", \"README\", \"REPORT.md\", economics of publishing, catalogs, provenance, reproducibility. But task is historical essay. \"Use supplied reference only when relevant\" perhaps we can mention how modern publishing/cards echo printing-press tradeoffs? Need be careful: \"Use supplied reference only when relevant\" means don't force irrelevant content. We can mention as a closing analogy maybe: present-day documentation portals/cards and lockfiles are descendants of print's fixed texts/provenance. But the essay should be historical.\n\nNeed write detailed 2500-word essay. 2500 words approximate. Need produce continuous prose, maybe no headings. Continuous prose means paragraphs, no lists. Need include education, scientific collaboration, public debate, economics of publishing, concrete examples and tradeoffs. Need begin directly. Need maybe mention Gutenberg, Mainz, c. 1440, Bible 1455, movable type, paper, patronage, universities, vernacular, literacy, standardization, errors, criticism, response. Examples: vernacular Bibles and Luther; Erasmus? printing Press before/after; Reformation and public debate; John Wycliffe/William Tyndale? Dates: William Tyndale printed Bible into English c. 1525/1530s; Martin Luther's 95 Theses 1517 spread by print in weeks/months across Germany; Guten",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 64000,
+    "completion_tokens": 512,
+    "total_tokens": 64512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "64000-prose-1",
+  "kind": "prose",
+  "trial": 1,
+  "target_input": 64000,
+  "actual_input": 64000,
+  "output_budget": 512,
+  "request_sha256": "0a75322da2edd355a51c9242f6354790538b6c4a054cd9f22ff9540dc5069ef9",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2290,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

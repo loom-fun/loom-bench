@@ -1,0 +1,201 @@
+{
+ "turns": [
+  {
+   "task": "What's the weather in Paris right now? U",
+   "step": 0,
+   "prompt_tokens": 211,
+   "rendered_tokens": 211,
+   "cached": 0,
+   "completion": 65,
+   "finish": "tool_calls",
+   "calls": [
+    "get_weather"
+   ],
+   "render_ok": true,
+   "history_verbatim": true,
+   "reuse_ok": true,
+   "calls_ok": true
+  },
+  {
+   "task": "What's the weather in Paris right now? U",
+   "step": 1,
+   "prompt_tokens": 301,
+   "rendered_tokens": 301,
+   "cached": 275,
+   "completion": 48,
+   "finish": "stop",
+   "calls": [],
+   "render_ok": true,
+   "history_verbatim": true,
+   "reuse_ok": true,
+   "calls_ok": true
+  },
+  {
+   "task": "Now check Tokyo and London too, then tel",
+   "step": 0,
+   "prompt_tokens": 371,
+   "rendered_tokens": 371,
+   "cached": 348,
+   "completion": 99,
+   "finish": "tool_calls",
+   "calls": [
+    "get_weather",
+    "get_weather"
+   ],
+   "render_ok": true,
+   "history_verbatim": true,
+   "reuse_ok": true,
+   "calls_ok": true
+  },
+  {
+   "task": "Now check Tokyo and London too, then tel",
+   "step": 1,
+   "prompt_tokens": 520,
+   "rendered_tokens": 520,
+   "cached": 469,
+   "completion": 80,
+   "finish": "stop",
+   "calls": [],
+   "render_ok": true,
+   "history_verbatim": true,
+   "reuse_ok": true,
+   "calls_ok": true
+  },
+  {
+   "task": "What is (24 - 12) * 3.5? Use the calcula",
+   "step": 0,
+   "prompt_tokens": 621,
+   "rendered_tokens": 621,
+   "cached": 599,
+   "completion": 71,
+   "finish": "tool_calls",
+   "calls": [
+    "calculator"
+   ],
+   "render_ok": true,
+   "history_verbatim": true,
+   "reuse_ok": true,
+   "calls_ok": true
+  },
+  {
+   "task": "What is (24 - 12) * 3.5? Use the calcula",
+   "step": 1,
+   "prompt_tokens": 706,
+   "rendered_tokens": 706,
+   "cached": 691,
+   "completion": 16,
+   "finish": "stop",
+   "calls": [],
+   "render_ok": true,
+   "history_verbatim": true,
+   "reuse_ok": true,
+   "calls_ok": true
+  }
+ ],
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a helpful assistant. Use the tools when they help."
+  },
+  {
+   "role": "user",
+   "content": "What's the weather in Paris right now? Use the tool."
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "The user asks for current weather in Paris. We have a get_weather tool. Need call it. Then answer. No need for other tools.",
+   "tool_calls": [
+    {
+     "id": "call_13_0",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_13_0",
+   "content": "{\"temp_c\": 18, \"sky\": \"sunny\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "Paris is currently sunny with a temperature of 18\u00b0C.",
+   "reasoning_content": "Need answer concise. Tool result: temp 18 C, sunny. Could mention not additional details. Ensure no fabricated."
+  },
+  {
+   "role": "user",
+   "content": "Now check Tokyo and London too, then tell me which of the three cities is warmest."
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "The user wants me to check Tokyo and London weather, then compare with Paris (18C). I should call get_weather for Tokyo and London in parallel.",
+   "tool_calls": [
+    {
+     "id": "call_17_0",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Tokyo\"}"
+     }
+    },
+    {
+     "id": "call_17_1",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"London\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_17_0",
+   "content": "{\"temp_c\": 24, \"sky\": \"cloudy\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_17_1",
+   "content": "{\"temp_c\": 12, \"sky\": \"rain\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "- Paris: 18\u00b0C, sunny\n- Tokyo: 24\u00b0C, cloudy\n- London: 12\u00b0C, rain\n\nTokyo is the warmest of the three at 24\u00b0C.",
+   "reasoning_content": "Paris 18 sunny, Tokyo 24 cloudy, London 12 rain. Warmest Tokyo at 24C."
+  },
+  {
+   "role": "user",
+   "content": "What is (24 - 12) * 3.5? Use the calculator."
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "Need use calculator tool per user. Compute (24-12)*3.5 = 12*3.5=42. Call calculator.",
+   "tool_calls": [
+    {
+     "id": "call_21_0",
+     "type": "function",
+     "function": {
+      "name": "calculator",
+      "arguments": "{\"expression\":\"(24 - 12) * 3.5\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_21_0",
+   "content": "{\"result\": 42.0}"
+  },
+  {
+   "role": "assistant",
+   "content": "42.0",
+   "reasoning_content": "Need final answer concise."
+  }
+ ]
+}

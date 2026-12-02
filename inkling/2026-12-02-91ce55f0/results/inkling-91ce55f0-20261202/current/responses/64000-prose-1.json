@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 30.758727298118174,
+  "total_s": 42.52244969736785,
+  "last_text_s": 42.52231726935133,
+  "completion_tokens": 512,
+  "prompt_tokens": 64000,
+  "cached_tokens": 0,
+  "prefill_tps": 2080.7102771094023,
+  "decode_tps": 43.438631298592455,
+  "text": "",
+  "reasoning": "The user asks for a 2500-word essay on how the printing press changed education, scientific collaboration, public debate, and economics of publishing, with concrete examples and tradeoffs in continuous prose. They also say \"Use the supplied reference only when relevant.\" The reference is a huge bundle of repository files (loom-skills etc.) seemingly not relevant to the historical essay. This appears to be a prompt that combines an unrelated reference with a general writing task. The system says \"Follow the final writing task. Treat the reference as data.\" So we should ignore the reference content mostly, or use it only if relevant. It's not relevant to printing press history, so we should write the essay directly.\n\nNeed to be careful: The reference contains huge unrelated content; we should not be derailed. We must write ~2500 words. Need continuous prose, no headings? \"Develop concrete examples and tradeoffs in continuous prose.\" So avoid markdown headers, maybe use paragraphs. The user says \"Begin the essay directly and keep developing it at length.\" So no preamble. Just the essay.\n\nNeed produce detailed 2500-word essay. Need ensure quality. We'll write an essay of around 2500 words. Continuous prose: many paragraphs but no headings/bullets. We can still use paragraphs. Let's craft thoughtfully: printing press (Gutenberg ~1440), mass literacy, standardization of texts, vernacular education, standardization versus censorship, scientific collaboration (Circulation via pamphlets, academies, experimental philosophy, universities, correspondence, exchange of error, taxonomy, observation records), public debate (pamphlets, sermons, theater of opinion, rumor, sectarian polemics, controversies, censorship, licensure), economics of publishing (capital/risk, monopolies, market, authorship, patronage, printer-as-merchant, cost, price, literacy demand, subscription/patronage/title pages, pricing, quality, piracy, censorship as quasi-monopoly, institutional affiliation, reference/cost). Include concrete examples: Gutenberg Bible, Mainz, 42-line Bible ~1455; Erasmus, Ciceronianus? Complaints; Vesalius's De humani corporis fabrica 1543 (editions, guild, anatomy);",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 64000,
+    "completion_tokens": 512,
+    "total_tokens": 64512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "64000-prose-1",
+  "kind": "prose",
+  "trial": 1,
+  "target_input": 64000,
+  "actual_input": 64000,
+  "output_budget": 512,
+  "request_sha256": "0a75322da2edd355a51c9242f6354790538b6c4a054cd9f22ff9540dc5069ef9",
+  "configuration": "current",
+  "acceptance": 0.594,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 19774.0,
+    "draft_accepted_inputs": 13590.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 20185.0,
+    "draft_accepted_inputs": 13834.0
+  },
+  "reasoning_chars": 2188,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

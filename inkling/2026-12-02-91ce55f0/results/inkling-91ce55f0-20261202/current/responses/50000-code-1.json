@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 22.755648592021316,
+  "total_s": 32.6050429190509,
+  "last_text_s": 32.60489123407751,
+  "completion_tokens": 512,
+  "prompt_tokens": 50000,
+  "cached_tokens": 0,
+  "prefill_tps": 2197.2566414798307,
+  "decode_tps": 51.881362755237475,
+  "text": "",
+  "reasoning": "The user asks me to write Python source code implementing an HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests.\n\nThis is an unrelated task to the reference dump. The reference is data; the final writing task takes priority.\n\nI need to produce a complete, working module with tests. \"Keep implementing the module in detail; avoid placeholders and explanations outside the code.\" So output should be mostly code, no prose outside the code.\n\nLet me design:\n\n- `TypedDict`? No, use dataclasses and typing.\n- `Request`: dataclass with method, url, headers (dict), body (bytes), timeout maybe. Validation.\n- `Response`: dataclass with status_code, headers (mapping), body (bytes), and maybe ok property, reason. Validation of status code range.\n- `RetryPolicy`: dataclass with max_attempts, base_delay, max_delay, backoff_factor, jitter (bool or fraction), retry_on (status set or predicate), retry_methods (idempotent methods), respect_retry_after, max_retry_after. Validation.\n- `RetryClient`: holds transport protocol, policy, logger, clock (time function), sleep function, random source, cancellation via `CancellationToken` or a callable. Methods `request(req)` and `get/post` helpers maybe.\n\nTransport protocol: `class Transport(Protocol): def send(self, request: Request) -> Response: ...`\n\nIdempotency rules: only retry idempotent methods (GET, HEAD, OPTIONS, PUT, DELETE, TRACE) by default; POST/PATCH not retried unless explicitly allowed. Also retry-on status codes: 408, 429, 500, 502, 503, 504 (and maybe 409?). Default retryable statuses: {408, 425, 429, 500, 502, 503, 504}. Retry-After parsing: seconds integer, HTTP-date. If Retry-After present, use it, capped by max_retry_after.\n\nExponential backoff with jitter: delay = base_",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 50000,
+    "completion_tokens": 512,
+    "total_tokens": 50512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "50000-code-1",
+  "kind": "code",
+  "trial": 1,
+  "target_input": 50000,
+  "actual_input": 50000,
+  "output_budget": 512,
+  "request_sha256": "f33523929e93315a017d8b5ba0aabcecd2b440f08aafd71d573a5c211fe3a692",
+  "configuration": "current",
+  "acceptance": 0.641,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 19334.0,
+    "draft_accepted_inputs": 13308.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 19774.0,
+    "draft_accepted_inputs": 13590.0
+  },
+  "reasoning_chars": 1955,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

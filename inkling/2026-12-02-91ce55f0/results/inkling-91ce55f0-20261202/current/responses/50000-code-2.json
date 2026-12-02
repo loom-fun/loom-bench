@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 22.799739792011678,
+  "total_s": 32.01797847216949,
+  "last_text_s": 32.01783540379256,
+  "completion_tokens": 512,
+  "prompt_tokens": 50000,
+  "cached_tokens": 0,
+  "prefill_tps": 2193.0074841256937,
+  "decode_tps": 55.43358310952868,
+  "text": "",
+  "reasoning": "Let me understand the task. The user wants me to write Python source code for a reusable HTTP retry client using standard-library dataclasses and typing. It should include:\n- Request\n- Response\n- RetryPolicy\n- RetryClient\n- a transport protocol\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules\n- validation\n- logging\n- cancellation\n- unit tests\n\nThe reference material is huge but irrelevant \u2014 it's a coding task. I should write a complete module with tests.\n\nLet me design:\n\n```python\n\"\"\"A small, reusable HTTP retry client.\n\nDesign:\n- Request / Response: immutable-ish dataclasses describing a logical request and the transport's answer.\n- Transport protocol: `send(request) -> Response` (or returns a response object). Implementations may wrap urllib/httpx/requests or a fake.\n- RetryPolicy: dataclass with max_attempts, base_delay, max_delay, multiplier, jitter, retry_statuses, idempotent methods, respect_retry_after, deadline, etc.\n- RetryClient: holds transport + policy, loops with exponential backoff + jitter, parses Retry-After, applies idempotency rules (only retry GET/PUT/DELETE/HEAD/OPTIONS... actually \"idempotency rules\" \u2014 only retry idempotent methods), validation, logging, cancellation (a CancelToken / monotonic deadline / a callback).\n```\n\nUnit tests using unittest.\n\nLet me design carefully:\n\n```python\nfrom __future__ import annotations\nimport dataclasses\nimport random\nimport time\nimport logging\nimport math\nimport email.utils\nimport threading\nimport json\nfrom dataclasses import dataclass, field\nfrom typing import Protocol, runtime_checkable, Optional, Mapping, List, Tuple, Any\n\nlog = logging.getLogger(\"http_retry\")\n\nDEFAULT_RETRY_AFTER... \n\n@dataclass(frozen=True)\nclass Request:\n    url: str\n    method: str = \"GET\"\n    headers: Mapping[str, str] = field(default_factory=dict)\n    body: Optional[bytes] = None\n    \n    def __post_init__(self):\n        # validate\n        object.__setattr__(self, \"method\", self",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 50000,
+    "completion_tokens": 512,
+    "total_tokens": 50512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "50000-code-2",
+  "kind": "code",
+  "trial": 2,
+  "target_input": 50000,
+  "actual_input": 50000,
+  "output_budget": 512,
+  "request_sha256": "3eb5dadc9d1824e24754effd918909d8941cd16edfc079dc1c5ee7ad4ad93d68",
+  "configuration": "current",
+  "acceptance": 0.725,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 28836.0,
+    "draft_accepted_inputs": 19213.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 29244.0,
+    "draft_accepted_inputs": 19509.0
+  },
+  "reasoning_chars": 1969,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.22331022890284657,
+  "total_s": 7.924380933865905,
+  "last_text_s": 7.924238216597587,
+  "completion_tokens": 512,
+  "prompt_tokens": 83,
+  "cached_tokens": 0,
+  "prefill_tps": 371.68024235965476,
+  "decode_tps": 66.35440961094919,
+  "text": "",
+  "reasoning": "The user asks for a detailed ~2500-word essay on how the printing press changed education, scientific collaboration, public debate, and economics of publishing. \"Use the supplied reference only when relevant\" \u2014 no reference actually supplied in the prompt. I should note that no reference was supplied, or just write the essay and not fabricate citations. The phrase \"[warm-current-2-prose]\" is a tag. I need to produce continuous prose, detailed, with concrete examples and tradeoffs. Need be careful with word count ~2500. No external sources beyond common knowledge. Should avoid inventing fake references. I can say \"No external reference was supplied, so the essay draws on standard historical accounts.\" But user says \"Use the supplied reference only when relevant\" \u2014 likely a template. Since none supplied, I shouldn't fabricate. I'll write the essay directly, perhaps with a brief note? They said \"Begin the essay directly\". So no preamble. Could include within essay that references are contextual.\n\nNeed produce final only. Need ensure ~2500 words. Let's plan essay structure in continuous prose (no headings? \"continuous prose\" means paragraphs, no bullet lists). Discuss: pre-press scarcity, Gutenberg, Latin vs vernacular, standardization, literacy/schools, university curricula, universities (Bologna, Oxford, Paris), libraries, standardization errors, dissemination. Scientific collaboration: Copernicus, Galileo, Bacon, Royal Society, vernacular vs Latin, peer review analog, printing of letters, networks, drawbacks (printing errors, fragmentation, commercialization, overproduction, info overload, misinformation, censorship). Public debate: pamphlets, broadsides, theses (Luther), universities disputes, coffeehouses? Public squares, witch trials? Political discourse, controversy, censorship, price vs accessible, elite reading, pamphlet wars, newspapers later. Economics of publishing: cost, capital, risk, authorship, printers as capitalists, book trade, prices decline over time, copyright/privileges, piracy, subsidies, one-to-many, scalability, mass market, tradeoffs between quality and quantity, standardization, monopoly vs competition, copyright debates, author remuneration, distributor networks, cost/benefit.\n\nConcrete examples: Gutenberg 42-line Bible ~",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 83,
+    "completion_tokens": 512,
+    "total_tokens": 595,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

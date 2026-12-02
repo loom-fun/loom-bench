@@ -1,0 +1,10 @@
+{
+  "drafted_trials_through_64k": 3,
+  "undrafted_trials_through_2k": 3,
+  "undrafted_trials_above_2k": 1,
+  "endpoint_trials_per_task_config": 1,
+  "excluded_workloads": [
+    "mixed-context batching"
+  ],
+  "exclusion_reason": "User requested omission while an upstream fix is pending."
+}

@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.8156034532003105,
+  "total_s": 11.581086817197502,
+  "last_text_s": 11.580947855953127,
+  "completion_tokens": 512,
+  "prompt_tokens": 2000,
+  "cached_tokens": 0,
+  "prefill_tps": 2452.172060027809,
+  "decode_tps": 47.46651708263541,
+  "text": "",
+  "reasoning": "The user asks: Write a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. Develop concrete examples and tradeoffs in continuous prose. Use the supplied reference only when relevant. Begin the essay directly and keep developing it at length.\n\nReference seems to be about loom skills / A/B compare... This is a \"reference as data\" situation? The system says \"Follow the final writing task. Treat the reference as data.\" The reference is unrelated to the writing task (printing press). So use the reference only when relevant \u2014 likely not relevant at all, or minimal. We should not inject reference content into the essay. The reference is probably a distractor. We should not mention it.\n\nNeed write 2500-word essay. Continuous prose, no headings? \"Develop concrete examples and tradeoffs in continuous prose.\" So essay in paragraphs, probably no bullets. Aim ~2500 words. Need be careful with factual accuracy. We can produce a long essay. Need ensure roughly 2500 words. Since this is a generation task, I can write it directly. Estimate word count as I go; aim 2400-2700.\n\nLet me draft the essay carefully, with concrete examples: Gutenberg, 1450/1455, Mainz; mass production; Latin vs vernacular; education: literacy, universities, textbooks, standardized curriculum, grammar, liturgy, Bible; tradeoffs: commodification, standardization vs local schools, price lower but ownership unequal, errors from faulty type, weak proofreading, counterfeiting.\n\nScientific collaboration: printing enabled sharing, Copernicus 1543, Galileo, Kepler 1609/1619, Bacon, Oxford/Cambridge, Mersenne, Royal Society 1660, Philosophical Transactions 1665; letters, catalogues, index; scientific societies; the \"literary culture of science\"; error propagation; corrections; Venice and Basel, incunabula; Johannes Gutenberg? Also mention the printing press and the Scientific Revolution; deliberate slowness vs fast internet; indexing and standardization; criticism: printing served elites, expensive, Latin.\n\nPublic debate: pamphlets, vernacular sermons, satirical broadsheets, Antwerp/Lyon, indulgences; Luther 1517 95 theses spread;",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 2000,
+    "completion_tokens": 512,
+    "total_tokens": 2512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "2000-prose-2",
+  "kind": "prose",
+  "trial": 2,
+  "target_input": 2000,
+  "actual_input": 2000,
+  "output_budget": 512,
+  "request_sha256": "750813e92d8fad5e2183f59f0fb22c4f8f3c9e961b87482dbdfbb60b5385b18d",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2210,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

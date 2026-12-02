@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "scope": "assets",
+  "origins": {
+    "checkpoint": {
+      "requested": {
+        "kind": "hf",
+        "repository": "unsloth/Inkling-2-Mini-GGUF",
+        "revision": "8078d149286eec7193795413b9e0643da6d11fa1"
+      },
+      "resolved": {
+        "revision": "8078d149286eec7193795413b9e0643da6d11fa1"
+      }
+    },
+    "document": {
+      "requested": {
+        "kind": "url",
+        "url": "https://huggingface.co/loom-fun/unsloth-Inkling-2-Mini-loom/resolve/91ce55f03d890a39896787e714807c0610d0d8fd/"
+      }
+    },
+    "draft2": {
+      "requested": {
+        "kind": "hf",
+        "repository": "loom-fun/Inkling-2-Mini-inco-dflash2-GGUF",
+        "revision": "d98614b0a05fd659af837454bb36abd2cf92eff4"
+      },
+      "resolved": {
+        "revision": "d98614b0a05fd659af837454bb36abd2cf92eff4"
+      }
+    }
+  },
+  "files": [
+    {
+      "origin": "@checkpoint/Inkling-2-Mini-UD-Q4_K_XL.gguf",
+      "size": 17629760736,
+      "sha256": "e64276656f072e9b2197a61723667cbdb71da66a716ffd966e572c21088f3cd3"
+    },
+    {
+      "origin": "@checkpoint/dspark-Inkling-2-Mini-Q8_0.gguf",
+      "size": 503889952,
+      "sha256": "3da00cf7c31bbe5662b3c0d373ecf782d74d32ef43990acc158ce60c2add72e0"
+    },
+    {
+      "origin": "@checkpoint/mmproj-F16.gguf",
+      "size": 639348160,
+      "sha256": "3bff75ffeb2d6e0371ba7bd42e30d26a7d98aea681fa44b03b5a20891cfa2c5f"
+    },
+    {
+      "origin": "@document/tokenizer.json",
+      "size": 12242935,
+      "sha256": "a45fdc4e7e66a035de236d2694742fed5645327051caace5f8312013a879f9b1"
+    },
+    {
+      "origin": "@draft2/dflash2-inco-Q8_0.gguf",
+      "size": 537695136,
+      "sha256": "d3a5c26c5d16d298925ad044c5784dad051a37e1334c9040a223efd9cd661f25"
+    }
+  ]
+}

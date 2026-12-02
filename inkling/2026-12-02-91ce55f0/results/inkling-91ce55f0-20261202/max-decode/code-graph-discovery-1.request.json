@@ -1,0 +1,18 @@
+{
+  "model": "Inkling-2-Mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "[maxdecode-code-graph-1-discovery] Complete the requested task carefully and in detail."
+    },
+    {
+      "role": "user",
+      "content": "Write a complete Python graph algorithms module with typed adjacency lists, BFS, DFS, topological sort with cycle reporting, Dijkstra with path reconstruction, and comprehensive deterministic unittest tests for edge cases. Include complete code and docstrings."
+    }
+  ],
+  "max_tokens": 2048,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  }
+}

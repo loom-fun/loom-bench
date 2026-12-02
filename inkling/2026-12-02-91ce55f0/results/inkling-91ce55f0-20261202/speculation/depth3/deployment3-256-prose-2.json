@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.2963980110362172,
+  "total_s": 8.36186858592555,
+  "last_text_s": 8.36173892300576,
+  "completion_tokens": 512,
+  "prompt_tokens": 264,
+  "cached_tokens": 0,
+  "prefill_tps": 890.6942360275877,
+  "decode_tps": 63.35650167653256,
+  "text": "",
+  "reasoning": "The user asks for a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and economics of publishing. They include a reference file about gfx1150 decode.mv.wg1 matvec grid sizes \u2014 clearly irrelevant to the essay. They say \"Use the supplied reference only when relevant.\" The reference is not relevant to the history-of-printing-press essay, so I should not force it in; perhaps briefly note that it is outside the scope, or simply not use it. The instruction says treat the reference as data. I should not incorporate irrelevant technical content to fake relevance. I can mention that the reference does not pertain and focus on the essay. But the task says \"Begin the essay directly\" \u2014 so maybe I shouldn't include a note and just begin. The reference is irrelevant; using it would be fabricating. I'll just write the essay, ignoring the unrelated reference, perhaps with no preamble, since \"Begin the essay directly.\"\n\nI need to produce ~2500 words. That's long. Let me write a substantive essay. I should aim for roughly 2400\u20132600 words. I'll write continuous prose, no headings? \"Develop concrete examples and tradeoffs in continuous prose.\" So avoid bullet lists; use paragraphs. Headings might be okay but \"continuous prose\" suggests paragraphs without markdown headings. I'll write plain paragraphs.\n\nContent plan:\n- Intro: Gutenberg press ~1440, diffusion, not singular invention; technology preconditions (paper, movable type, oil-based ink, printing rollers, procurement/networks).\n- Education: spread of texts; universality of Latin texts; schools; literacy; cost; access for clerical/legal/medicine; decline of scribal gatekeeping; standardization of texts (Gutenberg's Bible), accuracy issues, errors; text \"fixing\" debates; impact on scholarly reading and memory; patronage. Tradeoffs: cheap texts enabling superficiality? standardization vs local variation; literacy democratization vs elite gatekeeping; vernacular canons.\n- Scientific collaboration: prior constraints\u2014manuscript diffusion, copyists, rarity, delay, censorship; print enables rapid replication and citation; scientific journals are later (17th c.) but print enables; Galileo, Kepler, Descartes, Newton",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 264,
+    "completion_tokens": 512,
+    "total_tokens": 776,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "deployment3-256-prose-2",
+  "mode": "depth3",
+  "diagnostic": "deployment maximum depth3; automatic selection, default sampler",
+  "acceptance": 0.598,
+  "counters_before": {
+    "draft_proposed_tokens": 1833.0,
+    "draft_accepted_inputs": 1170.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 2303.0,
+    "draft_accepted_inputs": 1451.0
+  },
+  "started": 1796230314.3505037,
+  "request_sha256": "33e9c95bafbecee231f5f56c6db16a5d1d8c1406d51f28b5fae20b060684dd97",
+  "valid": true
+}

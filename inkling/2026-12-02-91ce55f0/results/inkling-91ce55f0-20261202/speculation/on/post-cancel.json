@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.2927232743240893,
+  "total_s": 7.531886924058199,
+  "last_text_s": 7.531846959143877,
+  "completion_tokens": 512,
+  "prompt_tokens": 260,
+  "cached_tokens": 0,
+  "prefill_tps": 888.2108899620341,
+  "decode_tps": 70.588264711873,
+  "text": "",
+  "reasoning": "The user asks to write a reusable HTTP retry client with Python stdlib dataclasses, typing, including Request, Response, RetryPolicy, RetryClient, transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests.\n\nThe reference file is about gfx1150 decode table \u2014 unrelated data. System-ish instruction says \"Follow the final writing task. Treat the reference as data.\" So just do the writing task.\n\nNeed to produce Python source code only. The user says \"Write Python source code only.\" So final answer should be code, possibly with a brief lead? They said avoid explanations outside the code. So output only code.\n\nNeed implement robust module. Let's design carefully.\n\nModule content:\n\n- imports: dataclasses, typing, protocol? Use typing.Protocol (Python 3.8+). time, random, logging, re, hashlib? threading, datetime, email.utils? Retry-After can be seconds or HTTP date. Use email.utils.parsedate_to_datetime.\n\nClasses:\n\n@dataclass(frozen=True)\nclass Request:\n    method: str\n    url: str\n    headers: Mapping[str,str] = field(default_factory=dict) \u2014 frozen dataclass with dict default... Use immutable? Simpler: non-frozen dataclass with tuple of items? Let's do frozen=True with headers as tuple of pairs? But tests and transport need headers. Could use Mapping but frozen with mutable field is hashable issue; frozen dataclass with hash=False default? dataclass frozen sets eq True and hash defined? Actually dataclass with frozen=True generates __hash__ based on fields; hashing a dict field would fail at hash time. Tests may not hash. Safer: make Request not frozen, or use MappingProxyType. Simpler: regular dataclass, with validation in __post_init__.\n\nFields: method: str; url: str; headers: Mapping[str, str]; body: bytes | None = None; idempotency key? idempotency rules: define idempotent methods (GET, PUT, DELETE, HEAD, OPTIONS, TRACE?) Typically GET/HEAD/OPTIONS/PUT/DELETE/TRACE are idempotent; POST/PATCH not. Allow RetryPolicy to require idempotent or an explicit idempotency key header (Idempotency-",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 260,
+    "completion_tokens": 512,
+    "total_tokens": 772,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "post-cancel",
+  "mode": "on",
+  "diagnostic": "recovery after streaming disconnect",
+  "acceptance": 0.622,
+  "counters_before": {
+    "draft_proposed_tokens": 206337.0,
+    "draft_accepted_inputs": 144609.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 206856.0,
+    "draft_accepted_inputs": 144932.0
+  },
+  "started": 1796228917.1739855,
+  "request_sha256": "dbd1541ba0211a4f4337e8f81ee115577f2d2841efd8f4901611279239e8c1b8",
+  "valid": true
+}

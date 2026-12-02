@@ -1,0 +1,15 @@
+test_invalid_attempt_before_mark (test_reference.IndependentEngineTests.test_invalid_attempt_before_mark) ... ok
+test_policy_driven_matrix (test_reference.IndependentEngineTests.test_policy_driven_matrix) ... ok
+test_receipt_cross_tenant_and_ttl (test_reference.IndependentEngineTests.test_receipt_cross_tenant_and_ttl) ... ok
+test_retry_is_not_a_receipt (test_reference.IndependentEngineTests.test_retry_is_not_a_receipt) ... ok
+test_attempt_string_rejected (test_reference.IndependentPolicyTests.test_attempt_string_rejected) ... ok
+test_defaults_not_cross_contaminated (test_reference.IndependentPolicyTests.test_defaults_not_cross_contaminated) ... ok
+test_every_policy_matches_recursive_merge (test_reference.IndependentPolicyTests.test_every_policy_matches_recursive_merge) ... ok
+test_float_base (test_reference.IndependentPolicyTests.test_float_base) ... ok
+test_nonfinite_and_submillisecond (test_reference.IndependentPolicyTests.test_nonfinite_and_submillisecond) ... ok
+test_past_date (test_reference.IndependentPolicyTests.test_past_date) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.012s
+
+OK

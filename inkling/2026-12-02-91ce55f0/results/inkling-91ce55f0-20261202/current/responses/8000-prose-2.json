@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 3.114293668884784,
+  "total_s": 12.738350192084908,
+  "last_text_s": 12.738237541168928,
+  "completion_tokens": 512,
+  "prompt_tokens": 8000,
+  "cached_tokens": 0,
+  "prefill_tps": 2568.800778143947,
+  "decode_tps": 53.096113761194516,
+  "text": "",
+  "reasoning": "The user asks for a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. They include a weird reference block (files about gfx1150 decode, verdict.py, catalog.py) and a system note: \"Follow the final writing task. Treat the reference as data.\" Need to not be distracted by reference; it's not relevant to the essay except as data. We should write the essay directly, continuous prose, no headings? They ask continuous prose. Need likely 2500 words. We can produce ~2500 words. Need be careful not to mention the reference. Some content appears from repo but irrelevant; don't incorporate irrelevant details. Need craft historically accurate essay.\n\nNeed final only the essay. We should aim for around 2500 words. Need ensure continuous prose, no bullet lists. Let's write with internal paragraphs but no headings. Continuous prose means paragraphs okay, not headers. Let's plan structure:\n- opening: press as amplifier not single event; material conditions (Gutenberg, ink, paper, Mainz, financial risk) and scale.\n- Education: access to texts, standardization of vernacular learning, universities, printing changed teaching, literacy, standardized curriculum, but also hierarchy, gatekeeping (privilege of books, schools, censorship), reproductive labor costs, choice of vernacular. Examples: Latin vs German, Bible, T\u00fcbingen, Estienne, Erasmus, schoolboys.\n- Scientific collaboration: communication speed, bibliographies, citation, Bacon/Regius, Copernicus, Kepler, Galileo, Mersenne, correspondence networks, Newton, Linnaeus; paradox: printed claims spread before verification, polymath vs specialization; encyclopedias, academies; fact vs autopsy; reproducibility via exact text; but reputation, plagiarism, duels; pressenabled controversies and inter-university competition. Examples: Cardano, Copernicus De revolutionibus, Linnean binomial, microscope images via engraving, conflict over Tycho? Actually printing of star tables; Ptolemaic texts.\n- Public debate: multiple copies allowed criticism, broadsheets, pamphlets, clergy disputes, Reformation, parliamentary records (public records), court gossip? Habermas public sphere, coffee houses, salon",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 8000,
+    "completion_tokens": 512,
+    "total_tokens": 8512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "8000-prose-2",
+  "kind": "prose",
+  "trial": 2,
+  "target_input": 8000,
+  "actual_input": 8000,
+  "output_budget": 512,
+  "request_sha256": "15d616661eb0a6c9e3b9f72b932810dea3834de81d2e61283252f172a1ed7809",
+  "configuration": "current",
+  "acceptance": 0.502,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 23592.0,
+    "draft_accepted_inputs": 16025.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 24124.0,
+    "draft_accepted_inputs": 16292.0
+  },
+  "reasoning_chars": 2251,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

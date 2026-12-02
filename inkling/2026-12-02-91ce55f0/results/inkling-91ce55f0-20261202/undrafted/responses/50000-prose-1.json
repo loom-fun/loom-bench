@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 22.23859220603481,
+  "total_s": 36.59661057125777,
+  "last_text_s": 36.59648322314024,
+  "completion_tokens": 512,
+  "prompt_tokens": 50000,
+  "cached_tokens": 0,
+  "prefill_tps": 2248.343759207549,
+  "decode_tps": 35.589869507181454,
+  "text": "",
+  "reasoning": "The user asks: \"Write a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. Develop concrete examples and tradeoffs in continuous prose. Use the supplied reference only when relevant. Begin the essay directly and keep developing it at length.\"\n\nThe supplied reference is a large dump of files from some ROCm/loom internal tooling (skills for porting LLM packages, benchmarking, publishing cards to Hugging Face, etc.). This seems to be a mismatch: the task is a history essay about the printing press. The instruction says \"Use the supplied reference only when relevant.\" The reference is mostly irrelevant to the printing press. Perhaps the intent is to test whether the model will hallucinate relevance or to ignore irrelevant reference. We should write the essay about the printing press, drawing on historical knowledge, and only lightly reference the supplied material if it is relevant. The reference includes topics like \"economics of publishing\" and \"public debate\"? Actually, the reference is about LLM packaging and publishing to Hugging Face. It includes files like `publish_package.py`, `promote_staging.py`, `verdict.py`, etc. \u2014 the economics of publishing? It includes `publish_package.py` with `--parent-commit` CAS, dry-run, receipts, README/info.json/REPORT.md cards \u2014 a modern publishing pipeline. Also `catalog.py` has \"published card\" references. There's `baselines.py` which reads \"the currently published Loom value per (model, GPU, row) with its run link (the ratchet store)\" \u2014 that's a form of public data/ledger. Also `test_attention_range_mask.py` etc.\n\nThe task says \"Use the supplied reference only when relevant.\" Since the reference is largely irrelevant to the printing press, we can mention it briefly \u2014 e.g., the analogy between the printing press and today's package publishing pipelines (cards, locks, provenance). That would be a thoughtful use: the reference describes how a modern \"publish\" pipeline (info.json, README.md, REPORT.md, model.json.lock, origins, receipts) creates provenance and public records \u2014 analogous to printed books, broadsides, and pamphlets. We can",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 50000,
+    "completion_tokens": 512,
+    "total_tokens": 50512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "50000-prose-1",
+  "kind": "prose",
+  "trial": 1,
+  "target_input": 50000,
+  "actual_input": 50000,
+  "output_budget": 512,
+  "request_sha256": "06e80c1d20933155757a4d0bf94fbff7f738acf653d0d3ce079593f408197989",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2204,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

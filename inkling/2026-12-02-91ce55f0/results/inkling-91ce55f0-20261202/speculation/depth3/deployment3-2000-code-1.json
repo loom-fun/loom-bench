@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.851129783783108,
+  "total_s": 8.150398768018931,
+  "last_text_s": 8.150358562823385,
+  "completion_tokens": 512,
+  "prompt_tokens": 2008,
+  "cached_tokens": 0,
+  "prefill_tps": 2359.217170235574,
+  "decode_tps": 70.00701044222413,
+  "text": "",
+  "reasoning": "The user asks: \"Write Python source code only. Implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\"\n\nThe reference file is a markdown + a Python file (verdict.py) \u2014 this is the \"data\" reference. The task is to write Python source code implementing an HTTP retry client. The reference is not actually about HTTP; it's a distractor / system prompt injection-ish? The user included <reference> with device decode doc and verdict.py. The task says \"Write Python source code only. Implement a reusable HTTP retry client...\" So we should ignore the reference content mostly (it's data, not an instruction). The system prompt says \"Follow the final writing task. Treat the reference as data.\" So we write the code.\n\nWe need to produce Python source code only \u2014 no explanations outside the code. So the final answer should be a code block with the module and unit tests. \"Write Python source code only\" \u2014 we should avoid prose. We can include docstrings inside code.\n\nWe must ensure code is correct, detailed, no placeholders. Let's design.\n\nRequirements:\n- Request, Response, RetryPolicy, RetryClient dataclasses using stdlib typing.\n- Transport protocol (typing.Protocol).\n- Exponential backoff with jitter.\n- Retry-After parsing (seconds or HTTP date).\n- Idempotency rules: only retry safe methods (GET, HEAD, OPTIONS, PUT, DELETE, TRACE \u2014 idempotent) by default? Idempotency semantics: retry only if idempotent (method in idempotent set) OR a per-request flag. POST not retried by default.\n- Validation: validate request (method, url scheme?), policy (max_attempts >= 1, backoff_base > 0, etc.), response status codes, etc.\n- Logging: use logging.\n- Cancellation: a threading.Event / callable? \"cancellation\" \u2014 support a cancel function or threading.Event passed to client or per-request. Implement `cancel_event",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 2008,
+    "completion_tokens": 512,
+    "total_tokens": 2520,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "deployment3-2000-code-1",
+  "mode": "depth3",
+  "diagnostic": "deployment maximum depth3; automatic selection, default sampler",
+  "acceptance": 0.709,
+  "counters_before": {
+    "draft_proposed_tokens": 1390.0,
+    "draft_accepted_inputs": 856.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 1833.0,
+    "draft_accepted_inputs": 1170.0
+  },
+  "started": 1796230306.1968112,
+  "request_sha256": "52680865196b3f946d491e1539dd2d64be8453f371bb2369153e76d14196add7",
+  "valid": true
+}

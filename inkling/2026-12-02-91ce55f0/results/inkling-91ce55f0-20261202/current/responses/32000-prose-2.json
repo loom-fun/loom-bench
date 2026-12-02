@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 13.50753706600517,
+  "total_s": 23.717569620814174,
+  "last_text_s": 23.71753028780222,
+  "completion_tokens": 512,
+  "prompt_tokens": 32000,
+  "cached_tokens": 0,
+  "prefill_tps": 2369.0477282150405,
+  "decode_tps": 50.04881201473888,
+  "text": "The printing press changed education not merely by making books cheaper, but by changing what a \"learned\" person was and what it meant to prove that knowledge was shared. Before roughly 1450, a book was a bespoke labor of monastery workshops and scriptoria: a single folio might take months or years, copies were rare, and literacy\u2014even among clerics and officials\u2014was thin. The scarcity of text meant the scarcity of learned persons; to read well was to move in a privileged circle. Gutenberg's press, spreading across Europe in the middle of the fifteenth century, broke that closed loop. Within a generation, printed books passed from elite choirbooks and psalters into university libraries, law chambers, physician's offices, and guild halls. Universities, which had survived for centuries partly by preserving and copying scarce texts, suddenly gained access to dozens of standardized editions of the same authorities. Students no longer needed a single newly illuminated manuscript; they could carry a cheap edition and learn from the same common text as colleagues in distant cities. The classroom shifted from oral recitation and slavish transcription toward lecturing and disputation built on shared pages. Literacy rates rose\u2014not all at once, and not uniformly, but along trade and tax networks\u2014and the boundary between \"reading\" and \"writing\" began to blur for ordinary professionals. A merchant, a notary, a schoolmaster, and an artisan now occupied the same textual world that had once belonged almost entirely to the clergy.\n\nBut the print revolution also produced tension, and its tradeoff",
+  "reasoning": "The user asks for a detailed 2500-word essay: how the printing press changed education, scientific collaboration, public debate, and economics of publishing. Use the supplied reference only when relevant. Otherwise just write. The reference is mostly about Loom/ROCm stuff\u2014irrelevant. We can mention the reference? Instruction: \"Use the supplied reference only when relevant.\" Not relevant, so don't use heavily. Need continuous prose, detailed, ~2500 words. No markdown formatting presumably\u2014continuous prose, so avoid headings maybe. Write essay directly. Ensure length ~2500 words. Let's draft carefully with concrete examples and tradeoffs.\n\nNeed count. Aim around 2500-2700 words. I'll write sections naturally in prose. Let's compose.",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 32000,
+    "completion_tokens": 512,
+    "total_tokens": 32512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "32000-prose-2",
+  "kind": "prose",
+  "trial": 2,
+  "target_input": 32000,
+  "actual_input": 32000,
+  "output_budget": 512,
+  "request_sha256": "0ddc1ff9a7b296e5bd6f3715a45e92acee13fcf10b312c91b389d9d2609505f8",
+  "configuration": "current",
+  "acceptance": 0.539,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 24632.0,
+    "draft_accepted_inputs": 16635.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 25146.0,
+    "draft_accepted_inputs": 16912.0
+  },
+  "reasoning_chars": 740,
+  "visible_chars": 1604,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

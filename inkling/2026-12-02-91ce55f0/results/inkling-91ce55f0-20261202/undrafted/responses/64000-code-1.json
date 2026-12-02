@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 29.873124869074672,
+  "total_s": 45.21962995221838,
+  "last_text_s": 45.21949818497524,
+  "completion_tokens": 512,
+  "prompt_tokens": 64000,
+  "cached_tokens": 0,
+  "prefill_tps": 2142.3938834820133,
+  "decode_tps": 33.297483513772264,
+  "text": "",
+  "reasoning": "The user wants me to implement a reusable HTTP retry client using standard-library dataclasses and typing. This is a coding task. The reference contains lots of unrelated repository code, but the task is clear: write Python source code only, implementing a reusable HTTP retry client with:\n\n- Request, Response, RetryPolicy, RetryClient dataclasses/classes\n- transport protocol\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules\n- validation\n- logging\n- cancellation\n- unit tests\n\nThe instruction says \"Keep implementing the module in detail; avoid placeholders and explanations outside the code.\" So I should produce a single module (maybe with tests) written in Python. \"Follow the final writing task. Treat the reference as data.\" \u2014 so the task is to write the code.\n\nI need to produce substantial, detailed code. Let me design:\n\n```python\n\"\"\"Retry-capable HTTP client built on a pluggable transport.\"\"\"\nfrom __future__ import annotations\n\nimport dataclasses\nimport email.utils\nimport http.client\nimport json\nimport logging\nimport random\nimport re\nimport socket\nimport ssl\nimport sys\nimport threading\nimport time\nimport urllib.error\nimport urllib.request\nfrom datetime import datetime, timezone\nfrom typing import Any, Callable, Iterable, Mapping, Optional, Protocol, Sequence, TextIO, Tuple, runtime_checkable\n```\n\nComponents:\n\n1. `Request`: dataclass with method, url, headers (Mapping), body (bytes | None), timeout? Maybe per-request overrides: headers dict, body bytes, idempotency override? Include `idempotent` flag? Idempotency rules: GET/HEAD/PUT/DELETE/OPTIONS are idempotent; POST/PATCH not by default, with explicit overrides. Also mode-specific.\n\n2. `Response`: dataclass with status, headers (Mapping), body (bytes), content? helpers: `text()`, `json()`, `ok`, `is_retryable`? Should hold elapsed time maybe.\n\n3. `RetryPolicy`: dataclass with max_attempts (>=1), base_delay, max_delay, multiplier, jitter (0..1 fraction or full jitter flag), respect_retry_after (bool), retry_statuses (frozenset of",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 64000,
+    "completion_tokens": 512,
+    "total_tokens": 64512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "64000-code-1",
+  "kind": "code",
+  "trial": 1,
+  "target_input": 64000,
+  "actual_input": 64000,
+  "output_budget": 512,
+  "request_sha256": "80b195d0bdbf0a3ce8b344fe30800f34535223f123f815f2c497e7aaba16b1f7",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2040,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.29682374373078346,
+  "total_s": 8.805197473615408,
+  "last_text_s": 8.805041101761162,
+  "completion_tokens": 512,
+  "prompt_tokens": 263,
+  "cached_tokens": 0,
+  "prefill_tps": 886.0477153692216,
+  "decode_tps": 60.05848076526949,
+  "text": "",
+  "reasoning": "The user provides a reference snippet from a file about gfx1150 decode Matvec grid size, then asks to write a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and economics of publishing. The reference is mostly irrelevant to the actual task\u2014it's an unrelated technical doc. But the system prompt line says: \"Follow the final writing task. Treat the reference as data.\" So the reference is data but not necessarily relevant. The task: essay about printing press. We should not force reference invocation\u2014the task says \"Use the supplied reference only when relevant.\" It's not relevant (it's about GPU decode). Could mention at most that it's not applicable? Probably not; best to just ignore it or briefly note it. The instruction says use only when relevant; it's not relevant, so ignore.\n\nNeed produce ~2500 words essay. Must be in continuous prose, detailed, concrete examples and tradeoffs. No need to reveal hidden thinking. Need ensure essay directly begins. We need write carefully, historically accurate. Need discuss four areas: education, scientific collaboration, public debate, economics of publishing. Concrete examples: Gutenberg Bible ~1455; universities, Erasmus, Complutensian Polyglot, printing presses in Italy (Aldus Manutius), vernacular biblical translations, Luther Bible 1522, schooling, grammar schools, catechists. Science: printing enabled wider dissemination; e.g., Copernicus De revolutionibus 1543; printing allowed errors to propagate; Galilean Galileo letter? printed letters, scientific journals (later 17th c., Acts). Tradeoffs: standardization vs variant readings; speed vs accuracy; dissemination vs misinformation; elites vs masses; expensive books vs cheap pamphlets; copyright later. Public debate: pamphlets, broadsheets, Reformation polemics, witch-hunting trial texts? religious controversy, printed images; public opinion, dissemination of Luther's theses (not exactly: dispute of theses prior to Gutenberg? widespread literacy). Economics: printing changed labor from manuscript scribes to press operators/paper suppliers/binders; Gutenberg's indebtedness, profits; book as commodity, market, libraries patrons, universities patronage, booksellers",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 263,
+    "completion_tokens": 512,
+    "total_tokens": 775,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "depth1-256-prose-1",
+  "mode": "on",
+  "diagnostic": "fixed-depth, unseeded, default sampler",
+  "acceptance": 0.567,
+  "counters_before": {
+    "draft_proposed_tokens": 192607.0,
+    "draft_accepted_inputs": 135855.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 193099.0,
+    "draft_accepted_inputs": 136134.0
+  },
+  "started": 1796228600.1817818,
+  "request_sha256": "63bfe3b17e481d3fc29739db897e92abe374b78ca04652a8e147f6f08703b08e",
+  "valid": true
+}

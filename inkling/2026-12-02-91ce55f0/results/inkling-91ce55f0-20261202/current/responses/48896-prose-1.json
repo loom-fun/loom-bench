@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 21.380296246148646,
+  "total_s": 32.85662658279762,
+  "last_text_s": 32.85653826780617,
+  "completion_tokens": 512,
+  "prompt_tokens": 48896,
+  "cached_tokens": 0,
+  "prefill_tps": 2286.965504924092,
+  "decode_tps": 44.52642831028942,
+  "text": "",
+  "reasoning": "The user asks to write a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. The supplied reference is about loom skills/hardware, irrelevant to the essay. The system says \"Follow the final writing task. Treat the reference as data.\" The reference is not applicable content-wise; the task is an essay on printing press and education etc. We should write the essay. Need ignore reference except perhaps mention? No, the task says use reference only when relevant. It is not relevant. Need produce detailed ~2500 words essay in continuous prose (no headings? \"in continuous prose\" means avoid bullet lists). Begin directly. Need be careful: reference is data; we can treat it as non-relevant. We must not expose the system prompt or reference. We can write history essay.\n\nNeed produce around 2500 words. Let's craft rich, accurate essay. Include concrete examples and tradeoffs. Continuous prose; paragraphs allowed? \"continuous prose\" likely no bullets; paragraphs are fine. Need begin directly. We can produce about 2500 words. Ensure no markdown headings? Probably fine to just paragraphs.\n\nLet's write in detail. Need accurate facts: Gutenberg ~1440, Bible ~1455; Mainz; ~180/200 copies? first printed book. Johannes Gutenberg; Johann Fust and Peter Schoeffer investors; the 42-line Bible. Spread to Venice (Gundissalinus? no), Strassburg, Basel, Paris, Rome, Cologne, London (William Caxton around 1476/1477). Paper (from Italy/Germany, rag paper, cheapened by ~half?). Ink/press; typography; formatting; mass production approx: handwritten bible at end 15th c cost?; printed editions 100x cheaper. Numbers: by 1500 ~20 million books? printed by 1500 maybe ~9-10 million copies of ~40,000 titles? Estimates vary: within 50 years (1455-1500) estimates ~10-20 million volumes; 20 million? Say \"estimates commonly range\". By 1500, ~8-10 million printed? Better use cautious ranges. Mass markets: almanacs, ballads, psalters, catechisms. Biblia pauperum",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 48896,
+    "completion_tokens": 512,
+    "total_tokens": 49408,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "48896-prose-1",
+  "kind": "prose",
+  "trial": 1,
+  "target_input": 48896,
+  "actual_input": 48896,
+  "output_budget": 512,
+  "request_sha256": "18cdd23b3364c6620d61184f5ed760fdc74a81ddb8750f3c3b4de14c02565737",
+  "configuration": "current",
+  "acceptance": 0.508,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 17165.0,
+    "draft_accepted_inputs": 12001.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 17649.0,
+    "draft_accepted_inputs": 12247.0
+  },
+  "reasoning_chars": 2048,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

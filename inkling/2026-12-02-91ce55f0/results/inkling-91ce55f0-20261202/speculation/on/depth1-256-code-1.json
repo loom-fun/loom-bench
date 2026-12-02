@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.31065524090081453,
+  "total_s": 7.258228831924498,
+  "last_text_s": 7.258075665216893,
+  "completion_tokens": 512,
+  "prompt_tokens": 262,
+  "cached_tokens": 0,
+  "prefill_tps": 843.3786574476331,
+  "decode_tps": 73.5508581960493,
+  "text": "",
+  "reasoning": "The user wants Python source code only. They included a reference file content. Need treat reference as data. We need implement reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nNeed answer with code only, no explanations outside code. We can include fenced code block? \"Write Python source code only\" likely final should contain only code. Need decide format. They say avoid placeholders and explanations outside the code. So final should be just Python source. Could include tests in same file or separate? \"Implement ... and unit tests.\" We can include unit tests in the same module or as __main__? Better: create a single Python source file with module code and unittest tests under if __name__ == \"__main__\" or tests in same file. But reusable client: module. They asked \"unit tests\" - could include tests in the source file. Need no explanations outside code.\n\nNeed ensure code is complete and correct. Need think carefully about design.\n\nLet's design.\n\nImports: dataclasses, typing (Protocol, TypeVar, Optional, List, Callable, Any, Iterable, Dict, Tuple, Literal, Final), datetime, time, random, logging, json?, typing. Protocol with runtime_checkable maybe. urllib? Standard-library only. Should not actually import requests. Define transport protocol with send(request) -> Response. Request/Response dataclasses. RetryPolicy dataclass with validation. RetryClient dataclass? Need include cancellation. Use an Event or callable? Let's design cleanly.\n\nConsiderations:\n- Request: dataclass frozen? It may include method, url, headers (Mapping[str,str]), body (bytes | str | None), timeout? Idempotency depends on method and maybe an `idempotent` override. Request should have `is_idempotent` property computed from HTTP method: safe? Actually idempotency rules: retry only idempotent requests automatically (GET, HEAD, PUT, DELETE, OPTIONS, TRACE) by default; POST/PATCH are not idempotent unless explicitly marked. Also maybe allow opting in via `retry_non_idempotent:",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 262,
+    "completion_tokens": 512,
+    "total_tokens": 774,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "depth1-256-code-1",
+  "mode": "on",
+  "diagnostic": "fixed-depth, unseeded, default sampler",
+  "acceptance": 0.689,
+  "counters_before": {
+    "draft_proposed_tokens": 193099.0,
+    "draft_accepted_inputs": 136134.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 193572.0,
+    "draft_accepted_inputs": 136460.0
+  },
+  "started": 1796228608.990159,
+  "request_sha256": "becfb2189ff69f9d0194a0d43298c321d9051b6dd5d697498fc7c5a2ccf4fa31",
+  "valid": true
+}

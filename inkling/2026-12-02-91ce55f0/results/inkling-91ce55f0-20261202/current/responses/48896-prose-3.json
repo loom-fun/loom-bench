@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 22.275075169745833,
+  "total_s": 34.3532066619955,
+  "last_text_s": 34.3531823460944,
+  "completion_tokens": 512,
+  "prompt_tokens": 48896,
+  "cached_tokens": 0,
+  "prefill_tps": 2195.0992141391694,
+  "decode_tps": 42.30786859108961,
+  "text": "",
+  "reasoning": "The user asks for a detailed 2500-word essay on how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. The reference is a huge software/LLM-related corpus, mostly irrelevant. Need use supplied reference only when relevant. It is largely irrelevant to printing press. We can mention that the reference is not relevant? User says use reference only when relevant. We can ignore it mostly. Need begin essay directly. Need write ~2500 words continuous prose. Need be detailed. Ensure no outline? Continuous prose. Need accurate historical content.\n\nNeed maybe include nuance: Gutenberg press ~1440, movable type, paper, books, education access, standardization and errors, literacy, schools, universities, theology, canon, vernacular, scientific collaboration via printed theses, Copernicus, Vesalius, Bacon, Galileo, Mersenne, learned societies, encyclopedias, print-run economics (capital, factories, subscriptions, guilds, censorship, piracy, fair use), publishing economics (printing as craft to production industry), public debate (pamphlets, broadsheets, sermons, newsbooks, libel, religious polemic, political Pamphleteering), tradeoffs: speed vs accuracy, authority vs multiplicity, democratization vs gatekeeping, standardization vs variant editions, reproducibility vs heterogeneity, commercialization vs patronage, intellectual property weak (no copyrights initially), rapid dissemination vs misinformation, social equality vs exploitation by capital, state control vs dissent. Mention institutional: royal/noble patronage, papal bulls, imperial court, book trade guilds, hand-bound copies; early formats: folio/octavo, Latin epitomes; grammar: printing enabled selective borrowing; effect on natural philosophy: not Autopsy alone but reproducibility; role of universities: astronomy, medicine, law,ology; printed indexes; margins/commentaries; \"book\" as artifact; translation; accessibility (only elites but broader), quantification: Gutenberg Bible 1455 ~180k, by 1500 millions; over 20 million titles by 1500? Need be careful: estimates e.g. first 50 years several million printed books; 1500 ~20 million copies? Don't overclaim. Say orders of magnitude with caveat. Europe 150",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 48896,
+    "completion_tokens": 512,
+    "total_tokens": 49408,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "48896-prose-3",
+  "kind": "prose",
+  "trial": 3,
+  "target_input": 48896,
+  "actual_input": 48896,
+  "output_budget": 512,
+  "request_sha256": "7e4f72b04e5e57f94ac8eecd7956bc3cf26ccd4a2b82d0e6c83d9047b7da14b0",
+  "configuration": "current",
+  "acceptance": 0.496,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 36099.0,
+    "draft_accepted_inputs": 23862.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 36561.0,
+    "draft_accepted_inputs": 24091.0
+  },
+  "reasoning_chars": 2248,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

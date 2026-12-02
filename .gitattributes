@@ -1,0 +1,2 @@
+# Preserve checksummed benchmark artifacts.
+inkling/** -text

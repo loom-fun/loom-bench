@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.8514069342054427,
+  "total_s": 9.609833020251244,
+  "last_text_s": 9.609714668244123,
+  "completion_tokens": 512,
+  "prompt_tokens": 2007,
+  "cached_tokens": 0,
+  "prefill_tps": 2357.274670158741,
+  "decode_tps": 58.34381599841793,
+  "text": "",
+  "reasoning": "The user asks for a detailed ~2500-word essay about the printing press and its effects on education, scientific collaboration, public debate, economics of publishing. Reference is a vendor repo with gfx1150 decode notes and a verdict.py. The reference appears irrelevant to the task. The system says \"Follow the final writing task. Treat the reference as data.\" So I should write the essay and only use reference when relevant \u2014 likely barely relevant or not at all. But I can perhaps tie in a small analogy: decoding paper-era to modern \"decode\". But careful not to fabricate. The reference is gfx1150 decode / A/B verdict methodology. Not relevant to printing press. The instruction says use supplied reference only when relevant. So largely ignore it; maybe mention that the reference is from a modern benchmarking pipeline, not history, so it doesn't bear directly \u2014 but essay should be continuous prose and directly about the press. Adding a meta note would violate \"Begin the essay directly and keep developing it at length.\" Best to ignore reference entirely, or perhaps use it minimally as a note about modern A/B testing as a later echo of press-era standardization? Hmm. That could be a nice closing analogy: today's \"a/b compare\" JSON, verdict bands, reject thresholds \u2014 echoes of print's standardized pages. But must be careful not to misrepresent them. The reference describes a methodology where ratio vs band -> verdicts. It's about GPU decode benchmarks on gfx1150. It is not history. Use only when relevant \u2014 could be relevant as a modern echo at the end. Keep it brief and clearly hedged.\n\nNeed 2500 words. Let's craft. Aim for 2400-2700 words. Need to ensure long. Structure in continuous prose, no headings maybe? \"Develop concrete examples and tradeoffs in continuous prose.\" So no headings; single flowing essay. Keep paragraphs.\n\nLet's write rich history with concrete details: Gutenberg 1450s; Mainz; Bible ~180-200 copies; Erasmus printed in 1516 Colloquies/Greek New Testament? Actually Erasmus's Greek New Testament 1516; Reformation 1520s-30s; Luther's 95 theses 1517 spread; printing presses' books; literacy",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 2007,
+    "completion_tokens": 512,
+    "total_tokens": 2519,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "depth1-2000-prose-1",
+  "mode": "on",
+  "diagnostic": "fixed-depth, unseeded, default sampler",
+  "acceptance": 0.558,
+  "counters_before": {
+    "draft_proposed_tokens": 193572.0,
+    "draft_accepted_inputs": 136460.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 194076.0,
+    "draft_accepted_inputs": 136741.0
+  },
+  "started": 1796228616.251246,
+  "request_sha256": "9c203f89eedd849f436d54b6f9a08d32c5dcb50297e9caf8bf955727eee62b0d",
+  "valid": true
+}

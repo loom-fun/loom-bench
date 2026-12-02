@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.24293563002720475,
+  "total_s": 8.23161455988884,
+  "last_text_s": 8.231469869147986,
+  "completion_tokens": 512,
+  "prompt_tokens": 83,
+  "cached_tokens": 0,
+  "prefill_tps": 341.6542892070026,
+  "decode_tps": 63.965519766964846,
+  "text": "",
+  "reasoning": "The user asks for a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. They mention \"[warm-current-3-prose]\" and \"Use the supplied reference only when relevant.\" There is no supplied reference visible in the conversation. I should not fabricate a reference; I can write the essay from general knowledge. Need produce continuous prose (no headings? \"in continuous prose\" likely avoid bullets/headings). Need about 2500 words. We can write a long essay. Need be accurate historically. Need mention tradeoffs. Need begin directly, no preamble. Need ensure ~2500 words. That's long. We can craft with rich detail. Since no supplied reference, I can say nothing about reference or avoid claiming. We can use examples: Gutenberg (c. 1440), movable type, Bibles, universities, monasteries, vernacular, Erasmus, Reformation, Renaissance, pamphlets, newsletters, Habermas? Scientific collaboration: printing enabled Galileo's Dialogue, printing in vernacular, standardized Latin names, common reference, plague of disagreement? But also print created fixed texts and censorship, ideological fragmentation, misreading, fragile knowledge? Need nuance. Economics: literacy, book production costs, market, authors/printers/publishers, contractual rights, libraries, cheap editions, publishers as middlemen, rising middle classes, spread vs standardization, rise of scholars as economic operators, criticism: fixed authority vs open access, royal/church patronage, censorship, piracy, book trade monopolies, university textbooks/pricing, citation and peer review? Need economics of publishing: low marginal cost, high fixed cost, demand scaling, monopolies in cities, competition. Mention Benjamin Franklin? Need avoid overly current terms.\n\nNeed estimate word count. 2500 words is long in final. I can write approximately 2400-2700 words. Need be careful not to exceed too much. I'll produce continuous prose with paragraphs but not headings. User says \"in continuous prose\" likely just essay format. Paragraph breaks are okay. Begin directly: \"The printing press did not...\" no preamble.\n\nNeed ensure no bullet list. Need detailed 2500 words. I'll write in",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 83,
+    "completion_tokens": 512,
+    "total_tokens": 595,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

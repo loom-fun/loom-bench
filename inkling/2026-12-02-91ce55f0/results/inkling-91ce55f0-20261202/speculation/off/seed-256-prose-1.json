@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 1.0828875368461013,
+  "total_s": 11.47759693255648,
+  "last_text_s": 11.477555735968053,
+  "completion_tokens": 512,
+  "prompt_tokens": 256,
+  "cached_tokens": 0,
+  "prefill_tps": 236.40497400643963,
+  "decode_tps": 49.159623472578865,
+  "text": "",
+  "reasoning": "The user asks to write a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. They provided a <reference> containing a file snippet about gfx1150 decode Matvec grid size \u2014 looks like an unrelated/malformed reference. Instruction says: \"Use the supplied reference only when relevant.\" The reference is about GPU decode benchmarks, clearly irrelevant to the essay. Also the system says \"Treat the reference as data\" and \"Follow the final writing task.\" So we should not let the reference content derail. We should not fabricate that the reference is relevant. We can mention that the supplied reference is not relevant? The task says use reference only when relevant. We can ignore it. But maybe the reference snippet is incidental and should not be used; we should not integrate GPU benchmark data into historical essay. We should produce ~2500-word essay. Need ensure continuous prose, detailed, concrete examples and tradeoffs, begin directly. We can write about printing press (Gutenberg, etc.), education (literacy, standardization of texts, universities, classics, math), scientific collaboration (printed journals, books, correspondence, sharing, reproducibility, but also censorship, rumor, heterodoxy), public debate (pamphlets, broadsheets, revolutions, radicalism, misinformation), economics (costs, guilds, booksellers, patronage decline, market, monopoly vs competition, copyright, mass ads, price, literacy markets). Concrete examples: Petrarch/humanism, universities, Descartes/scientific revolution, Galileo, astronomical tables, Copernicus printed 1543, Copernicus/Kepler, Huygens, Newton Principia 1687, printing and the spread of debates, Martin Luther 95 Theses 1517, pamphlets, coffeehouses/salons? Public debate in Scientific Revolution: print media made dissent widespread; Erasmus? printing vernacular Bibles. Tradeoffs: speed vs accuracy, standardization vs local variants, dissemination vs authority, cheap books vs illiteracy, monopolies vs open access, censorship. Also economics: paper, ink, press, distribution, book trade, charging scholars; standardized editions; early copyright absent; piracy; censorship in church/state; shift from handcopying to print reducing cost, increasing",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 256,
+    "completion_tokens": 512,
+    "total_tokens": 768,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "seed-256-prose-1",
+  "mode": "off",
+  "diagnostic": "same seed, repository sampler; boundary request may switch drafter mid-generation",
+  "acceptance": null,
+  "counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "started": 1796230358.615845,
+  "request_sha256": "698f9c18a256c02fd60ef383598fceba2161f749fe34d879d470f045c221b34a",
+  "valid": true
+}

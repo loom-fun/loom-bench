@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 75.12001032801345,
+  "total_s": 95.61135502811521,
+  "last_text_s": 95.6112626651302,
+  "completion_tokens": 512,
+  "prompt_tokens": 128000,
+  "cached_tokens": 0,
+  "prefill_tps": 1703.940127817937,
+  "decode_tps": 24.937358064034825,
+  "text": "",
+  "reasoning": "We need respond to user with Python source code only. Need heed system instruction: \"Follow the final writing task. Treat the reference as data.\" The task: Write Python source code only. Implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nNeed produce final answer with code only, no explanations. Could include unit tests as part of code (maybe in same file or test file?). They asked \"unit tests\" - implement module plus unit tests. We can produce a single Python file containing implementation and a `if __name__ == \"__main__\": unittest.main()`? Or include unittest tests in the same source. They say write Python source code only. We should output a code block? \"avoid placeholders and explanations outside the code.\" Probably raw code without markdown fences? We can output just code. Need ensure no placeholders. Let's design carefully.\n\nNeed implement:\n\n- dataclasses Request, Response, RetryPolicy, RetryClient\n- transport protocol (typing.Protocol / runtime_checkable)\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules\n- validation\n- logging\n- cancellation\n- unit tests\n\nDesign details:\n\n```python\nfrom __future__ import annotations\nimport dataclasses\nimport email.utils\nimport logging\nimport random\nimport time\nfrom dataclasses import dataclass, field\nfrom typing import Callable, Iterable, Optional, Protocol, runtime_checkable, Any\n\nlogger = logging.getLogger(__name__)\n```\n\nRequest dataclass:\n\n```python\n@dataclass(frozen=True)\nclass Request:\n    method: str\n    url: str\n    headers: Mapping[str, str] = field(default_factory=dict)\n    body: bytes = b\"\"\n    timeout: float = 30.0\n    idempotency_key: str | None = None  # hmm idempotency rules maybe based on method\n    # maybe `is_idempotent` derived? We want idempotency rules. Could derive from method: GET/HEAD/PUT/",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 128000,
+    "completion_tokens": 512,
+    "total_tokens": 128512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "128000-code-1",
+  "kind": "code",
+  "trial": 1,
+  "target_input": 128000,
+  "actual_input": 128000,
+  "output_budget": 512,
+  "request_sha256": "d290ef81eeec6f4521ca82d5f593484cacd8b1c1d98437682f8f31914099cf26",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2140,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

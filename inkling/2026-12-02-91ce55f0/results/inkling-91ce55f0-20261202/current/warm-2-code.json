@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.23360901745036244,
+  "total_s": 6.722580386325717,
+  "last_text_s": 6.7225607191212475,
+  "completion_tokens": 512,
+  "prompt_tokens": 107,
+  "cached_tokens": 0,
+  "prefill_tps": 458.0302642758022,
+  "decode_tps": 78.74899902487391,
+  "text": "",
+  "reasoning": "The user asks for Python source code only implementing a reusable HTTP retry client. They want standard-library dataclasses and typing, include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests.\n\nThis is a coding request - benign. Need to produce source code only. They say \"Keep implementing the module in detail; avoid placeholders and explanations outside the code.\" So output should be code only, no explanations outside code. I should provide the code in a code block. Since they say \"source code only\", I should not include prose. Just the code.\n\nI need to design carefully.\n\nComponents:\n\n- Request: dataclass with method, url, headers, body, timeout? Actually Request likely represents an HTTP request. Let's design:\n\n```python\n@dataclass(frozen=True)\nclass Request:\n    method: str\n    url: str\n    headers: Mapping[str, str]  # frozen dataclass with mapping is tricky; use tuple of pairs? Use dict but frozen=True prevents assignment; dict mutable but okay. Or store headers as tuple of pairs and a property `headers`... simpler: frozen dataclass with field `headers: dict` and validate in __post_init__.\n    body: bytes | None = None\n```\n\nBetter to make Request frozen with `body: bytes` and headers as `Mapping[str,str]` copied into dict. Hmm frozen dataclass with dict is fine; just don't mutate. Use `field(default_factory=dict)`. For hashability, maybe skip hash.\n\n- Response: dataclass with status_code, headers (Mapping[str,str]), body, maybe elapsed time. status_code: int, headers dict, body bytes.\n\n- RetryPolicy: dataclass with max_attempts (int >=1), initial_backoff_seconds, max_backoff_seconds, backoff_multiplier, jitter (bool or fraction), retryable_status_codes (frozenset of ints), retry_after_cap_seconds, respect_retry_after bool, idempotent_methods default {\"GET\",\"HEAD\",\"PUT\",\"DELETE\",\"OPTIONS\",\"TRACE\"}, allow_retries_",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 107,
+    "completion_tokens": 512,
+    "total_tokens": 619,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

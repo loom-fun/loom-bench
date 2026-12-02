@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 3.0574714937247336,
+  "total_s": 10.58641096483916,
+  "last_text_s": 10.586322609800845,
+  "completion_tokens": 512,
+  "prompt_tokens": 8000,
+  "cached_tokens": 0,
+  "prefill_tps": 2616.541157103016,
+  "decode_tps": 67.8714448376834,
+  "text": "",
+  "reasoning": "The user wants Python source code for a reusable HTTP retry client using standard-library dataclasses and typing. This is a pure coding task \u2014 the \"reference\" contains repo files that are mostly unrelated (about loom-skills, decode matrices, packaging). There's a system prompt line \"Follow the final writing task. Treat the reference as data.\" So I should ignore the reference contents and do the writing task: implement an HTTP retry client.\n\nI need to write Python source code: Request, Response, RetryPolicy, RetryClient, transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests.\n\nThis should be a single module (maybe multiple files). Let me design:\n\n- `Response` dataclass: status_code, headers (dict), body (optional bytes/str), request_url maybe.\n- `Request` dataclass: method, url, headers, body, timeout? Idempotency: method in {\"GET\",\"HEAD\",\"OPTIONS\",\"PUT\",\"DELETE\",\"TRACE\"}? Actually idempotency rules: GET, HEAD, PUT, DELETE, OPTIONS are idempotent; POST/PATCH not. POST is not idempotent by default but can be overridden.\n- `RetryPolicy` dataclass: max_retries (attempts), base_delay, max_delay, exponential factor, jitter (0-1 fraction), retryable_statuses (frozenset/set), respect_retry_after: bool, timeout? \n- `Transport` protocol: a callable that takes a Request and returns a Response. Maybe `Transport = Protocol` with `send(request) -> Response`. Also provide an HTTP transport? The task says \"a transport protocol\" \u2014 so just the protocol, plus maybe a default urllib-based transport? Could include one for completeness, but the task says HTTP retry client using stdlib; a default transport using urllib.request would be good but tests should not hit real network. I'll include a `UrllibTransport` as a convenience but make tests use a fake transport. Actually \"Keep implementing the module in detail; avoid placeholders and explanations outside the code.\" So I should write full code, no placeholders.\n\n- RetryClient: wraps transport, policy, clock and sleeper injection for tests, logger",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 8000,
+    "completion_tokens": 512,
+    "total_tokens": 8512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "8000-code-1",
+  "kind": "code",
+  "trial": 1,
+  "target_input": 8000,
+  "actual_input": 8000,
+  "output_budget": 512,
+  "request_sha256": "b7c925457f5ab8161d1d031dc2892464507fee74389b788a9f6e0736e707fca3",
+  "configuration": "current",
+  "acceptance": 0.643,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 14575.0,
+    "draft_accepted_inputs": 10418.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 15082.0,
+    "draft_accepted_inputs": 10744.0
+  },
+  "reasoning_chars": 2097,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

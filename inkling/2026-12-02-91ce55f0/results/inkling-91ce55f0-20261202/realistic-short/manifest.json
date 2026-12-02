@@ -1,0 +1,97 @@
+{
+  "revision": "91ce55f03d890a39896787e714807c0610d0d8fd",
+  "preset": "bench200k",
+  "tasks": [
+    {
+      "case_id": "256-support",
+      "family": "support",
+      "requested_input": 256,
+      "actual_input": 256,
+      "output_budget": 1024,
+      "background_chars": 41,
+      "request_sha256": "00828faf8d1f0ba0cae9c2f882e6e136397e1d3b45776fdf3e1663608fe3a6bb"
+    },
+    {
+      "case_id": "256-code",
+      "family": "code",
+      "requested_input": 256,
+      "actual_input": 255,
+      "output_budget": 1024,
+      "background_chars": 71,
+      "request_sha256": "a6fccacc4711c18104e60f5c7699f4fdea781ac2b9d499c0a533c28d47d6e57e"
+    },
+    {
+      "case_id": "256-release",
+      "family": "release",
+      "requested_input": 256,
+      "actual_input": 256,
+      "output_budget": 1024,
+      "background_chars": 56,
+      "request_sha256": "f4f4eaae252fdc748ffebdf6b8cddff947c3f19f8ef9f55c30d42bf019e55444"
+    },
+    {
+      "case_id": "1000-support",
+      "family": "support",
+      "requested_input": 1000,
+      "actual_input": 1000,
+      "output_budget": 1024,
+      "background_chars": 1802,
+      "request_sha256": "fa848a40ac1c6ef41f47fca889f3e643a5d61c9032ae68564fc32d158f7e26b9"
+    },
+    {
+      "case_id": "1000-code",
+      "family": "code",
+      "requested_input": 1000,
+      "actual_input": 1000,
+      "output_budget": 1024,
+      "background_chars": 1854,
+      "request_sha256": "f94c6797f3c574f0a8d28cdf5f50a649b0a8655b2564cb98fa816ebbd7936fcb"
+    },
+    {
+      "case_id": "1000-release",
+      "family": "release",
+      "requested_input": 1000,
+      "actual_input": 1000,
+      "output_budget": 1024,
+      "background_chars": 2308,
+      "request_sha256": "ecd4b58b14d659425b0b9433e0bb135751aa8be8c1e91305ea17dd5917d71a96"
+    },
+    {
+      "case_id": "2000-support",
+      "family": "support",
+      "requested_input": 2000,
+      "actual_input": 2000,
+      "output_budget": 1024,
+      "background_chars": 4481,
+      "request_sha256": "63c489a44ff7a13cf82d4f3940680112102e1ea357eafbf5c0a2457033c59e6a"
+    },
+    {
+      "case_id": "2000-code",
+      "family": "code",
+      "requested_input": 2000,
+      "actual_input": 2000,
+      "output_budget": 1024,
+      "background_chars": 4132,
+      "request_sha256": "b88b50197ab8cfcf053f63ac00acbf86436eb126a6b00c7c6e6238ef3e07c726"
+    },
+    {
+      "case_id": "2000-release",
+      "family": "release",
+      "requested_input": 2000,
+      "actual_input": 2000,
+      "output_budget": 1024,
+      "background_chars": 5036,
+      "request_sha256": "e57cea4a6a9c145bad60a57af562ae0e54a1012ae7de39d0e1244786eb408ee2"
+    }
+  ],
+  "corpus_files": 627,
+  "corpus_chars": 5836312,
+  "description": "Distinct local source/docs plus clearly labelled realistic case fixtures. Evidence placed near start, middle and end. No repeated-document padding.",
+  "sampling_mode": "repository-default",
+  "sampling_defaults": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+  }
+}

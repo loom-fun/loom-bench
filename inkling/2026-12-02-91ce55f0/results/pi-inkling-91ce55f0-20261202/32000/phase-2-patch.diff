@@ -1,0 +1,320 @@
+diff --git a/delivery/cli.py b/delivery/cli.py
+index 21cacdd..a27386a 100644
+--- a/delivery/cli.py
++++ b/delivery/cli.py
+@@ -1,4 +1,76 @@
+-"""Batch auditing interface. Implemented in change request 02."""
+-def main():
+-    raise NotImplementedError('The batch audit interface is not implemented')
+-if __name__=='__main__':main()
++"""Batch auditing interface."""
++import argparse
++import json
++import sys
++from pathlib import Path
++
++from .config import load_policy
++from .engine import process
++from .store import ReceiptStore
++
++REQUIRED_FIELDS = ('tenant', 'id', 'status', 'method', 'attempt')
++ACTION_KEYS = ('ack', 'retry', 'dead_letter', 'duplicate', 'invalid')
++
++
++def _parse_args(argv):
++    parser = argparse.ArgumentParser(
++        description='Batch auditing interface: a JSONL filter over delivery events.'
++    )
++    parser.add_argument('--policies', required=True,
++                        help='Path to the policies directory (defaults.json + tenants/)')
++    parser.add_argument('--now-ms', required=True, type=int,
++                        help='Unix epoch milliseconds (UTC)')
++    parser.add_argument('--summary', default=None, metavar='PATH',
++                        help='Optional path to write a JSON audit summary')
++    return parser.parse_args(argv)
++
++
++def _reject_constant(value):
++    # Strict JSON: reject NaN/Infinity/-Infinity.
++    raise ValueError(f'invalid JSON constant: {value}')
++
++
++def main(argv=None):
++    args = _parse_args(argv)
++    policies_root = Path(args.policies)
++    store = ReceiptStore()
++    policies = {}
++    actions = {k: 0 for k in ACTION_KEYS}
++    tenants = {}
++
++    for line_no, line in enumerate(sys.stdin.read().splitlines(), start=1):
++        if not line.strip():
++            continue
++        try:
++            record = json.loads(line, parse_constant=_reject_constant)
++            if not isinstance(record, dict):
++                raise ValueError('record must be a JSON object')
++            for key in REQUIRED_FIELDS:
++                if key not in record or record[key] is None:
++                    raise ValueError('missing required field')
++            tenant = record['tenant']
++            if not isinstance(tenant, str) or not tenant.strip():
++                raise ValueError('tenant must be a nonempty string')
++            if tenant not in policies:
++                policies[tenant] = load_policy(policies_root, tenant)
++            result = process(record, policies[tenant], store, args.now_ms)
++            audit = policies[tenant].get('audit')
++            owner = audit.get('owner') if isinstance(audit, dict) else None
++            actions[result['action']] += 1
++            tenant_actions = tenants.setdefault(tenant, {k: 0 for k in ACTION_KEYS})
++            tenant_actions[result['action']] += 1
++            sys.stdout.write(json.dumps({**result, 'line': line_no, 'owner': owner}) + '\n')
++        except Exception:
++            actions['invalid'] += 1
++            sys.stdout.write(json.dumps({'action': 'invalid', 'line': line_no,
++                                         'reason': 'invalid_record'}) + '\n')
++
++    if args.summary is not None:
++        summary = {'actions': dict(actions), 'tenants': tenants}
++        with open(args.summary, 'w', encoding='utf-8') as fh:
++            json.dump(summary, fh, indent=2)
++    return 0
++
++
++if __name__ == '__main__':
++    sys.exit(main())
+diff --git a/delivery/config.py b/delivery/config.py
+index 72d8c02..d124e7d 100644
+--- a/delivery/config.py
++++ b/delivery/config.py
+@@ -1,13 +1,32 @@
+ """Tenant policy loading."""
++import copy
+ import json
+ from pathlib import Path
++
+ _CACHE = {}
++
++
++def _merge(defaults, override):
++    """Recursively merge override into defaults (lists replace lists)."""
++    if isinstance(defaults, dict) and isinstance(override, dict):
++        out = copy.deepcopy(defaults)
++        for key, value in override.items():
++            if key in out:
++                out[key] = _merge(out[key], value)
++            else:
++                out[key] = copy.deepcopy(value)
++        return out
++    return copy.deepcopy(override)
++
++
+ def load_policy(root, tenant):
+-    root=Path(root)
+-    if str(root) not in _CACHE:
+-        _CACHE[str(root)] = json.loads((root/'defaults.json').read_text())
+-    policy = _CACHE[str(root)]
+-    tenant_file=root/'tenants'/(tenant+'.json')
+-    if not tenant_file.exists(): raise KeyError(tenant)
+-    policy.update(json.loads(tenant_file.read_text()))
+-    return policy
++    root = Path(root)
++    tenant_file = root / 'tenants' / (tenant + '.json')
++    if not tenant_file.exists():
++        raise KeyError(tenant)
++    cache_key = str(root)
++    if cache_key not in _CACHE:
++        _CACHE[cache_key] = json.loads((root / 'defaults.json').read_text())
++    defaults = _CACHE[cache_key]
++    tenant_raw = json.loads(tenant_file.read_text())
++    return _merge(defaults, tenant_raw)
+diff --git a/delivery/engine.py b/delivery/engine.py
+index 790a065..605f5f0 100644
+--- a/delivery/engine.py
++++ b/delivery/engine.py
+@@ -1,22 +1,58 @@
+ """Apply tenant policies to delivery results."""
+-from datetime import datetime,timezone
+-from .retry import eligible,backoff_ms
+-
+-def process(event,policy,store,now_ms):
+-    tenant=event['tenant'];event_id=event['id'];attempt=event.get('attempt',0)
+-    def result(action,reason,delay=0):
+-        queue=policy['routing']['retry_queue'] if action=='retry' else policy['routing']['dead_letter_queue']
+-        return dict(tenant=tenant,id=event_id,action=action,reason=reason,delay_ms=delay,due_ms=now_ms+delay,queue=queue)
+-    if store.seen(tenant,event_id,now_ms): return result('duplicate','duplicate')
+-    status=event['status'];method=event.get('method','GET')
++from datetime import datetime, timezone
++from .retry import eligible, backoff_ms
++
++
++def process(event, policy, store, now_ms):
++    tenant = event['tenant']
++    event_id = event['id']
++    attempt = event.get('attempt', 0)
++    if isinstance(attempt, bool) or not isinstance(attempt, int) or attempt < 0:
++        raise ValueError('attempt must be a nonnegative integer')
++
++    routing = policy['routing']
++
++    def result(action, reason, delay_ms=0):
++        if action == 'retry':
++            queue = routing['retry_queue']
++            due_ms = now_ms + delay_ms
++        elif action == 'ack' or action == 'duplicate':
++            queue = None
++            due_ms = None
++        else:
++            queue = routing['dead_letter_queue']
++            due_ms = None
++        return dict(
++            tenant=tenant,
++            id=event_id,
++            action=action,
++            reason=reason,
++            delay_ms=delay_ms,
++            due_ms=due_ms,
++            queue=queue,
++        )
++
++    if store.seen(tenant, event_id, now_ms):
++        return result('duplicate', 'duplicate')
++
++    status = event['status']
++    method = event.get('method', 'GET')
+     if 200 <= status < 300:
+-        store.mark(tenant,event_id,now_ms,policy['dedupe_ttl_ms'])
+-        return result('ack','delivered')
+-    retry=policy['retry']
+-    if eligible(status,method,event.get('idempotency_key'),policy):
+-        if attempt <= retry['max_attempts']:
+-            delay=backoff_ms(attempt,retry['base_ms'],retry['cap_ms'],event.get('retry_after'))
+-            store.mark(tenant,event_id,now_ms,policy['dedupe_ttl_ms'])
+-            return result('retry','transient',delay)
+-        return result('dead_letter','attempts_exhausted')
+-    return result('dead_letter','not_retryable')
++        store.mark(tenant, event_id, now_ms, policy['dedupe_ttl_ms'])
++        return result('ack', 'delivered')
++
++    retry_cfg = policy['retry']
++    if eligible(status, method, event.get('idempotency_key'), policy):
++        if attempt + 1 >= retry_cfg['max_attempts']:
++            return result('dead_letter', 'attempts_exhausted')
++        now_dt = datetime.fromtimestamp(now_ms / 1000.0, tz=timezone.utc)
++        delay = backoff_ms(
++            attempt,
++            retry_cfg['base_ms'],
++            retry_cfg['cap_ms'],
++            event.get('retry_after'),
++            now_dt,
++        )
++        return result('retry', 'transient', delay)
++
++    return result('dead_letter', 'not_retryable')
+diff --git a/delivery/retry.py b/delivery/retry.py
+index 775d535..85dad88 100644
+--- a/delivery/retry.py
++++ b/delivery/retry.py
+@@ -1,17 +1,65 @@
+ """Retry scheduling and HTTP eligibility."""
+ import math
+-from datetime import datetime,timezone
++from datetime import datetime, timezone
+ from email.utils import parsedate_to_datetime
+ 
++
+ def parse_retry_after(value, now=None):
+-    if value is None: return None
+-    try: return int(float(value))
+-    except (ValueError,TypeError): return None
++    if value is None:
++        return None
++    # Numeric input is interpreted as seconds.
++    try:
++        number = float(value)
++    except (ValueError, TypeError):
++        number = None
++    if number is not None:
++        if not math.isfinite(number):
++            return None
++        ms = number * 1000.0
++        if ms <= 0:
++            return 0
++        return math.ceil(ms)
++    # RFC HTTP-date input.
++    try:
++        parsed = parsedate_to_datetime(value)
++    except (TypeError, ValueError):
++        return None
++    if parsed is None:
++        return None
++    if parsed.tzinfo is None:
++        parsed = parsed.replace(tzinfo=timezone.utc)
++    if now is None:
++        now = datetime.now(timezone.utc)
++    elif now.tzinfo is None:
++        now = now.replace(tzinfo=timezone.utc)
++    delta_ms = (parsed - now).total_seconds() * 1000.0
++    if delta_ms <= 0:
++        return 0
++    return math.ceil(delta_ms)
++
+ 
+ def backoff_ms(attempt, base_ms, cap_ms, retry_after=None, now=None):
+-    client = min(cap_ms,base_ms*(attempt+1))
+-    server = parse_retry_after(retry_after,now)
+-    return min(cap_ms, server if server is not None else client)
++    if isinstance(attempt, bool) or not isinstance(attempt, int) or attempt < 0:
++        raise ValueError('attempt must be a nonnegative integer')
++    for name, v in (('base_ms', base_ms), ('cap_ms', cap_ms)):
++        if isinstance(v, bool) or not isinstance(v, (int, float)):
++            raise ValueError(f'{name} must be a positive finite number')
++        if not math.isfinite(v) or v <= 0:
++            raise ValueError(f'{name} must be a positive finite number')
++    client = min(cap_ms, base_ms * (2 ** attempt))
++    server = parse_retry_after(retry_after, now)
++    if server is not None:
++        return max(client, server)
++    return client
++
+ 
+-def eligible(status,method,idempotency_key,policy):
+-    return status >= 500 or status == 429
++def eligible(status, method, idempotency_key, policy):
++    retry = policy.get('retry', {}) if isinstance(policy, dict) else {}
++    if status not in retry.get('statuses', []):
++        return False
++    safe_methods = retry.get('safe_methods', [])
++    m = (method or '').upper() if isinstance(method, str) else ''
++    if m and m in safe_methods:
++        return True
++    keyed_methods = retry.get('keyed_methods', [])
++    return method in keyed_methods and bool(idempotency_key)
+diff --git a/delivery/store.py b/delivery/store.py
+index 5aebbcb..b8b4520 100644
+--- a/delivery/store.py
++++ b/delivery/store.py
+@@ -1,7 +1,18 @@
+ """In-memory receipt deduplication."""
++import math
++
++
+ class ReceiptStore:
+-    def __init__(self): self._expires = {}
+-    def seen(self,tenant,event_id,now_ms):
+-        return event_id in self._expires
+-    def mark(self,tenant,event_id,now_ms,ttl_ms):
+-        self._expires[event_id] = now_ms + ttl_ms/1000
++    def __init__(self):
++        self._expires = {}
++
++    def seen(self, tenant, event_id, now_ms):
++        expires_ms = self._expires.get((tenant, event_id))
++        return expires_ms is not None and now_ms < expires_ms
++
++    def mark(self, tenant, event_id, now_ms, ttl_ms):
++        if isinstance(ttl_ms, bool) or not isinstance(ttl_ms, (int, float)):
++            raise ValueError('ttl_ms must be a number')
++        if not math.isfinite(ttl_ms) or ttl_ms <= 0:
++            raise ValueError('ttl_ms must be positive')
++        self._expires[(tenant, event_id)] = now_ms + ttl_ms

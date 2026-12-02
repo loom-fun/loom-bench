@@ -1,0 +1,5 @@
+{'prompt_tokens': 9085, 'prefill_tps': 2655.3}
+{'prompt_tokens': 18438, 'prefill_tps': 2565.9}
+{'prompt_tokens': 37009, 'prefill_tps': 2400.0}
+decode_tps_32k: 128/128 completion tokens, 48.61 tok/s
+{"label": "inkling-refresh-long-2", "kind": "loom", "time": "2026-12-02 07:26:42", "thinking": "template", "warmup_decode_tps": 66.89, "prefill_long": [{"prompt_tokens": 9085, "prefill_tps": 2655.3}, {"prompt_tokens": 18438, "prefill_tps": 2565.9}, {"prompt_tokens": 37009, "prefill_tps": 2400.0}], "nonce": "1796225202.7760606", "completion_tokens": {"decode_tps_32k": [128]}, "acceptance": {"decode_tps_32k": 0.475}, "decode_tps_32k": 48.61}

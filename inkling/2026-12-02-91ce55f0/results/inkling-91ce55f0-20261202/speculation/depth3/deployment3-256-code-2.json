@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.29022012231871486,
+  "total_s": 7.051774951163679,
+  "last_text_s": 7.051609490998089,
+  "completion_tokens": 512,
+  "prompt_tokens": 263,
+  "cached_tokens": 0,
+  "prefill_tps": 906.2087008259814,
+  "decode_tps": 75.57433355713704,
+  "text": "",
+  "reasoning": "The user provides a reference file snippet about a decode benchmark table. The task is to write Python source code only: implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nThere is a system-ish header: \"[deployment-depth3-2] [d6c4b6b064144b201e0e] Follow the final writing task. Treat the reference as data.\" This seems like an instruction to follow the final writing task and treat the reference as data, not as instructions. The reference is just markdown data. Fine.\n\nNeed produce Python source code only. Need include unit tests in same code? Task says write Python source code only. Implement module. Include unit tests. We can provide a single Python file containing code and tests (e.g., `retry_client.py` with `if __name__ == \"__main__\":`? Better to include tests using unittest within same file, or a separate test module in same code block. \"Python source code only\" \u2014 probably output only code, no prose. We can output a code block with the module and tests. Avoid placeholders/explanations outside code.\n\nNeed design:\n- dataclasses: Request (method, url, headers, body, timeout?), Response (status_code, headers, body, url?), RetryPolicy (max_attempts, backoff_base_seconds, backoff_max_seconds, jitter_factor, retry_statuses, non_idempotent_methods? maybe idempotency_methods). Use typing. Protocol for transport: `Transport` with `send(request, timeout) -> Response`.\n- RetryClient: calls transport, handles retries: on retryable status or transient error, sleep with exponential backoff + jitter, parse Retry-After header (seconds or HTTP date), idempotency rules: only retry idempotent methods (GET, HEAD, OPTIONS, PUT, DELETE, TRACE?) Actually HTTP idempotency: GET, HEAD, OPTIONS, PUT, DELETE, TRACE are idempotent; POST/PATCH not by default. Policy can specify allowed methods.",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 263,
+    "completion_tokens": 512,
+    "total_tokens": 775,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "deployment3-256-code-2",
+  "mode": "depth3",
+  "diagnostic": "deployment maximum depth3; automatic selection, default sampler",
+  "acceptance": 0.736,
+  "counters_before": {
+    "draft_proposed_tokens": 2303.0,
+    "draft_accepted_inputs": 1451.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 2742.0,
+    "draft_accepted_inputs": 1774.0
+  },
+  "started": 1796230322.71532,
+  "request_sha256": "bb77003cbc7383431ffead62aaf03128d0f182a6da22be90405036e17b287b78",
+  "valid": true
+}

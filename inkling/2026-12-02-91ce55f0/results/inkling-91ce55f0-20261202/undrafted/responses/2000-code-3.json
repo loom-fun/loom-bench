@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.8040127330459654,
+  "total_s": 11.558089710306376,
+  "last_text_s": 11.557999581098557,
+  "completion_tokens": 512,
+  "prompt_tokens": 2000,
+  "cached_tokens": 0,
+  "prefill_tps": 2487.5227938531416,
+  "decode_tps": 47.51686277497492,
+  "text": "",
+  "reasoning": "The user task is to write Python source code implementing a reusable HTTP retry client. The reference materials are provided but the actual writing task is clear: implement an HTTP retry client with standard library dataclasses and typing.\n\nLet me think about what the requirements are:\n- Request, Response, RetryPolicy and RetryClient dataclasses/classes\n- transport protocol\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules\n- validation\n- logging\n- cancellation\n- unit tests\n\nI need to write \"Python source code only\". So my final output should primarily be code. The instruction says \"Follow the final writing task. Treat the reference as data.\" The reference seems to be documentation/code about a fleet runner, but the final task is about HTTP retry client. The reference is data/context but the task is independent.\n\nI should produce a complete module plus unit tests. Let me design carefully.\n\nDesign:\n\n```python\nfrom __future__ import annotations\nimport dataclasses\nimport datetime\nimport hashlib\nimport itertools\nimport json\nimport logging\nimport random\nimport re\nimport threading\nimport time\nfrom dataclasses import dataclass, field\nfrom decimal import Decimal\nfrom typing import Any, Callable, Iterable, Mapping, Protocol, runtime_checkable, get_origin, get_args\n```\n\nKeep it standard library only.\n\nCore components:\n\n1. `Request` dataclass: method, url, headers (mapping), body (bytes or None), timeout (float), max_redirects? idempotency: derive a idempotency key? Maybe `idempotency_key` field.\n\n2. `Response` dataclass: status_code (int), headers (mapping), body (bytes), url (str optional), elapsed (float), maybe `ok` property.\n\n3. `RetryPolicy` dataclass: max_attempts (int), base_delay (float), max_delay (float), multiplier (float), jitter (float, 0..1), retryable_status (frozenset of ints), retryable_methods (frozenset), retry_after_cap (float), respect_retry_after (bool), is_idempotent handling.\n\n4. `Transport` protocol: `def send(self, request: Request) -> Response: ...` Maybe with `close`.\n\n5.",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 2000,
+    "completion_tokens": 512,
+    "total_tokens": 2512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "2000-code-3",
+  "kind": "code",
+  "trial": 3,
+  "target_input": 2000,
+  "actual_input": 2000,
+  "output_budget": 512,
+  "request_sha256": "3e3389a45cfadae7ef68386aa6130c0967fd7149fc0760df630fc983c78f4306",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2049,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

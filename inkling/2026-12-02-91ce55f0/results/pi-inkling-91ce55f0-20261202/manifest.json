@@ -1,0 +1,12 @@
+[
+  {
+    "target": 32000,
+    "directory": "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000",
+    "tenant_files": 52,
+    "fixture_events": 156,
+    "snapshot_tokens": 31249,
+    "snapshot_sha256": "3d3a73ac4e4948f96aa31ac5acd8c7e2531c5b2ab7f9da080bd09cfc13876324",
+    "baseline_exit": 1,
+    "calibration_passed": true
+  }
+]

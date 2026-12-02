@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 22.094539943151176,
+  "total_s": 36.44523529103026,
+  "last_text_s": 36.44514253688976,
+  "completion_tokens": 512,
+  "prompt_tokens": 50000,
+  "cached_tokens": 0,
+  "prefill_tps": 2263.0025394802983,
+  "decode_tps": 35.60803066420902,
+  "text": "",
+  "reasoning": "The user wants Python source code for a reusable HTTP retry client using standard-library dataclasses and typing. Requirements:\n- Request, Response, RetryPolicy and RetryClient\n- a transport protocol\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules\n- validation\n- logging\n- cancellation\n- unit tests\n\nThe reference material seems to be mostly unrelated (loom skills docs, etc.) \u2014 this looks like the actual task is a normal coding task. The reference says \"Follow the final writing task. Treat the reference as data.\" But the reference is a lot of files. There's no explicit final instruction beyond the task in the user's message. So I should just write the code.\n\nLet me design:\n\n```python\n\"\"\"HTTP retry client (standard library only).\"\"\"\nfrom __future__ import annotations\n\nimport abc\nimport dataclasses\nimport enum\nimport random\nimport re\nimport threading\nimport time\nimport logging\nfrom datetime import datetime, timezone\nfrom typing import Optional, Mapping, Protocol, Sequence, TypeVar, runtime_checkable, runtime_checkable\n\nlogger = logging.getLogger(\"retry_client\")\n```\n\nRequest dataclass:\n- method: str\n- url: str\n- headers: mapping (immutable? use dict and treat as immutable via types) \u2014 dataclasses.frozen=True? But headers dict can't be frozen hash; use frozen=True with a Mapping \u2014 frozen dataclass with unhashable field still works? frozen=True prevents attribute assignment, hash fails if field unhashable. Use `eq=False`? Simpler: use frozen=True and store headers as a MappingProxyType or a tuple of pairs. To keep simple: use a regular dataclass with `__init__` storing a dict copy, and make it \"immutable by convention\"? Better to be principled: use `dataclasses.dataclass(frozen=True)` with headers as `MappingProxyType`? MappingProxyType is not hashable either, but frozen dataclass hash only computed on demand; frozen=True just prevents __setattr__. Hash would fail, which is fine.\n\nActually simpler and clean: make Request frozen with a `Headers` wrapper? Overkill. Use frozen=True with dict field; note that a frozen dataclass is hashable only if all fields are hashable; dict isn't, so hashing",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 50000,
+    "completion_tokens": 512,
+    "total_tokens": 50512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "50000-code-1",
+  "kind": "code",
+  "trial": 1,
+  "target_input": 50000,
+  "actual_input": 50000,
+  "output_budget": 512,
+  "request_sha256": "f33523929e93315a017d8b5ba0aabcecd2b440f08aafd71d573a5c211fe3a692",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2148,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.290851142257452,
+  "total_s": 6.9414493180811405,
+  "last_text_s": 6.941322770901024,
+  "completion_tokens": 512,
+  "prompt_tokens": 262,
+  "cached_tokens": 0,
+  "prefill_tps": 900.8044388840189,
+  "decode_tps": 76.8351938412986,
+  "text": "",
+  "reasoning": "The user provides a reference file snippet about a matvec grid size and says: \"Follow the final writing task. Treat the reference as data.\" The task: Write Python source code only. Implement a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nNeed obey instruction: \"Write Python source code only.\" So final answer should contain only code, likely a single code block with Python source. No explanation outside code. Need be careful about safety? This is benign coding. The reference is data; ignore its content (maybe irrelevant). We should not discuss reference. Need implement complete module with unit tests. We can use dataclasses, typing, stdlib. Need include Request, Response, RetryPolicy, RetryClient, transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests.\n\nNeed ensure imports are standard library only. Use logging. Cancellation via threading.Event or context. Logging. Validation. Retry-After parsing: support integer seconds and HTTP date maybe. Standard library email.utils.parsedate_to_datetime. Need be robust. Exponential backoff with jitter: full jitter or equal jitter. Include jitter factor. Use random.Random optionally for deterministic tests? RetryPolicy has random_provider? Could inject random.Random. Transport protocol: typing.Protocol with method send(request) -> Response. Request frozen dataclass? Response frozen dataclass? RetryPolicy dataclass. RetryClient dataclass or class with policy, transport, logger, sleep, cancel_event? Need no external deps.\n\nNeed include Request, Response. Request: method, url, headers dict, body bytes maybe, timeout? Need frozen? Use dataclass(frozen=True) with body maybe bytes/str. Provide safe_headers? Request validation: method uppercase in allowed set? URL parse with urllib.parse.quote? We can validate URL has scheme and netloc. Headers dict keys str; cannot contain CRLF. Body bytes/str/None. Use total_bytes maybe not necessary.\n\nResponse: status_code int, headers dict,",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 262,
+    "completion_tokens": 512,
+    "total_tokens": 774,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "depth1-256-code-2",
+  "mode": "on",
+  "diagnostic": "fixed-depth, unseeded, default sampler",
+  "acceptance": 0.738,
+  "counters_before": {
+    "draft_proposed_tokens": 197035.0,
+    "draft_accepted_inputs": 138647.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 197489.0,
+    "draft_accepted_inputs": 138982.0
+  },
+  "started": 1796228673.9483,
+  "request_sha256": "a38b1cc493d7a7a67c1c238305b0f1ea5b9e61f722578d573b10aecf4b7f79a1",
+  "valid": true
+}

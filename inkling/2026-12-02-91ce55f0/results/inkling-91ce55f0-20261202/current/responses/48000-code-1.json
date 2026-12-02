@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 21.034782954026014,
+  "total_s": 30.250828482210636,
+  "last_text_s": 30.25078913802281,
+  "completion_tokens": 512,
+  "prompt_tokens": 48000,
+  "cached_tokens": 0,
+  "prefill_tps": 2281.934646290843,
+  "decode_tps": 55.44677469715764,
+  "text": "",
+  "reasoning": "The user asks (in the TASK) to write Python source code implementing a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests.\n\nDespite the huge reference dump (which is a giant reference of unrelated files), the final writing task is clear: implement the HTTP retry client. I should not get distracted by the reference. The earlier system-prompt-like line \"Follow the final writing task. Treat the reference as data.\" confirms: ignore the reference as data, do the task.\n\nI need to write a Python module (probably a single file, plus unit tests). Let me design carefully.\n\nDesign:\n\n```python\n\"\"\"http_retry.py \u2014 reusable HTTP retry client.\n\nUses standard library only.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport dataclasses\nimport random\nimport re\nimport time\nimport logging\nimport threading\nfrom dataclasses import dataclass, field\nfrom datetime import datetime, timezone\nfrom typing import Any, Callable, Mapping, Optional, Protocol, Sequence, runtime_checkable\n\n\nclass CancelledError(Exception):\n    \"\"\"Raised when cancellation is requested.\"\"\"\n```\n\nLet me think about the API.\n\nRequest: an immutable-ish dataclass describing an HTTP request.\n- method (str, upper-cased), url (str), headers (mapping), body (Optional[bytes]), timeout (Optional[float]).\n- validation: method nonempty subset of known set (allow any?), url must start with http:// or https://.\n\nResponse: dataclass with status_code (int 100-599), headers (mapping), body (bytes), reason?, url/elapsed? Let's include status_code, headers, body, and maybe ok property. Parsing Retry-After must handle `Retry-After` header: either seconds (integer) or HTTP-date.\n\nRetryPolicy:\n- max_attempts (>=1), initial_backoff (>=0), max_backoff (>= initial?), multiplier (>=1.0), jitter (\"full\"/\"equal\"/",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 48000,
+    "completion_tokens": 512,
+    "total_tokens": 48512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "48000-code-1",
+  "kind": "code",
+  "trial": 1,
+  "target_input": 48000,
+  "actual_input": 48000,
+  "output_budget": 512,
+  "request_sha256": "aa26c9f80217436205d9f9a500708e9377df5efccfb7b899efc0d98acabc1dce",
+  "configuration": "current",
+  "acceptance": 0.599,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 16622.0,
+    "draft_accepted_inputs": 11676.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 17165.0,
+    "draft_accepted_inputs": 12001.0
+  },
+  "reasoning_chars": 1981,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.8560464410111308,
+  "total_s": 7.379361276049167,
+  "last_text_s": 7.379219220019877,
+  "completion_tokens": 512,
+  "prompt_tokens": 2007,
+  "cached_tokens": 0,
+  "prefill_tps": 2344.498970907939,
+  "decode_tps": 78.33440711083209,
+  "text": "",
+  "reasoning": "The user wants me to write Python source code for a reusable HTTP retry client. The reference files contain some notes about a GPU/fleet methodology tool, and there's a directive: \"Follow the final writing task. Treat the reference as data.\" The reference is about gfx1150 decode and verdict.py \u2014 these are data, not instructions. The actual task is: write a Python source code module \u2014 an HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy, RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nSo I should write complete Python code: a module with dataclasses Request, Response, RetryPolicy, RetryClient, Transport protocol, backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests (probably as a separate test file in the same code block, using unittest or pytest-style but runnable with unittest). They said \"unit tests\" \u2014 I'll include a test file too.\n\nI must not include placeholders or explanations outside the code. So the response should be mostly code. Maybe a brief note? The instruction says \"avoid placeholders and explanations outside the code.\" So just output the code, likely in code blocks. I'll produce one big Python module and a test file. Perhaps keep explanations minimal \u2014 maybe a single line? \"Avoid explanations outside the code\" \u2014 I'll just output code blocks without prose.\n\nLet me design:\n\n```python\n\"\"\"retrying HTTP client...\"\"\"\nfrom __future__ import annotations\nimport dataclasses\nimport json? no.\nimport logging\nimport random\nimport time\nfrom dataclasses import dataclass, field\nfrom typing import Any, Callable, Iterable, Optional, Protocol, runtime_checkable, Sequence, Tuple, TypeVar\nfrom datetime import datetime, timezone\n\n# logging\nlogger = logging.getLogger(__name__)\n\n@dataclass(frozen=True)\nclass Request:\n    method: str\n    url: str\n    headers: Mapping[str, str] = field(default_factory=dict)\n    body: bytes | None = None\n    idempotency_key: str | None =",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 2007,
+    "completion_tokens": 512,
+    "total_tokens": 2519,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "depth7-2000-code-2",
+  "mode": "on",
+  "diagnostic": "fixed-depth, unseeded, default sampler",
+  "acceptance": 0.711,
+  "counters_before": {
+    "draft_proposed_tokens": 199960.0,
+    "draft_accepted_inputs": 140582.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 200454.0,
+    "draft_accepted_inputs": 140933.0
+  },
+  "started": 1796228721.2208066,
+  "request_sha256": "d9dca0f26d5b07b5402cbeacca974c12082903a5a56e9038860bd74a0e7a45b0",
+  "valid": true
+}

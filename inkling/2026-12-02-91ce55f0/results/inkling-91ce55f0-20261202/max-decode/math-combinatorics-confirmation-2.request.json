@@ -1,0 +1,18 @@
+{
+  "model": "Inkling-2-Mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "[maxdecode-math-combinatorics-2-confirmation] Complete the requested task carefully and in detail."
+    },
+    {
+      "role": "user",
+      "content": "Prove the Catalan-number formula by both the reflection principle and generating functions. Derive the recurrence, solve the quadratic generating-function equation, extract coefficients step by step, and compute C_0 through C_10 with checks. Explain the bijections to binary trees and balanced parentheses."
+    }
+  ],
+  "max_tokens": 8192,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "version": "0.3.0",
+  "loom": {
+    "catalog": "github:ROCm/hrx-loom-library@v0.3.0"
+  }
+}

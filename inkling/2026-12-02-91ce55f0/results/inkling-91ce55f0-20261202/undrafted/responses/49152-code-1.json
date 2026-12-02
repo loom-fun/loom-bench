@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 21.822175211273134,
+  "total_s": 36.135392640251666,
+  "last_text_s": 36.135304605122656,
+  "completion_tokens": 512,
+  "prompt_tokens": 49152,
+  "cached_tokens": 0,
+  "prefill_tps": 2252.387744307384,
+  "decode_tps": 35.70126720533356,
+  "text": "",
+  "reasoning": "We need respond to user task. Need implement reusable HTTP retry client using stdlib dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nWe need produce Python source code only. Need infer expected format. User references a huge reference but task is standalone. We should output code only, presumably a Python module and maybe tests in same. \"Write Python source code only\" and \"include ... and unit tests\" suggests provide a self-contained module with unit tests maybe in same file? Could produce a module `http_retry.py` plus a test file? But \"Python source code only\" likely wants just code, no prose. We can include both code and tests in one Python source file? Tests use unittest. They said \"unit tests\"; could include `if __name__ == \"__main__\": unittest.main()` in the same file. Need avoid placeholders.\n\nNeed design carefully. Let's plan thoroughly.\n\nRequirements:\n- standard-library dataclasses and typing.\n- Request, Response, RetryPolicy, RetryClient, a transport protocol.\n- exponential backoff with jitter\n- Retry-After parsing\n- idempotency rules\n- validation\n- logging\n- cancellation\n- unit tests\n\nNeed design with stdlib only. Could use dataclasses for Request and Response. RetryClient uses a transport callable protocol: maybe `Protocol` with method `send(request: Request) -> Response`. Request includes method, url, headers, body, timeout? Response includes status_code, headers, body, etc.\n\nNeed include cancellation: maybe `cancel: threading.Event` or Callable[[], bool] passed to RetryClient. Use `should_cancel` callable. Tests use events.\n\nNeed validation of request: method uppercase, URL nonempty, maybe validate method and scheme? Keep stdlib. Could parse URL via urllib.parse. Validate RetryPolicy: attempts >=1, base_delay >=0, max_delay >= base_delay maybe, max_jitter? jitter_ratio? retryable statuses? retry callable? Idempotency rules: Retry-After parsing: seconds or HTTP-",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 49152,
+    "completion_tokens": 512,
+    "total_tokens": 49664,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "49152-code-1",
+  "kind": "code",
+  "trial": 1,
+  "target_input": 49152,
+  "actual_input": 49152,
+  "output_budget": 512,
+  "request_sha256": "dbdb33b255ec46ca11146716ff7cb1635e639dcf23f3bd53c1ac6648ee99077d",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2179,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

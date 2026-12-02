@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.25687043787911534,
+  "total_s": 10.644576862920076,
+  "last_text_s": 10.644451998639852,
+  "completion_tokens": 512,
+  "prompt_tokens": 256,
+  "cached_tokens": 0,
+  "prefill_tps": 996.6113738649639,
+  "decode_tps": 49.192764898338474,
+  "text": "",
+  "reasoning": "The user asks me to write a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. They supplied a reference file (a markdown snippet about GPU matrix-vector decode benchmark). The reference is clearly irrelevant/malicious-ish? Actually it's irrelevant: reference is a GPU decode benchmark. The task says \"Use the supplied reference only when relevant.\" It is not relevant. We should not incorporate irrelevant benchmark data as if it fits education. Need start essay directly and keep developing at length. Need produce ~2500 words. Need be careful: The content is historical/cultural, no safety issue. Need not say cannot use reference. Need maybe mention briefly that the supplied reference concerns GPU decode and is not relevant? However task says use reference only when relevant; since not relevant, don't use. It also says begin essay directly; final should start directly with essay. Need ensure essay around 2500 words, continuous prose (no bullet lists likely). We can write in paragraphs. Need develop concrete examples and tradeoffs. Must keep developing at length. 2500 words is long; final answer needs be substantial. We need produce high-quality essay. Need ensure no markdown? Essay in continuous prose. Use headings? Task says continuous prose; avoid bullets/headings maybe. We can write paragraphs. Need begin essay directly. \n\nNeed craft ~2500 words. Let's plan outline:\n- Intro: printing press (Gutenberg c.1450) as infrastructural shift; not merely reproducing books but changing scale/speed/cost/authority. Distinguish print from manuscript; devices: movable metal type, oil-based ink, press with screw/lever. Effects over centuries; tradeoffs: uniformity vs local variation, access vs literacy/discipline, stability vs freedom.\n- Education: earlier transmission orally/manuscripts; schools, universities, monastic scriptoria; print made codices cheaper and standardized; cumulative knowledge; printing of catechisms, primers, vernacular readers; Bibles in vernacular; literacy campaigns; tradeoffs: standardized texts can standardize thought, suppress local dialects; literacy uneven. Examples: Catholic catechisms after Council of Trent? Calvinist press, Vernacular Bibles; Erasmus's Greek New Testament (1516) and printed editions;",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 256,
+    "completion_tokens": 512,
+    "total_tokens": 768,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "256-prose-1",
+  "kind": "prose",
+  "trial": 1,
+  "target_input": 256,
+  "actual_input": 256,
+  "output_budget": 512,
+  "request_sha256": "2a11887647088a491e6e040a0481d09807079c5012e8df8956f24288db1c4a02",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2350,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

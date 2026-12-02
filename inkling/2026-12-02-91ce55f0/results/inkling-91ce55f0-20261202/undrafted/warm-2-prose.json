@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.20795328868553042,
+  "total_s": 10.51690763188526,
+  "last_text_s": 10.516760736703873,
+  "completion_tokens": 512,
+  "prompt_tokens": 85,
+  "cached_tokens": 0,
+  "prefill_tps": 408.7456396447669,
+  "decode_tps": 49.56855787581207,
+  "text": "",
+  "reasoning": "The user asks for a detailed 2500-word essay on how the printing press changed education, scientific collaboration, public debate, and economics of publishing. They mention \"warm-undrafted-2-prose\" and \"Use the supplied reference only when relevant.\" No reference is actually supplied in the prompt. Need to be careful: they say supplied reference, but none is provided. We can write essay without relying on a reference, or note that no reference text was included and base on standard historical knowledge. But final should begin directly, not preface much. Need produce ~2500 words continuous prose. This is a writing task. Need ensure not over-claim. We can craft coherent essay. Need begin directly. Since no reference supplied, don't fabricate a supplied reference. Can weave in examples: Gutenberg ~1440, Bible 1455, vernacular, universities, law, censorship, Scientific revolution, Copernicus 1543, Vesalius 1543, Galileo 1632 Dialogue, Mersenne, Port Royal, Bacon Novum Organum 1620, Descartes, Bacon, Hobbes Leviathan, pamphlets, coffeehouses, Habermas later maybe avoid. Economics: movable type, block printing earlier, hand-copied manuscripts, transcription costs, books as craft, guilds, Church, universities, lending, paper, presses, printing as capital, early publishing fees, editions, patronage, waste, error, mass production, cost decline, distribution, print capitalism (Anderson), deliberate critique tradeoffs. Need detailed examples and tradeoffs. Continuous prose, likely no section headings? User says in continuous prose. So one or more paragraphs but no headings. Need around 2500 words. Let's draft with maybe 10-12 long paragraphs. Need ensure quality.\n\nNeed consider safety? No issues.\n\nNeed final answer only essay. Ensure begins directly. No meta about missing reference. But if supplied reference is absent, \"Use supplied reference only when relevant\"\u2014we can just not use it. Begin with a strong opening.\n\nNeed count words roughly. We'll produce ~2600 words. Let's write carefully.\n\nNeed include concrete examples and tradeoffs. Let's outline:\n1 opening: press as technical event with cascading consequences; not merely speed but change in identity of text (authority, knowledge",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 85,
+    "completion_tokens": 512,
+    "total_tokens": 597,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

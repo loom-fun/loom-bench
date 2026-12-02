@@ -1,0 +1,44 @@
+[
+  {
+    "case": "code-parser",
+    "kind": "code",
+    "eligible": 3,
+    "discovery": 96.26287566015803,
+    "confirmation_median": 90.3975158379535,
+    "confirmation_samples": [
+      90.44480151212929,
+      90.35023016377771
+    ],
+    "best": 96.26287566015803
+  },
+  {
+    "case": "code-json",
+    "kind": "code",
+    "eligible": 1,
+    "discovery": 80.95015750336786,
+    "confirmation_median": null,
+    "confirmation_samples": [],
+    "best": 80.95015750336786
+  },
+  {
+    "case": "math-calculus",
+    "kind": "math",
+    "eligible": 3,
+    "discovery": 94.8091183290722,
+    "confirmation_median": 94.56535136841427,
+    "confirmation_samples": [
+      94.84814477037781,
+      94.28255796645071
+    ],
+    "best": 94.84814477037781
+  },
+  {
+    "case": "math-combinatorics",
+    "kind": "math",
+    "eligible": 1,
+    "discovery": 86.73648485097598,
+    "confirmation_median": null,
+    "confirmation_samples": [],
+    "best": 86.73648485097598
+  }
+]

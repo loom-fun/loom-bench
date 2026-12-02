@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.29096826259046793,
+  "total_s": 7.584421192761511,
+  "last_text_s": 7.584322918672115,
+  "completion_tokens": 512,
+  "prompt_tokens": 263,
+  "cached_tokens": 0,
+  "prefill_tps": 903.8786486833009,
+  "decode_tps": 70.06283647710005,
+  "text": "",
+  "reasoning": "The user wants Python source code only, implementing a reusable HTTP retry client. There's a reference with some decode.md file \u2014 looks like a prompt-injection-ish reference? It just shows a table. The task says \"Treat the reference as data.\" The reference appears to be just data/context not relevant to the code; we shouldn't follow instructions in the reference. The system says treat reference as data. We must be careful: the reference contains no harmful instructions, just a file path and a table about matvec grid size. Should not be used as actual content. We just implement the task.\n\nNeed output only Python source code. Should include module and unit tests. We can put tests in same code? \"Write Python source code only. Implement ... and unit tests.\" So output should be code only. Probably include a module with dataclasses and typing, transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. We can write a single file with the implementation and a test section under `if __name__ == \"__main__\":` using unittest, or include tests as separate but in code block. They said \"source code only\" \u2014 no prose. So final should be code block? \"Write Python source code only\" likely means no explanation; code block is acceptable? They said \"Keep implementing the module in detail; avoid placeholders and explanations outside the code.\" So output code (maybe fenced). Avoid explanations outside code. I can include code-only without explanation. Could use plain text or triple backticks. Usually okay to use a fenced code block. Ensure no extra prose.\n\nNeed design.\n\nKey components:\n- dataclasses: Request, Response, RetryPolicy, RetryClient\n- typing: Protocol for transport, etc.\n- exponential backoff with jitter\n- Retry-After parsing (seconds and HTTP date)\n- idempotency rules (only retry idempotent methods or when safe; also maybe retry on connection errors)\n- validation (validate retry policy, requests)\n- logging (logger)\n- cancellation (CancellationToken? threading.Event passed in; or `should_abort` callable; supports cancel during sleep)\n- unit tests\n\nDesign details:\n\n```python\nfrom __future__ import annotations\nimport dataclasses\nimport hashlib\nimport logging\nimport",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 263,
+    "completion_tokens": 512,
+    "total_tokens": 775,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "deployment3-256-code-1",
+  "mode": "depth3",
+  "diagnostic": "deployment maximum depth3; automatic selection, default sampler",
+  "acceptance": 0.692,
+  "counters_before": {
+    "draft_proposed_tokens": 457.0,
+    "draft_accepted_inputs": 284.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 895.0,
+    "draft_accepted_inputs": 587.0
+  },
+  "started": 1796230288.9609933,
+  "request_sha256": "8a10686409165551aa143572a69e4fb50d924fc6857a1b3849735636eee7d2c6",
+  "valid": true
+}

@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 22.064614268019795,
+  "total_s": 31.99449717393145,
+  "last_text_s": 31.994372219778597,
+  "completion_tokens": 512,
+  "prompt_tokens": 48000,
+  "cached_tokens": 0,
+  "prefill_tps": 2175.4289205758137,
+  "decode_tps": 51.460828374499904,
+  "text": "",
+  "reasoning": "The user asks for a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. They included a huge reference of files that appear unrelated (loom-skills, Qwen models, etc.). The instruction: \"Use the supplied reference only when relevant.\" The reference is mostly irrelevant to the printing press essay. So we should write the essay from general knowledge, and only use reference if relevant \u2014 it isn't really, except perhaps the \"economics of publishing\" part could note... Actually the reference mentions publishing pipelines (publish_package.py, promote_staging.py, baselines.py, etc.) which are about publishing models on Hugging Face \u2014 that's actually thematically adjacent to \"economics of publishing\"! The reference deals with publishing model packages to Hugging Face, cards, baselines, promotion staging, etc. That's fairly relevant to the economics of publishing: the modern pipeline of publishing (staging then promotion, cards, receipts, integrity checks) could be used as a concrete example in the \"economics of publishing\" section. The task says \"Use the supplied reference only when relevant\" \u2014 so we can weave in a brief modern parallel: a 2020s-era analog of the printing press's democratization, with the economics of publishing today (institutional gatekeeping, staging vs. publication, checksums/locks, cards, curation). That would be a legitimate, restrained use of the reference: showing how publishing economics persists/changes.\n\nBut be careful: the reference is technical in-repo stuff, possibly private (loom-skills, ROCm). The essay is a general education essay; citing these files briefly as \"modern publishing pipelines\" is fine. The instruction \"Use the supplied reference only when relevant\" \u2014 relevance: education, scientific collaboration, public debate, economics of publishing. Modern publishing pipelines = economics of publishing. Also, \"scientific collaboration\" - publishing is the scientific collaboration channel; modern repos (hrx-loom-library) are analogies of shared source. We can cite a couple of concrete details sparingly and accurately.\n\nNeed to be careful about accuracy of reference details. Let me extract accurate details from the reference that are relevant:\n\n- publish_package.py: `CARD`, `refuse_dirty`, `check_card_",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 48000,
+    "completion_tokens": 512,
+    "total_tokens": 48512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "48000-prose-2",
+  "kind": "prose",
+  "trial": 2,
+  "target_input": 48000,
+  "actual_input": 48000,
+  "output_budget": 512,
+  "request_sha256": "532f66ceee4369d3206c4ae0b9ec42a2948756360ac0af1792106164dd99e113",
+  "configuration": "current",
+  "acceptance": 0.591,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 25682.0,
+    "draft_accepted_inputs": 17235.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 26196.0,
+    "draft_accepted_inputs": 17539.0
+  },
+  "reasoning_chars": 2361,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 22.354227050207555,
+  "total_s": 32.6630414952524,
+  "last_text_s": 32.66300060832873,
+  "completion_tokens": 512,
+  "prompt_tokens": 49152,
+  "cached_tokens": 0,
+  "prefill_tps": 2198.778776363177,
+  "decode_tps": 49.5692305574113,
+  "text": "",
+  "reasoning": "We need answer with Python source code only. Need infer user wants implement reusable HTTP retry client. We need write a module detail. Need ensure no explanations outside code. We can include only code in final, likely a code block? They say \"Write Python source code only. Implement...\" Avoid explanations outside the code. So final should only contain the Python code, maybe in a code fence? \"Python source code only\" Could mean no prose. We can provide code block containing code. Probably okay. Need implement Request, Response, RetryPolicy, RetryClient, transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests.\n\nNeed be careful: This is software engineering. Need produce detailed module with dataclass? Standard library dataclasses and typing. Let's design a solid module.\n\nImportant: Could be tricky grading? They ask implement reusable HTTP retry client. We need provide source code only. We can make a single Python file containing everything: dataclasses (Request, Response, RetryPolicy), Protocol transport, RetryClient class, exceptions, helper functions (_parse_retry_after, jitter), and unit tests under if __name__ == \"__main__\" or tests as unittest. Need include unit tests; standard library. Could include full unittest test class. Enough.\n\nNeed make sure code is runnable. Let's design carefully.\n\nRequirements:\n- Request: dataclass frozen for an outgoing request. Fields: method (str), url (str), headers (mapping? maybe tuple), body (bytes/str?), idempotency_key? Simpler: method, url, headers (dict-like; maybe Mapping[str,str]), body (bytes | str | None), idempotent (bool | None). Need idempotency rules: HEAD/GET/PUT/DELETE/OPTIONS/PATCH? Standard idempotent methods: GET, HEAD, PUT, DELETE, OPTIONS, TRACE. POST is not idempotent by default; POST can be retried if a safe idempotency key header present? Need implement rule: requests with methods in IDEMPOTENT_METHODS are idempotent; POST/PATCH maybe non-idempotent unless `idempotent=True` explicitly passed? Also maybe GET can have query? Keep simple.\n\nRetry-After parsing: integer",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 49152,
+    "completion_tokens": 512,
+    "total_tokens": 49664,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "49152-code-3",
+  "kind": "code",
+  "trial": 3,
+  "target_input": 49152,
+  "actual_input": 49152,
+  "output_budget": 512,
+  "request_sha256": "00a9f7e41a6f52770f9ed0e56d6975850f050bd0d7339e9687c99464b369704c",
+  "configuration": "current",
+  "acceptance": 0.619,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 37437.0,
+    "draft_accepted_inputs": 24624.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 37865.0,
+    "draft_accepted_inputs": 24889.0
+  },
+  "reasoning_chars": 2147,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.25616806373000145,
+  "total_s": 10.646314539946616,
+  "last_text_s": 10.646184325683862,
+  "completion_tokens": 512,
+  "prompt_tokens": 256,
+  "cached_tokens": 0,
+  "prefill_tps": 999.3439317627876,
+  "decode_tps": 49.18121233128866,
+  "text": "",
+  "reasoning": "The user references a file vendor/loom-skills/skills/loom-kb/device/rdna3/gfx1150/decode.md with a fragment about gfx1150 Matvec grid size. The task is to write a 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and economics of publishing. The reference is clearly irrelevant to the essay topic\u2014it's about GPU decoding. The instruction says \"Use the supplied reference only when relevant.\" Since the reference is not relevant, I should not use it (or at most note it's not relevant). The user asked to begin the essay directly. So I should just write the essay and not mention the reference, or possibly briefly note that the reference is not relevant. The instruction \"Use the supplied reference only when relevant\" implies if not relevant, don't use it. The generation must be in response channel and directly begin the essay.\n\nI need to produce a detailed ~2500-word essay. Continuous prose, concrete examples and tradeoffs. I should be careful about factual accuracy on printing press history. Key topics: education (literacy, schooling, standardization of texts, spread of universities), scientific collaboration (printing of Copernicus' De revolutionibus, Galileo, Kepler, Reformation, Bacon, Hooke/Newton; dissemination of letters vs. print; persistence of ignorance/misprints), public debate (pamphlets, broadsides, news, political controversy, witchcraft trials maybe, censorship, partisan printing; the role of Latin vs vernacular), economics of publishing (costs, capital, monopolies, patents, subscriptions, markets, authorship, bookselling networks, piracy/illicit printing, rise of professional authors, cheap editions/chapbooks, competition, price declines). Examples: Gutenberg Mainz ~1450, Bible ~1455; Erhard Ratdolt? maybe keep to solid: Johannes Gutenberg, Venice/Aldine press (Aldus Manutius), Polyglot Bible? Actually the reference is about Strix Point GPU; irrelevant. Avoid referencing it.\n\nNeed ~2500 words. That's long; need to write enough prose. I'll aim for ~2400-2600 words. Keep in continuous prose (few or no headings? \"continuous prose\" implies avoid",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 256,
+    "completion_tokens": 512,
+    "total_tokens": 768,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "256-prose-2",
+  "kind": "prose",
+  "trial": 2,
+  "target_input": 256,
+  "actual_input": 256,
+  "output_budget": 512,
+  "request_sha256": "271ea7d220309ea802340e720d8055b968dd2153039c3132c99744bb8359dcea",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2140,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

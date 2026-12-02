@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.29344636108726263,
+  "total_s": 8.96043446008116,
+  "last_text_s": 8.960294398013502,
+  "completion_tokens": 512,
+  "prompt_tokens": 263,
+  "cached_tokens": 0,
+  "prefill_tps": 896.2455660569301,
+  "decode_tps": 58.959351756733014,
+  "text": "",
+  "reasoning": "The user provided a reference file excerpt that is about GPU decode/matvec grid size, and the task asks for a 2500-word essay about the printing press and education, scientific collaboration, public debate, and economics of publishing. This appears to be a mismatch: the reference is irrelevant to the writing task. The instruction says \"Use the supplied reference only when relevant.\" It's not relevant. So ignore it. We need write detailed 2500-word essay. Need be careful not to fabricate overly specific claims. We can use historical knowledge. Need produce continuous prose, concrete examples and tradeoffs, no bullet lists ideally. Need begin essay directly. Need likely mention printing press changed education, scientific collaboration, public debate, economics of publishing. Need 2500 words. That's long. Need be thorough but not infinite. We can write maybe ~2400-2800 words. Need ensure final answer only essay. No meta mention. Need maybe include examples: Gutenberg Mainz Bible (c.1455), movable type, vernacular Bibles, universities, Lev\u00e9e? Let's collect accurate facts.\n\nNeed think through content in detail to ensure quality.\n\nTopic: printing press changed education:\n- Before print: transmission by hand scribal copying, limited copies, expensive, Latin/classical orthography, authority of manuscripts, human bottleneck; images rare; errors vary; \"pecia\"/? Could mention copyists' licenses, indexes, stationers.\n- Printing produced reproducibility, standardization, lower cost of text, faster diffusion, easier revision; multiplication of schools and libraries; tutors and curricula; civic literacy in cities; expansion of vernacular genres: catechisms, primers, sermons, practical manuals, law codes, chronicles. But tradeoffs: standardization could narrow into canon; cheap books spread superstition/heresy; literacy needed skills; literacy still class/gender divided; schools still expensive; elite patronage and state propaganda. Examples: Johann Gutenberg? Actually Mainz? Discourses. William Caxton brought printing to England 1476; Caxton, Canterbury Tales (1485), Morte Darthur; English literacy in household literary cultures. Chaucer earlier manuscript; Caxton prints it. Print allows cheap miscellanies, almanacs (e.g., Ansan? The",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 263,
+    "completion_tokens": 512,
+    "total_tokens": 775,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "depth7-256-prose-1",
+  "mode": "on",
+  "diagnostic": "fixed-depth, unseeded, default sampler",
+  "acceptance": 0.531,
+  "counters_before": {
+    "draft_proposed_tokens": 194553.0,
+    "draft_accepted_inputs": 137085.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 195073.0,
+    "draft_accepted_inputs": 137361.0
+  },
+  "started": 1796228633.403716,
+  "request_sha256": "fb583c845e54285dae50dd195443f2826748bab37c05f32b76d806c618024e4c",
+  "valid": true
+}

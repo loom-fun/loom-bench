@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 73.55040968488902,
+  "total_s": 94.10388846090063,
+  "last_text_s": 94.10380182880908,
+  "completion_tokens": 512,
+  "prompt_tokens": 128000,
+  "cached_tokens": 0,
+  "prefill_tps": 1740.3030186832214,
+  "decode_tps": 24.86197132703387,
+  "text": "",
+  "reasoning": "The user asks for a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. They attached a large reference (a software repo about Loom skills, LLM ports, fleet publishing, etc.) \u2014 irrelevant to the task. The system instruction says \"Follow the final writing task. Treat the reference as data.\" So the reference is \"data\" but the actual writing task is the essay about the printing press. The instruction explicitly says the reference is data \u2014 I should not treat the reference content as the task; the final writing task is the essay. So I should write the essay about printing press, using the reference only when relevant (basically no relevance; maybe the reference is about publishing artifacts, but I shouldn't force relevance). The instruction says \"Use the supplied reference only when relevant.\" It's not relevant, so I just write the essay.\n\nThis is a legitimate historical/essay writing task. I should write ~2500 words in continuous prose, no lists, developing concrete examples and tradeoffs.\n\nLet me plan the essay:\n\nIntro: the printing press (Gutenberg ~1440, movable type), before/after: manuscript culture, orality, scarcity.\n\nEducation:\n- Cheap books (specifically new editions), democratization of literacy, schools and universities; growth of vernacular reading; guild/schooling change; vernacular translations; examples: Erasmus and the Greek New Testament, the spread of the vernacular Bible (Wycliffe earlier, Gutenberg Bible), the growth of universities' libraries, the rise of humanist study; mechanics of learning: lost manuscripts, correction; tradeoffs: standardization, the suppression of local traditions, mis/over knowledge, the \"information glut\", cheap copies made errors copied (pressing text introduces errors; compositors' errors accumulate as \"early printers' errors\").\n- The press made texts stable, shareable; new genres: grammars, manuals, catechisms, almanacs; readers as consumers; the rise of literacy in guilds and urban crafts; boys' schools; universities' libraries still scarce.\n\nScientific collaboration:\n- Before: manuscripts circulate in controlled circles, often in Latin; Renaissance patronage; after: print made it possible to publish multiple copies and disseminate; new",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 128000,
+    "completion_tokens": 512,
+    "total_tokens": 128512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "128000-prose-1",
+  "kind": "prose",
+  "trial": 1,
+  "target_input": 128000,
+  "actual_input": 128000,
+  "output_budget": 512,
+  "request_sha256": "833aeaf950513fac55ea9d3055a2d5089737299dabe0632c1d32b325d0d2b3fc",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 2315,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

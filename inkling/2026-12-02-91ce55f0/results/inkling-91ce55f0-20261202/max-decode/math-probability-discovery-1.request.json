@@ -1,0 +1,18 @@
+{
+  "model": "Inkling-2-Mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "[maxdecode-math-probability-1-discovery] Complete the requested task carefully and in detail."
+    },
+    {
+      "role": "user",
+      "content": "Derive the mean, variance and moment generating function of a binomial random variable from first principles in several independent ways. Then derive the Poisson limit with rigorous limiting steps and explain when the approximation is accurate. Include fully worked numerical examples."
+    }
+  ],
+  "max_tokens": 2048,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  }
+}

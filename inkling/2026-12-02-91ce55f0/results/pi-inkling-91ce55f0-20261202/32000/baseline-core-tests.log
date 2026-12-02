@@ -1,0 +1,321 @@
+test_ack_then_duplicate (test_core.EngineTests.test_ack_then_duplicate) ... FAIL
+test_exhaustion (test_core.EngineTests.test_exhaustion) ... FAIL
+test_header_date (test_core.EngineTests.test_header_date) ... FAIL
+test_invalid_attempt (test_core.EngineTests.test_invalid_attempt) ... FAIL
+test_nonretryable (test_core.EngineTests.test_nonretryable) ... FAIL
+test_post_not_idempotent (test_core.EngineTests.test_post_not_idempotent) ... FAIL
+test_queues (test_core.EngineTests.test_queues) ... ok
+test_retry (test_core.EngineTests.test_retry) ... FAIL
+test_all_tenants_load (test_core.PolicyTests.test_all_tenants_load) ... FAIL
+test_missing (test_core.PolicyTests.test_missing) ... ok
+test_nested_defaults (test_core.PolicyTests.test_nested_defaults) ... FAIL
+test_return_mutation_not_cached (test_core.PolicyTests.test_return_mutation_not_cached) ... ERROR
+test_returned_objects_independent (test_core.PolicyTests.test_returned_objects_independent) ... FAIL
+test_eligibility (test_core.RetryTests.test_eligibility) ... FAIL
+test_exponential (test_core.RetryTests.test_exponential) ... FAIL
+test_fractional_rounding (test_core.RetryTests.test_fractional_rounding) ... FAIL
+test_http_date (test_core.RetryTests.test_http_date) ... FAIL
+test_invalid (test_core.RetryTests.test_invalid) ... ok
+test_missing (test_core.RetryTests.test_missing) ... ok
+test_negative (test_core.RetryTests.test_negative) ... FAIL
+test_nonfinite (test_core.RetryTests.test_nonfinite) ... ERROR
+test_numeric_ms (test_core.RetryTests.test_numeric_ms) ... FAIL
+test_policy_override (test_core.RetryTests.test_policy_override) ... FAIL
+test_server_exceeds_cap (test_core.RetryTests.test_server_exceeds_cap) ... FAIL
+test_server_minimum (test_core.RetryTests.test_server_minimum) ... FAIL
+test_validation (test_core.RetryTests.test_validation) ... 
+  test_validation (test_core.RetryTests.test_validation) (args=(-1, 250, 2000)) ... FAIL
+  test_validation (test_core.RetryTests.test_validation) (args=(1.5, 250, 2000)) ... FAIL
+  test_validation (test_core.RetryTests.test_validation) (args=(True, 250, 2000)) ... FAIL
+  test_validation (test_core.RetryTests.test_validation) (args=(0, 0, 2000)) ... FAIL
+  test_validation (test_core.RetryTests.test_validation) (args=(0, 250, 0)) ... FAIL
+  test_validation (test_core.RetryTests.test_validation) (args=(0, inf, 2000)) ... FAIL
+test_zero (test_core.RetryTests.test_zero) ... ok
+test_expiration (test_core.StoreTests.test_expiration) ... FAIL
+test_invalid_ttl (test_core.StoreTests.test_invalid_ttl) ... FAIL
+test_tenant_scope (test_core.StoreTests.test_tenant_scope) ... FAIL
+
+======================================================================
+ERROR: test_return_mutation_not_cached (test_core.PolicyTests.test_return_mutation_not_cached)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 27, in test_return_mutation_not_cached
+    self.assertGreater(load_policy(ROOT/'policies','tenant-0000')['retry']['cap_ms'],0)
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'cap_ms'
+
+======================================================================
+ERROR: test_nonfinite (test_core.RetryTests.test_nonfinite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 35, in test_nonfinite
+    for v in ['NaN','inf','-inf']:self.assertIsNone(parse_retry_after(v))
+                                                    ~~~~~~~~~~~~~~~~~^^^
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/delivery/retry.py", line 8, in parse_retry_after
+    try: return int(float(value))
+                ~~~^^^^^^^^^^^^^^
+OverflowError: cannot convert float infinity to integer
+
+======================================================================
+FAIL: test_ack_then_duplicate (test_core.EngineTests.test_ack_then_duplicate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 68, in test_ack_then_duplicate
+    s=ReceiptStore();a=process(event(status=204),POLICY,s,NOW);b=process(event(status=204),POLICY,s,NOW+1);self.assertEqual(a['action'],'ack');self.assertIsNone(a['queue']);self.assertIsNone(a['due_ms']);self.assertEqual(b['action'],'duplicate');self.assertIsNone(b['due_ms'])
+                                                                                                                                               ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 'dead-default' is not None
+
+======================================================================
+FAIL: test_exhaustion (test_core.EngineTests.test_exhaustion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 62, in test_exhaustion
+    p=copy.deepcopy(POLICY);p['retry']['max_attempts']=3;r=process(event(attempt=2),p,ReceiptStore(),NOW);self.assertEqual(r['reason'],'attempts_exhausted');self.assertIsNone(r['due_ms'])
+                                                                                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'transient' != 'attempts_exhausted'
+- transient
++ attempts_exhausted
+
+
+======================================================================
+FAIL: test_header_date (test_core.EngineTests.test_header_date)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 66, in test_header_date
+    def test_header_date(self):self.assertEqual(process(event(retry_after='Sun, 22 Nov 2026 12:00:05 GMT'),POLICY,ReceiptStore(),NOW)['delay_ms'],5000)
+                               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 250 != 5000
+
+======================================================================
+FAIL: test_invalid_attempt (test_core.EngineTests.test_invalid_attempt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 70, in test_invalid_attempt
+    with self.assertRaises(ValueError):process(event(attempt=-1),POLICY,ReceiptStore(),NOW)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_nonretryable (test_core.EngineTests.test_nonretryable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 64, in test_nonretryable
+    r=process(event(status=400),POLICY,ReceiptStore(),NOW);self.assertEqual(r['action'],'dead_letter');self.assertEqual(r['reason'],'not_retryable');self.assertIsNone(r['due_ms'])
+                                                                                                                                                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 1795348800000 is not None
+
+======================================================================
+FAIL: test_post_not_idempotent (test_core.EngineTests.test_post_not_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 65, in test_post_not_idempotent
+    def test_post_not_idempotent(self):self.assertEqual(process(event(method='POST'),POLICY,ReceiptStore(),NOW)['action'],'dead_letter')
+                                       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'retry' != 'dead_letter'
+- retry
++ dead_letter
+
+
+======================================================================
+FAIL: test_retry (test_core.EngineTests.test_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 60, in test_retry
+    s=ReceiptStore();r=process(event(),POLICY,s,NOW);self.assertEqual(r,dict(tenant='tenant-0000',id='delivery-1',action='retry',reason='transient',delay_ms=250,due_ms=NOW+250,queue='retry-default'));self.assertFalse(s.seen('tenant-0000','delivery-1',NOW))
+                                                                                                                                                                                                        ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_all_tenants_load (test_core.PolicyTests.test_all_tenants_load)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 22, in test_all_tenants_load
+    self.assertIn('keyed_methods',p['retry']);self.assertIn('dead_letter_queue',p['routing'])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'keyed_methods' not found in {'base_ms': 312, 'max_attempts': 3}
+
+======================================================================
+FAIL: test_nested_defaults (test_core.PolicyTests.test_nested_defaults)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 16, in test_nested_defaults
+    p=load_policy(ROOT/'policies','tenant-0000');self.assertIn('cap_ms',p['retry']);self.assertIn('safe_methods',p['retry'])
+                                                 ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'cap_ms' not found in {'base_ms': 312, 'max_attempts': 3}
+
+======================================================================
+FAIL: test_returned_objects_independent (test_core.PolicyTests.test_returned_objects_independent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 24, in test_returned_objects_independent
+    p=load_policy(ROOT/'policies','tenant-0000');before=copy.deepcopy(p);load_policy(ROOT/'policies','tenant-0001');self.assertEqual(p,before)
+                                                                                                                    ~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: {'ret[13 chars]s': 349, 'max_attempts': 4, 'cap_ms': 3250, 'k[769 chars]t.'}} != {'ret[13 chars]s': 312, 'max_attempts': 3}, 'dedupe_ttl_ms': [727 chars]t.'}}
+Diff is 2823 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_eligibility (test_core.RetryTests.test_eligibility)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 47, in test_eligibility
+    self.assertTrue(eligible(503,'get',None,POLICY));self.assertFalse(eligible(501,'GET',None,POLICY));self.assertFalse(eligible(503,'POST',None,POLICY));self.assertTrue(eligible(503,'POST','key',POLICY))
+                                                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_exponential (test_core.RetryTests.test_exponential)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 39, in test_exponential
+    def test_exponential(self):self.assertEqual(backoff_ms(3,250,10000),2000)
+                               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1000 != 2000
+
+======================================================================
+FAIL: test_fractional_rounding (test_core.RetryTests.test_fractional_rounding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 32, in test_fractional_rounding
+    def test_fractional_rounding(self):self.assertEqual(parse_retry_after('0.0011'),2)
+                                       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_http_date (test_core.RetryTests.test_http_date)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 38, in test_http_date
+    def test_http_date(self):self.assertEqual(parse_retry_after('Sun, 22 Nov 2026 12:00:05 GMT',DT),5000)
+                             ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 5000
+
+======================================================================
+FAIL: test_negative (test_core.RetryTests.test_negative)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 33, in test_negative
+    def test_negative(self):self.assertEqual(parse_retry_after('-5'),0)
+                            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: -5 != 0
+
+======================================================================
+FAIL: test_numeric_ms (test_core.RetryTests.test_numeric_ms)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 31, in test_numeric_ms
+    def test_numeric_ms(self):self.assertEqual(parse_retry_after('1.25'),1250)
+                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 1250
+
+======================================================================
+FAIL: test_policy_override (test_core.RetryTests.test_policy_override)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 50, in test_policy_override
+    self.assertFalse(eligible(503,'HEAD',None,p));self.assertFalse(eligible(429,'GET',None,p));self.assertTrue(eligible(429,'HEAD',None,p))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_server_exceeds_cap (test_core.RetryTests.test_server_exceeds_cap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 42, in test_server_exceeds_cap
+    def test_server_exceeds_cap(self):self.assertEqual(backoff_ms(0,250,2000,'20'),20000)
+                                      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 20 != 20000
+
+======================================================================
+FAIL: test_server_minimum (test_core.RetryTests.test_server_minimum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 41, in test_server_minimum
+    def test_server_minimum(self):self.assertEqual(backoff_ms(3,250,10000,'0.1'),2000)
+                                  ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2000
+
+======================================================================
+FAIL: test_validation (test_core.RetryTests.test_validation) (args=(-1, 250, 2000))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 45, in test_validation
+    with self.subTest(args=args),self.assertRaises(ValueError):backoff_ms(*args)
+                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_validation (test_core.RetryTests.test_validation) (args=(1.5, 250, 2000))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 45, in test_validation
+    with self.subTest(args=args),self.assertRaises(ValueError):backoff_ms(*args)
+                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_validation (test_core.RetryTests.test_validation) (args=(True, 250, 2000))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 45, in test_validation
+    with self.subTest(args=args),self.assertRaises(ValueError):backoff_ms(*args)
+                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_validation (test_core.RetryTests.test_validation) (args=(0, 0, 2000))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 45, in test_validation
+    with self.subTest(args=args),self.assertRaises(ValueError):backoff_ms(*args)
+                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_validation (test_core.RetryTests.test_validation) (args=(0, 250, 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 45, in test_validation
+    with self.subTest(args=args),self.assertRaises(ValueError):backoff_ms(*args)
+                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_validation (test_core.RetryTests.test_validation) (args=(0, inf, 2000))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 45, in test_validation
+    with self.subTest(args=args),self.assertRaises(ValueError):backoff_ms(*args)
+                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_expiration (test_core.StoreTests.test_expiration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 55, in test_expiration
+    s=ReceiptStore();s.mark('a','id',1000,500);self.assertTrue(s.seen('a','id',1499));self.assertFalse(s.seen('a','id',1500))
+                                                                                      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_invalid_ttl (test_core.StoreTests.test_invalid_ttl)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 57, in test_invalid_ttl
+    with self.assertRaises(ValueError):ReceiptStore().mark('a','id',0,0)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_tenant_scope (test_core.StoreTests.test_tenant_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sawan/loom/results/pi-inkling-91ce55f0-20261202/32000/workspace/tests/test_core.py", line 53, in test_tenant_scope
+    s=ReceiptStore();s.mark('a','id',1000,500);self.assertTrue(s.seen('a','id',1001));self.assertFalse(s.seen('b','id',1001))
+                                                                                      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.014s
+
+FAILED (failures=28, errors=2)

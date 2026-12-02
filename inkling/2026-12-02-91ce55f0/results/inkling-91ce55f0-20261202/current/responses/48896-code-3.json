@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 22.33533551497385,
+  "total_s": 31.358174453955144,
+  "last_text_s": 31.358070238959044,
+  "completion_tokens": 512,
+  "prompt_tokens": 48896,
+  "cached_tokens": 0,
+  "prefill_tps": 2189.1768747874685,
+  "decode_tps": 56.63405979600623,
+  "text": "",
+  "reasoning": "The user wants me to write Python source code only: a reusable HTTP retry client using standard-library dataclasses and typing. Include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Keep implementing the module in detail; avoid placeholders and explanations outside the code.\n\nSo I need to write a complete module with unit tests. \"Write Python source code only\" \u2014 so output should be code only, no explanations. But typically I can wrap in a code block. The instruction says \"avoid placeholders and explanations outside the code.\" So the whole response should be a code block with the module and tests.\n\nLet me design:\n\n```python\n\"\"\"Retry-aware HTTP client abstraction...\"\"\"\nfrom __future__ import annotations\nimport abc\nimport dataclasses\nimport datetime\nimport email.utils  # for HTTP-date parsing? Or parse manually\nimport logging\nimport random\nimport re\nimport sys\nimport threading\nimport time\nfrom typing import Any, Mapping, Optional, Sequence, Protocol, runtime_checkable\n```\n\nComponents:\n\n- `Request` dataclass: method, url, headers (mapping), body (bytes), timeout maybe. Validation: method uppercase, non-empty url, etc.\n- `Response` dataclass: status_code, headers, body, ... maybe elapsed time, and a helper `ok`. Validation: status code 100-599.\n- `RetryPolicy` dataclass: max_attempts, initial_delay, max_delay, backoff_factor, jitter (float), retryable_statuses (frozenset), idempotent_methods (frozenset), respect_retry_after, retry_after_cap, retry_after_limit? validation: max_attempts >= 1, delays > 0, jitter in [0,1], etc.\n- `Transport` protocol: `def send(self, request: Request, timeout: float | None) -> Response: ...` Maybe also `close`.\n- `RetryClient`: wraps a transport and a policy; performs the retry loop. Methods: `request(request)`, `get/post/etc` convenience? Also `close`? cancellation via `stop()` / a threading.Event or callable `",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 48896,
+    "completion_tokens": 512,
+    "total_tokens": 49408,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "48896-code-3",
+  "kind": "code",
+  "trial": 3,
+  "target_input": 48896,
+  "actual_input": 48896,
+  "output_budget": 512,
+  "request_sha256": "9b7654e1569210c7e702400dcd4589ff8f62acd2f27deed0cb6ff2f71a3a10f4",
+  "configuration": "current",
+  "acceptance": 0.659,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 36561.0,
+    "draft_accepted_inputs": 24091.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 37039.0,
+    "draft_accepted_inputs": 24406.0
+  },
+  "reasoning_chars": 2016,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

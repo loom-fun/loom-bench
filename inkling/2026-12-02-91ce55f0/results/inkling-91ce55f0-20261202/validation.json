@@ -1,0 +1,728 @@
+{
+  "complete": true,
+  "expected_per_configuration": {
+    "current": 58,
+    "undrafted": 30
+  },
+  "actual_counts": {
+    "current": 58,
+    "undrafted": 30
+  },
+  "cases": [
+    {
+      "configuration": "current",
+      "case": "256-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "256-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "2000-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "2000-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "8000-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "8000-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "32000-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "32000-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "48000-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "48000-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "48896-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "48896-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "49152-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "49152-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "50000-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "50000-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "64000-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "64000-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "256-prose-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "256-code-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "2000-prose-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "2000-code-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "8000-prose-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "8000-code-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "32000-prose-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "32000-code-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "48000-prose-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "48000-code-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "48896-prose-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "48896-code-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "49152-prose-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "49152-code-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "50000-prose-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "50000-code-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "64000-prose-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "64000-code-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "256-prose-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "256-code-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "2000-prose-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "2000-code-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "8000-prose-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "8000-code-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "32000-prose-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "32000-code-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "48000-prose-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "48000-code-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "48896-prose-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "48896-code-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "49152-prose-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "49152-code-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "50000-prose-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "50000-code-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "64000-prose-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "64000-code-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "128000-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "128000-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "198976-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "current",
+      "case": "198976-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "256-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "256-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "2000-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "2000-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "8000-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "8000-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "32000-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "32000-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "48000-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "48000-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "48896-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "48896-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "49152-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "49152-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "50000-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "50000-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "64000-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "64000-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "256-prose-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "256-code-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "2000-prose-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "2000-code-2",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "256-prose-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "256-code-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "2000-prose-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "2000-code-3",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "128000-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "128000-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "198976-prose-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    },
+    {
+      "configuration": "undrafted",
+      "case": "198976-code-1",
+      "valid": true,
+      "wire": true,
+      "default_sampler": true,
+      "automatic_depth": true
+    }
+  ],
+  "sampler_overrides": 0,
+  "pi_requests": 15,
+  "pi_sampler_overrides": 0,
+  "pi_budgets_valid": true,
+  "passed": true,
+  "undrafted_proposals_zero": true,
+  "speculative_repeatability_passed": true,
+  "exact_seeded_equivalence_passed": true,
+  "case_sets_match": true,
+  "standard_valid": true,
+  "c4_valid": true
+}

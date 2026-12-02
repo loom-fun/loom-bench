@@ -1,0 +1,110 @@
+[
+  {
+    "path": ".loom-fetch.lock",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "same_as_previous": true
+  },
+  {
+    "path": "weights.loom",
+    "bytes": 103772,
+    "sha256": "48e1cb8c664c4a78ab821ab6d985b354a4009f1e82439d82872a7771bb3fd984",
+    "same_as_previous": true
+  },
+  {
+    "path": "draft_weights.loom",
+    "bytes": 5414,
+    "sha256": "3fc82bf122dd8a397a4a2028e85bd522b2e7eb167c4a4502e8f934dac630895f",
+    "same_as_previous": true
+  },
+  {
+    "path": "head_weights.loom",
+    "bytes": 3846,
+    "sha256": "746132fc59c158cd5d6b43a57275b023280675d97c1c477e1ec3b41ed7f66ded",
+    "same_as_previous": true
+  },
+  {
+    "path": "dfl_head_weights.loom",
+    "bytes": 3106,
+    "sha256": "7afca64e90964135a487716458f87153818b30960eb4b83040c247d15b450291",
+    "same_as_previous": false
+  },
+  {
+    "path": "llm_config.json",
+    "bytes": 6173,
+    "sha256": "93bdf886cf509187b77d2a615d2c94d43ce6afe985f7bf03a79fcafe80be59a2",
+    "same_as_previous": false
+  },
+  {
+    "path": "tokenizer.json",
+    "bytes": 12242935,
+    "sha256": "a45fdc4e7e66a035de236d2694742fed5645327051caace5f8312013a879f9b1",
+    "same_as_previous": true
+  },
+  {
+    "path": "model.json.lock",
+    "bytes": 1741,
+    "sha256": "828cb69a22e0326822ad3e45ad1929e65d4260d5e9c1ee1316f5a1d593789231",
+    "same_as_previous": false
+  },
+  {
+    "path": "model.json",
+    "bytes": 4522,
+    "sha256": "644ab556d29a4f8fa3dc875fa024693e11de4dfacf3147fdbb114cd9f56ff853",
+    "same_as_previous": false
+  },
+  {
+    "path": "program/prepare.loom",
+    "bytes": 37036,
+    "sha256": "9ede75295129d7a877718cab941d2f3511cf27b22970c4f422857a2b1d4c48f3",
+    "same_as_previous": false
+  },
+  {
+    "path": "program/control.loom",
+    "bytes": 289307,
+    "sha256": "caaf6438d6c0df81b424486580dc75d64276a2542f2b20e436e91760d3904d0a",
+    "same_as_previous": false
+  },
+  {
+    "path": "program/storage.loom",
+    "bytes": 12750,
+    "sha256": "1b292d7337bd3a314c0aa5f6ea73d106b48176ae172a9c4c65640136597f315b",
+    "same_as_previous": false
+  },
+  {
+    "path": "program/service.loom",
+    "bytes": 26474,
+    "sha256": "ec22f697a46d4daa9048cc45ada665a5e129e4b89f9f25780c33f2c25848f5a2",
+    "same_as_previous": true
+  },
+  {
+    "path": "program/vision_prepare.loom",
+    "bytes": 1804,
+    "sha256": "07eced7f2aad47107ab0f8f4f712d826a69684bad8ec429950c535a37019dc28",
+    "same_as_previous": true
+  },
+  {
+    "path": "program/vision_control.loom",
+    "bytes": 8539,
+    "sha256": "49eba21b9413167d0c293012732acdea2be1094d5e0af3cc8b86c48e8a50292b",
+    "same_as_previous": true
+  },
+  {
+    "path": "program/llm.loom",
+    "bytes": 10871670,
+    "sha256": "0475510254bf0cffee4f3a00ff551810e400bc42fec31a0a4c8bccf8e53d6a05",
+    "same_as_previous": false
+  },
+  {
+    "path": "program/vision_stages.loom",
+    "bytes": 916,
+    "sha256": "0aa463123aa20128c17c6659f1a4b4539727cca472addaa61825597b2fae7004",
+    "same_as_previous": true
+  },
+  {
+    "path": "program/vision_encoder.loom",
+    "bytes": 295912,
+    "sha256": "5497992d2e1d6ff672375b463d5630884496c87eb7fde2586fe6ff5e25268a3a",
+    "same_as_previous": true
+  }
+]

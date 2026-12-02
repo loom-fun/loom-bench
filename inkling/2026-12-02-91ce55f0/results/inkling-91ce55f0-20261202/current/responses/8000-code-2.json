@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 3.0979458051733673,
+  "total_s": 10.128757123835385,
+  "last_text_s": 10.12861521821469,
+  "completion_tokens": 512,
+  "prompt_tokens": 8000,
+  "cached_tokens": 0,
+  "prefill_tps": 2582.3563429161745,
+  "decode_tps": 72.68009008343644,
+  "text": "",
+  "reasoning": "The user wants Python source code only: a reusable HTTP retry client using stdlib dataclasses and typing. Must include Request, Response, RetryPolicy and RetryClient, a transport protocol, exponential backoff with jitter, Retry-After parsing, idempotency rules, validation, logging, cancellation, and unit tests. Implement the module in detail, avoid placeholders/explanations outside code.\n\nThe reference mentions files but the task is independent. I should write the code. No explanations outside the code? \"Write Python source code only\" and \"avoid placeholders and explanations outside the code\". So my output should be just a code block with the Python source. Probably include the tests in the same file or a separate test file? The task says \"Write Python source code only... and unit tests.\" So include the tests \u2014 maybe as a `if __name__ == \"__main__\":` or a separate test module in the same file. Safest: a single Python file containing the implementation plus unit tests in a `unittest`/`pytest` style. But tests should be runnable \u2014 standard library unittest is safest. I can make the file include both implementation and tests under `if __name__ == \"__main__\":` running unittest.main(). Or write tests in a separate section clearly separated.\n\nLet me design:\n\n- `Request` dataclass: method, url, headers (dict), body (bytes or None), timeout? Keep reasonable: method, url, headers: Mapping[str,str], body: bytes | None. Validation: method uppercase in {GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS}, url non-empty starting with http:// or https://, body bytes/str.\n\n- `Response` dataclass: status_code: int, headers: Mapping[str,str] (case-insensitive?), body: bytes, maybe `elapsed`? Keep status_code and headers and body. Validation: status 100-599. Methods: ok? is_success?\n\n- `RetryPolicy` dataclass: max_attempts (int >=1), base_delay (float >0), max_delay (float >0), exponential factor (default 2.0), jitter (bool or fraction), retryable_statuses (frozenset of ints), retryable_methods vs idem",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 8000,
+    "completion_tokens": 512,
+    "total_tokens": 8512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "8000-code-2",
+  "kind": "code",
+  "trial": 2,
+  "target_input": 8000,
+  "actual_input": 8000,
+  "output_budget": 512,
+  "request_sha256": "5bc6499b3be928d619d9b3a837face2724f9bc24d53c9d6d0a1ac9cfe5e16e0d",
+  "configuration": "current",
+  "acceptance": 0.675,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 24124.0,
+    "draft_accepted_inputs": 16292.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 24632.0,
+    "draft_accepted_inputs": 16635.0
+  },
+  "reasoning_chars": 2013,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

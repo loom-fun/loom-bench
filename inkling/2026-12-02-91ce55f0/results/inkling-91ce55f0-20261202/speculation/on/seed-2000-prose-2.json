@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 0.9028495941311121,
+  "total_s": 9.427330330945551,
+  "last_text_s": 9.427206049207598,
+  "completion_tokens": 512,
+  "prompt_tokens": 2000,
+  "cached_tokens": 0,
+  "prefill_tps": 2215.208394621662,
+  "decode_tps": 59.945000261794064,
+  "text": "",
+  "reasoning": "The user wants a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. They provide a reference (vendor files) that seems irrelevant\u2014it's about GPU/decode/verdicts. The instruction says \"Use the supplied reference only when relevant.\" The reference is NOT relevant to the printing press essay. So I should not use it, or mention only that it's irrelevant\u2014actually the task says use reference only when relevant; it's not relevant, so I won't use it. I must not fabricate. I should write the essay on printing press.\n\nI need to be careful: the reference contains file paths about GPU decode\u2014irrelevant. I should ignore it. The essay should be detailed ~2500 words, continuous prose (no headings? \"in continuous prose\" suggests no bullet lists, no headings maybe). \"Develop concrete examples and tradeoffs in continuous prose.\" So long paragraphs. Begin directly. Aim for ~2500 words. Let me write a rich essay.\n\nNeed to ensure I don't accidentally include reference content. Could briefly note the reference is not pertinent? The task says use supplied reference only when relevant; better to omit entirely so essay isn't broken. Starting \"Begin the essay directly\" means first line is essay content.\n\nLet me draft with concrete examples: Gutenberg ~1440, Mainz; ~180/200; Latin Bible; early prints. Education: standardization of texts, misprints, literacy, universities, vernacular, classrooms, libraries. Scientific collaboration: standard editions, correspondences, printed journals, Bacon, Galileo, printing spreading error and verification, standards vs drift, universities and academies, micrography, abstracts. Public debate: pamphlets, sermons, Martin Luther's theses 1517, Reformation, indulgences; censorship vs mass audiences; debates; marketplace of ideas; satire; political pamphleteering; coffeehouses; broadsides; risqu\u00e9. Economics: cost of manuscript \u2192 print run economics; early publishers as risk-takers, share of editions (15th-16th c. often owner-printer, duplex of author/publisher); guilds; copies selling at high price vs later; paper; taxation; piracy; book trade",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 2000,
+    "completion_tokens": 512,
+    "total_tokens": 2512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case": "seed-2000-prose-2",
+  "mode": "on",
+  "diagnostic": "same seed, repository sampler; boundary request may switch drafter mid-generation",
+  "acceptance": 0.596,
+  "counters_before": {
+    "draft_proposed_tokens": 202834.0,
+    "draft_accepted_inputs": 142513.0
+  },
+  "counters_after": {
+    "draft_proposed_tokens": 203314.0,
+    "draft_accepted_inputs": 142799.0
+  },
+  "started": 1796228767.5850685,
+  "request_sha256": "38e3380f72a143284c6c18615830fa8febda053c80a945306c0c2cfa868d60dc",
+  "valid": true
+}

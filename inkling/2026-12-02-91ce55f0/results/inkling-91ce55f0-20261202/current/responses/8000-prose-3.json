@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 3.0715646781027317,
+  "total_s": 11.503472533077002,
+  "last_text_s": 11.503335525747389,
+  "completion_tokens": 512,
+  "prompt_tokens": 8000,
+  "cached_tokens": 0,
+  "prefill_tps": 2604.5357459122442,
+  "decode_tps": 60.60312906509571,
+  "text": "",
+  "reasoning": "The user gives a huge reference about vendor/loom-skills (a tooling/pipeline for building LLM packages) and verdict code. Then asks: \"Write a detailed 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. Develop concrete examples and tradeoffs in continuous prose. Use the supplied reference only when relevant. Begin the essay directly and keep developing it at length.\"\n\nReference is not relevant to the topic at all (it's about AI inference tooling). So we should not force it in. We should note or ignore. The instructions say \"Use the supplied reference only when relevant.\" Since not relevant, ignore it. Possibly mention nothing. The essay is about printing press and education, scientific collaboration, public debate, economics of publishing. Need ~2500 words. Continuous prose \u2014 paragraphs, not bullet lists. We can write structured but continuous prose paragraphs.\n\nNeed to be careful: no fabricated citations beyond well-known history. We can reference the reference file? \"Use the supplied reference only when relevant.\" It's not relevant. Ignore. Could mention that the supplied reference concerns very modern inference tooling and is not relevant\u2014but the task says begin the essay directly. I should just write the essay. Maybe skip mentioning.\n\nLet me plan the essay ~2500 words. Four sections woven: education, scientific collaboration, public debate, economics of publishing. Concrete examples: Gutenberg, Mainz ~1450/1455; Bible 1455-1456; Uccelli? Let's recall solid facts:\n\n- Printing press: Johannes Gutenberg in Mainz, around 1450, movable type, oil-based ink, reusable type, with a workshop in Mainz Westend; the Gutenberg Bible (B42) ~180 copies, about 42 lines per page, printed ~1455.\n- Before: manuscript production; copyists; a single book took years; cost per copy enormous; information localized; monastic scriptoriums (e.g., at C\u00eeteaux, Cluny); Franciscan? Not needed.\n- Effect on education: wider access; universities (Bologna, Oxford, Paris) earlier curricula; texts like Cicero, Aristotle, Euclid; affordable vernacular grammars; vernacular literacy; Reformation (Luther",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 8000,
+    "completion_tokens": 512,
+    "total_tokens": 8512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "8000-prose-3",
+  "kind": "prose",
+  "trial": 3,
+  "target_input": 8000,
+  "actual_input": 8000,
+  "output_budget": 512,
+  "request_sha256": "56b6e30b2420c3a61abb8b8041c4999eb23d56d17864e7e7c0a316688a378d93",
+  "configuration": "current",
+  "acceptance": 0.603,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 33077.0,
+    "draft_accepted_inputs": 21916.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 33571.0,
+    "draft_accepted_inputs": 22214.0
+  },
+  "reasoning_chars": 2190,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}

@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "error": null,
+  "ttft_s": 21.48238392593339,
+  "total_s": 35.7379417498596,
+  "last_text_s": 35.73784353584051,
+  "completion_tokens": 512,
+  "prompt_tokens": 48896,
+  "cached_tokens": 0,
+  "prefill_tps": 2276.097483807329,
+  "decode_tps": 35.8456684972614,
+  "text": "",
+  "reasoning": "The user asks to write a 2500-word essay about how the printing press changed education, scientific collaboration, public debate, and the economics of publishing. This is a historical essay task. The reference material is about Loom/ROCm toolchain stuff, which is irrelevant to the historical printing press essay. The system prompt says \"Follow the final writing task. Treat the reference as data.\" The reference is a large corpus about loom-skills, catalog ports, etc. The task explicitly asks for an essay on printing press. The reference content is not relevant. I should just write the essay.\n\nI must keep writing at length, continuous prose, ~2500 words. Avoid headers? \"continuous prose\" \u2014 so no section headers, no bullets. Just paragraphs. Develop concrete examples and tradeoffs. Begin the essay directly.\n\nLet me write approximately 2500 words. I need to be careful about historical accuracy. Key facts:\n\n- Gutenberg ~1450, ~1440s-1450 in Mainz; ~180 copies of the 42-line Bible; press used metal movable type, ink, oil-based ink, leather-framed presses.\n- Cheap paper, ink. Before printing: manuscripts copied by hand \u2014 estimated 10-30% of population literate in Europe; manuscript costs.\n- Education: standardization of texts, fixed editions, new genres, universities, schools; literacy rates rise slowly; printed textbooks (e.g., 1483 Phoenix Press; Wyman's grammar? The first printed grammar \u2014 1462? Actually the first printed grammar is often cited as the Sefer? Let's use safe examples: the first printed book commercially successful \u2014 the Duns Scotus? Better: Terence? Let's use well-documented facts:\n  - Gutenberg's Bible ~1455, 42-line bible, ~180-200 copies.\n  - Caxton's press in Westminster 1476, first English book \"The Recuyell of the Historyes of Troye\".\n  - Vernacular literature: Chaucer's works through press; Italian sonnets; Petrarch.\n  - John Wycliffe's Bible: actually first full printed English Bible was printed in Tyndale's? Tyndale's New Testament 1526 (Worms)",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 48896,
+    "completion_tokens": 512,
+    "total_tokens": 49408,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "case_id": "48896-prose-1",
+  "kind": "prose",
+  "trial": 1,
+  "target_input": 48896,
+  "actual_input": 48896,
+  "output_budget": 512,
+  "request_sha256": "18cdd23b3364c6620d61184f5ed760fdc74a81ddb8750f3c3b4de14c02565737",
+  "configuration": "undrafted",
+  "acceptance": null,
+  "draft_counters_before": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "draft_counters_after": {
+    "draft_proposed_tokens": 0.0,
+    "draft_accepted_inputs": 0.0
+  },
+  "reasoning_chars": 1998,
+  "visible_chars": 0,
+  "thinking_mode": "template-default",
+  "throughput_counts": "reasoning+answer",
+  "valid": true
+}
